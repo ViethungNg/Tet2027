@@ -1,0 +1,3232 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --tet-red-deep: #5c0000; /* Deep Vibrant Red */
+  --tet-red-bright: #ff3b30; /* Vibrant Bright Red */
+  --tet-gold: #ffd700;
+  --tet-gold-light: #fff8e1; /* Light warm gold/white */
+  --panel-bg-tet: rgba(92, 0, 0, 0.45); /* Transparent red panel */
+  --tet-white: #ffffff;
+}
+
+body {
+  font-family: "Roboto", sans-serif;
+  background: radial-gradient(
+    circle at 50% 90%,
+    #ff5252 0%,
+    #d50000 45%,
+    #7f0000 80%,
+    #3a0000 100%
+  );
+  background-image: url('background/red_theme_bg.svg');
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  height: 100vh;
+  overflow: hidden;
+  color: #fff;
+
+  /* Vô hiệu hóa bôi đen/copy text trên toàn bộ trang */
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ===== CHỨC NĂNG 2: MÀU SẮC CHO TÊN GIẢI ===== */
+.prize-color-special {
+  background: linear-gradient(135deg, #ffd700, #ff9f00) !important;
+  color: #5c0000 !important;
+  font-weight: 900 !important;
+  text-shadow: none !important;
+  border: 3px solid #ffffff !important;
+  padding: 4px 12px !important;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.6) !important;
+}
+
+.prize-color-first {
+  background: linear-gradient(135deg, #ff1744, #d50000) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border: 2px solid #FFD700 !important;
+  padding: 4px 12px !important;
+}
+
+.prize-color-second {
+  background: linear-gradient(135deg, #ff5252, #c62828) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border: 2px solid #ffffff !important;
+  padding: 4px 12px !important;
+}
+
+.prize-color-third {
+  background: linear-gradient(135deg, #ff7043, #d84315) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border: 2px solid #ffe0b2 !important;
+  padding: 4px 12px !important;
+}
+
+.prize-color-fourth {
+  background: linear-gradient(135deg, #ff8a80, #ff5252) !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+  border: 2px solid #ffffff !important;
+  padding: 4px 12px !important;
+}
+
+.prize-color-default {
+  background: linear-gradient(135deg, rgba(255, 59, 48, 0.1), rgba(183, 28, 28, 0.2)) !important;
+  color: #ffffff !important;
+  border: 2px solid var(--tet-gold) !important;
+  padding: 4px 12px !important;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes logoPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 10px rgba(255, 59, 48, 0.4));
+  }
+  50% {
+    transform: scale(1.03);
+    filter: drop-shadow(0 0 25px rgba(255, 215, 0, 0.8)) brightness(1.1);
+  }
+}
+
+@keyframes detailGlow {
+  0% {
+    text-shadow:
+      0 0 10px #ff3b30,
+      0 0 20px #ffd700;
+    transform: scale(1);
+  }
+  50% {
+    text-shadow:
+      0 0 25px #ffd700,
+      0 0 40px #ffffff,
+      0 0 60px #ff3b30;
+    transform: scale(1.08);
+  }
+  100% {
+    text-shadow:
+      0 0 10px #ff3b30,
+      0 0 20px #ffd700;
+    transform: scale(1);
+  }
+}
+
+@keyframes popIn {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes shake {
+  0%,
+  100% {
+    transform: translate(-50%, -50%);
+  }
+  25% {
+    transform: translate(-55%, -50%);
+  }
+  75% {
+    transform: translate(-45%, -50%);
+  }
+}
+
+@keyframes lanternSwing {
+  0%,
+  100% {
+    transform: rotate(-8deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInBottom {
+  from {
+    transform: translateY(50px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes sparkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-15px);
+  }
+}
+
+@keyframes borderGlow {
+  0%,
+  100% {
+    box-shadow:
+      0 15px 35px rgba(0, 0, 0, 0.4),
+      inset 0 0 20px rgba(255, 255, 255, 0.15),
+      0 0 15px rgba(255, 255, 255, 0.15);
+  }
+  50% {
+    box-shadow:
+      0 15px 35px rgba(0, 0, 0, 0.4),
+      inset 0 0 30px rgba(255, 215, 0, 0.35),
+      0 0 30px rgba(255, 215, 0, 0.35);
+  }
+}
+#logoVPPhai {
+  height: 200px; /* Giữ chiều cao gốc để không chiếm không gian (selection) */
+  width: auto;
+  object-fit: contain;
+  vertical-align: middle;
+  align-self: center;
+  transform: scale(3.5); /* Phóng to hình ảnh hiển thị (bạn có thể chỉnh số 3.5 to/nhỏ hơn) */
+}
+
+
+
+@keyframes slotBounce {
+  0% { transform: translateY(0); }
+  60% { transform: translateY(-5px); }
+  80% { transform: translateY(2px); }
+  100% { transform: translateY(0); }
+}
+
+.slot-window.stopping {
+  animation: slotBounce 0.4s ease-out;
+  box-shadow:
+    inset 0 0 25px rgba(0, 0, 0, 0.5),
+    0 8px 25px rgba(0, 0, 0, 0.4),
+    0 0 50px rgba(255, 215, 0, 0.8) !important;
+}
+
+/* ===== FIREWORKS CANVAS ===== */
+#fireworks {
+  position: fixed;
+  top: 110px;
+  left: 18.66%;
+  width: 62.68%;
+  height: calc(100% - 110px);
+  z-index: 9999;
+  pointer-events: none;
+}
+
+/* ===== HEADER - CHỈ HIỂN THỊ Ở MÀN HÌNH CHÍNH ===== */
+.app-header {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(to right, rgba(92, 0, 0, 0.9), rgba(183, 28, 28, 0.7), rgba(92, 0, 0, 0.9));
+  border-bottom: 2px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  z-index: 10;
+  overflow: hidden;
+  grid-column: 2;
+}
+
+.app-header::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.2),
+    transparent
+  );
+  animation: headerShine 3s infinite;
+}
+
+@keyframes headerShine {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.app-header .lantern-left,
+.app-header .lantern-right {
+  position: absolute;
+  top: 10px;
+  font-size: 50px;
+  filter: drop-shadow(0 0 15px var(--tet-red-bright));
+  animation: float 4s ease-in-out infinite;
+  transform-origin: top center;
+  will-change: transform, filter;
+}
+
+.app-header .lantern-left {
+  left: 50px;
+}
+
+.app-header .lantern-right {
+  right: 50px;
+  animation-delay: 1.5s;
+}
+/* Khoảng cách logo */
+.header-logos {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  width: 100%;
+  padding: 0 40px; 
+  gap: 300px; /* Giữ nguyên khoảng cách của 2 logo kia so với logo giữa */
+  gap: 200px; /* Giữ nguyên khoảng cách của 2 logo kia so với logo giữa */
+  z-index: 100;
+}
+
+.header-logo {
+  height: 85px; /* Cho 2 logo kia to bằng logo PMT */
+  width: auto;
+  object-fit: contain;
+  cursor: pointer;
+  animation: logoPulse 3s infinite ease-in-out; /* Đồng bộ nhịp đập to giảm giống logo PMT */
+  transition: all 0.3s ease;
+  filter: drop-shadow(0 0 10px rgba(0, 0, 0, 0.3));
+  will-change: transform, filter;
+}
+
+#logoVPPhai {
+  height: 90px; /* Tăng kích thước logo Vĩnh Phú nổi bật hơn */
+  max-width: 320px;
+}
+
+.header-logo:nth-child(1) {
+  justify-self: end; /* Đẩy logo trái sát lại gần logo giữa */
+}
+
+.header-logo:nth-child(2) {
+  justify-self: center; /* Căn giữa hoàn hảo cho logo PMT (hoặc logo giữa) */
+}
+
+.header-logo:nth-child(3) {
+  justify-self: start; /* Đẩy logo phải sát lại gần logo giữa */
+}
+
+.header-logo:hover {
+  animation-play-state: paused;
+  filter: drop-shadow(0 0 30px rgba(255, 215, 0, 1)) brightness(1.2);
+  transform: scale(1.08);
+}
+
+/* ===== MAIN CONTAINER - LAYOUT 3 MÀN HÌNH ===== */
+.container {
+  display: grid;
+  grid-template-columns: 2fr 6.72fr 2fr; /* Tỉ lệ chuẩn: 2.000m (LED trái) : 6.720m (LED chính giữa) : 2.000m (LED phải) */
+  height: calc(100vh - 110px);
+  gap: 0;
+  padding: 0;
+  max-width: 100%;
+  margin: 0 auto;
+  position: relative;
+  z-index: 10;
+}
+
+/* ===== PANEL STYLES ===== */
+.tet-panel {
+  background: var(--panel-bg-tet);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.4),
+    inset 0 0 20px rgba(255, 215, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  animation: borderGlow 3s infinite ease-in-out;
+  transition: all 0.3s ease;
+  height: 100%;
+  will-change: box-shadow;
+}
+
+/* ===== MÀN HÌNH TRÁI - PRIZE PANEL ===== */
+.prize-panel {
+  padding: 25px;
+  align-items: center;
+  text-align: center;
+  animation: slideInLeft 0.8s ease-out;
+  justify-content: flex-start;
+  grid-column: 1;
+}
+
+.prize-title-box {
+  background: transparent;
+  width: 100%;
+  padding: 12px 0;
+  margin-bottom: 30px;
+  border-top: 1px solid rgba(255,255,255,0.2);
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  position: relative;
+}
+
+.prize-title-box::before,
+.prize-title-box::after {
+  content: "✦";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--tet-red-bright);
+  font-size: 1.5rem;
+  animation: sparkle 1.5s infinite;
+}
+
+.prize-title-box::before {
+  left: 10px;
+}
+
+.prize-title-box::after {
+  right: 10px;
+  animation-delay: 0.75s;
+}
+
+.prize-name {
+  font-family: "Montserrat", sans-serif;
+  color: #ffffff;
+  font-size: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.prize-img {
+  max-width: 90%;
+  max-height: 40vh;
+  border-radius: 20px;
+  border: 4px solid #fff;
+  box-shadow: 0 0 25px var(--tet-gold);
+  background: #fff;
+  object-fit: contain;
+  margin-bottom: 30px;
+  margin-top: 20px;
+  animation: float 3s ease-in-out infinite;
+  transition: transform 0.3s ease;
+  will-change: transform;
+}
+
+.prize-img:hover {
+  transform: scale(1.05);
+}
+
+.prize-detail {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.6rem;
+  color: #ffd700; /* Warm gold to stand out on red panel */
+  font-weight: 800;
+  text-transform: uppercase;
+  animation: detailGlow 1.5s infinite alternate;
+  min-height: 40px;
+  margin-bottom: 30px;
+}
+
+#welcomeNote {
+  margin-top: auto;
+  padding-top: 20px;
+}
+
+/* ===== ALL PRIZES LIST (LEFT PANEL) ===== */
+#allPrizesList {
+  scrollbar-width: thin;
+  scrollbar-color: var(--tet-red-bright) transparent;
+}
+#allPrizesList::-webkit-scrollbar {
+  width: 6px;
+}
+#allPrizesList::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, var(--tet-red-bright), var(--tet-red-deep));
+  border-radius: 10px;
+}
+#allPrizesList::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.all-prize-item {
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0.05));
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  transition: transform 0.3s ease;
+  will-change: transform, border-color;
+}
+.all-prize-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.75);
+}
+
+/* ===== ALL PRIZE CARD - MÀN HÌNH TRÁI TỔNG KẾT ===== */
+@keyframes cardGlow {
+  0%, 100% { box-shadow: 0 4px 20px rgba(0,0,0,0.4), 0 0 0 1px rgba(255,255,255,0.1); }
+  50%       { box-shadow: 0 8px 32px rgba(0,0,0,0.5), 0 0 18px rgba(255,215,0,0.18); }
+}
+
+@keyframes shimmerBadge {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+@keyframes floatImg {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-5px); }
+}
+
+/* ===== ALL PRIZE CARD - MÀN HÌNH TRÁI TỔNG KẾT (PHONG CÁCH NỀN TRẮNG CHỮ ĐỎ ĐỒNG BỘ) ===== */
+.all-prize-card {
+  background: linear-gradient(135deg, #ffffff 0%, #fffdf8 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  animation: slideInLeft 0.5s ease-out both;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-left: 6px solid var(--tet-red-bright, #dc2626);
+}
+
+.all-prize-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.32);
+}
+
+/* Header: chứa Pill Badge tên giải */
+.apc-header {
+  padding: 8px 10px 4px;
+  text-align: center;
+  background: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Tên giải – Pill Badge đỏ bo tròn đồng bộ với .h-badge bên cột phải */
+.apc-prize-name {
+  font-family: 'Montserrat', sans-serif !important;
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.8px;
+  padding: 4px 14px !important;
+  border-radius: 20px !important;
+  display: inline-block !important;
+  text-transform: uppercase;
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #ff3b30, #b71c1c) !important;
+  border: 1px solid #ffffff !important;
+  box-shadow: 0 2px 6px rgba(183, 28, 28, 0.3) !important;
+}
+
+/* Phân loại viền và badge theo từng cấp giải */
+.all-prize-card.prize-tier-1 {
+  border-left: 7px solid #FFD700;
+  border: 1.5px solid #FFD700;
+  border-left-width: 7px;
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+}
+.all-prize-card.prize-tier-1 .apc-prize-name {
+  background: linear-gradient(135deg, #b71c1c, #7f1d1d) !important;
+  color: #FFD700 !important;
+  border: 1.5px solid #FFD700 !important;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4) !important;
+}
+
+.all-prize-card.prize-tier-2 {
+  border-left: 6px solid #e11d48;
+}
+.all-prize-card.prize-tier-2 .apc-prize-name {
+  background: linear-gradient(135deg, #e11d48, #be123c) !important;
+}
+
+.all-prize-card.prize-tier-3 {
+  border-left: 6px solid #dc2626;
+}
+.all-prize-card.prize-tier-3 .apc-prize-name {
+  background: linear-gradient(135deg, #ff3b30, #b71c1c) !important;
+}
+
+.all-prize-card.prize-tier-4 {
+  border-left: 5px solid #ea580c;
+}
+.all-prize-card.prize-tier-4 .apc-prize-name {
+  background: linear-gradient(135deg, #ea580c, #c2410c) !important;
+}
+
+/* Container ảnh – Nền trắng tinh khôi, sạch đẹp */
+.apc-img-wrap {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ffffff;
+  padding: 6px 10px;
+  box-sizing: border-box;
+}
+
+.apc-img {
+  max-width: 90%;
+  max-height: 80px;
+  height: 80px;
+  width: auto;
+  display: block;
+  border-radius: 6px;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+  filter: drop-shadow(0 3px 6px rgba(0,0,0,0.1));
+}
+
+.all-prize-card:hover .apc-img {
+  transform: scale(1.05);
+}
+
+/* Tên chi tiết phần thưởng – NỀN TRẮNG CHỮ ĐỎ ĐẬM */
+.apc-detail {
+  color: var(--tet-red-deep, #b71c1c);
+  font-family: 'Montserrat', 'Google Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  text-align: center;
+  padding: 6px 10px 8px;
+  letter-spacing: 0.3px;
+  background: #ffffff;
+  border-top: 1px dashed rgba(183, 28, 28, 0.2);
+  line-height: 1.25;
+}
+
+
+
+/* ===== MÀN HÌNH GIỮA - STAGE AREA ===== */
+.stage-area {
+  justify-content: flex-start;
+  align-items: center;
+  background: transparent !important;
+  border: none !important;
+  box-shadow:
+    none !important;
+  position: relative;
+  animation: slideInBottom 0.8s ease-out;
+  grid-column: 2;
+  border-radius: 0;
+  padding: calc((100vh - 110px) / 7) 60px 20px; /* Đẩy vòng quay xuống vị trí 2/3 màn hình */
+}
+
+/* ===== ⭐⭐⭐ WRAPPER CHO SLOTS VÀ BUTTON - ĐÃ SỬA ⭐⭐⭐ ===== */
+.slots-and-button-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 10px;
+  position: relative;
+  width: 100%;
+  min-height: 300px;
+}
+
+/* ===== SLOTS WRAPPER - THIẾT KẾ ĐOẠN ỐNG NƯỚC KIM LOẠI/PVC ===== */
+.slots-wrapper {
+  background: linear-gradient(to right, #ece9e6 0%, #ffffff 50%, #ece9e6 100%);
+  padding: 45px 50px;
+  border-radius: 50px; /* Tròn trịa giống ống */
+  border: 4px solid #b0bec5;
+  display: flex;
+  gap: 50px;
+  position: relative;
+  box-shadow:
+    inset 15px 0 20px rgba(0,0,0,0.1), 
+    inset -15px 0 20px rgba(0,0,0,0.1), 
+    0 20px 40px rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  transform-origin: center center;
+  transition: all 0.3s ease;
+  z-index: 5;
+}
+
+.slots-wrapper:hover {
+  box-shadow:
+    inset 15px 0 20px rgba(0,0,0,0.15), 
+    inset -15px 0 20px rgba(0,0,0,0.15), 
+    0 25px 50px rgba(0, 0, 0, 0.6);
+}
+
+.slots-wrapper::before {
+  content: "VÒNG QUAY MAY MẮN";
+  font-size: 1.4rem;
+  font-weight: bold;
+  position: absolute;
+  top: -22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  background: linear-gradient(135deg, #ff3b30, #c70000);
+  color: #fff;
+  padding: 8px 35px;
+  border-radius: 30px;
+  border: 2px solid #fff;
+  white-space: nowrap;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.slot-window {
+  width: 140px;
+  height: 200px;
+  background: linear-gradient(to bottom, #fff 0%, #e0e0e0 100%);
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 2px solid #cfd9df;
+  box-shadow:
+    inset 0 5px 15px rgba(255, 59, 48, 0.15),
+    0 5px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+.slot-window:hover {
+  transform: scale(1.03);
+  box-shadow:
+    inset 0 5px 20px rgba(255, 215, 0, 0.35),
+    0 8px 15px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fastSpinningReel {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-1700px);
+  }
+}
+
+.reel {
+  width: 100%;
+  will-change: transform;
+  position: relative;
+}
+
+.reel.fast-spinning {
+  animation: fastSpinningReel 0.22s linear infinite !important;
+  will-change: transform;
+}
+
+.reel-cell {
+  height: 170px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Montserrat", sans-serif;
+  font-size: 6rem;
+  font-weight: 900;
+  color: var(--tet-red-bright); /* Đồng bộ màu xanh nước biển */
+  text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+  line-height: 1;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+/* ===== ⭐⭐⭐ NÚT QUAY - DRAGGABLE / KÉO THẢ TỰ DO ⭐⭐⭐ ===== */
+.spin-button-wrapper {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  user-select: none;
+  -webkit-user-select: none;
+  /* Vị trí mặc định – JS sẽ ghi đè bằng left/top px */
+  right: 60px;
+  bottom: 12%;
+  cursor: grab;
+}
+
+/* Handle kéo – dải nhỏ phía trên nút */
+.spin-button-wrapper .drag-handle {
+  width: 44px;
+  height: 8px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 10px;
+  margin-bottom: 7px;
+  cursor: grab;
+  transition: background 0.2s ease, transform 0.2s;
+  border: 1px solid rgba(255,255,255,0.25);
+}
+.spin-button-wrapper:hover .drag-handle {
+  background: rgba(0,180,219,0.7);
+  transform: scaleX(1.2);
+}
+.spin-button-wrapper.is-dragging {
+  cursor: grabbing;
+}
+.spin-button-wrapper.is-dragging .drag-handle {
+  background: rgba(0,180,219,1);
+}
+.spin-button-wrapper.is-dragging .btn-spin {
+  box-shadow:
+    0 8px 0 #005662,
+    0 0 0 3px rgba(0,180,219,0.9),
+    0 0 30px rgba(0,180,219,0.6);
+  transform: scale(1.06);
+}
+
+/* Tooltip gợi ý kéo */
+.spin-button-wrapper .drag-tip {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(0,20,40,0.9);
+  color: rgba(0,180,219,0.95);
+  font-size: 0.68rem;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 500;
+  padding: 3px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+  border: 1px solid rgba(255,255,255,0.35);
+}
+/* Tooltip chỉ hiện khi hover đúng vào thanh kéo (drag-handle) – điều khiển bằng JS */
+
+
+.btn-spin {
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff3b30 0%, #c70000 100%);
+  border: 4px solid #ffffff;
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #fff;
+  
+  cursor: pointer;
+  
+  text-transform: uppercase;
+  box-shadow:
+    0 8px 0 #800000,
+    0 15px 30px rgba(255, 59, 48, 0.5);
+  transition: all 0.2s ease-in-out;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  line-height: 1.3;
+  padding: 20px;
+}
+
+.btn-spin::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.4),
+    transparent
+  );
+  transition: left 0.5s;
+}
+
+.btn-spin:hover::before {
+  left: 100%;
+}
+
+.btn-spin:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 12px 0 #800000,
+    0 20px 40px rgba(255, 59, 48, 0.6);
+}
+
+.btn-spin:active {
+  transform: scale(0.95);
+  box-shadow:
+    0 2px 0 #800000,
+    0 5px 10px rgba(0, 0, 0, 0.4);
+}
+
+.btn-spin:disabled {
+  filter: grayscale(1);
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: scale(0.95);
+  opacity: 0.5;
+}
+
+/* ===== WINNER INFO ===== */
+.winner-info-area {
+  text-align: center;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.winner-name {
+  font-family: "Montserrat", sans-serif;
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #fff;
+  text-shadow:
+    0 0 20px rgba(255, 255, 255, 0.8),
+    0 0 40px rgba(255, 59, 48, 0.5);
+  margin-bottom: 20px;
+  margin: 0 auto 30px; /* Căn giữa 2 bên và giữ khoảng cách 20px ở dưới */
+  max-width: 65%; /* Giảm phạm vi dàn ngang, có thể điều chỉnh 70%, 80%, 90%... */
+  line-height: 1.2; /* Khoảng cách giữa các dòng khi text xuống dòng */
+  word-wrap: break-word; /* Đảm bảo từ quá dài không bị tràn */
+  text-transform: uppercase; /* Ép buộc hiển thị IN HOA */
+  animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  will-change: transform, opacity;
+}
+
+.winner-detail {
+  font-size: 2.2rem;
+  color: #fff;
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.05)
+  );
+  padding: 15px 50px;
+  border-radius: 50px;
+  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  display: inline-block;
+  box-shadow:
+    0 5px 15px rgba(0, 0, 0, 0.3),
+    0 0 20px rgba(255, 255, 255, 0.15);
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.2s both;
+  will-change: transform, opacity;
+}
+
+.instruction-text {
+  position: relative;
+  margin: -10px auto 15px auto;
+  width: 100%;
+  text-align: center;
+  font-size: 3.5rem;
+  font-weight: 500;
+  font-style: italic;
+  color: #ffe082;
+  text-shadow:
+    0 0 15px rgba(255, 224, 130, 0.7),
+    0 0 30px rgba(255, 202, 40, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.8);
+  font-family: "Roboto", "Montserrat", sans-serif;
+  pointer-events: none;
+  z-index: 5;
+  letter-spacing: 0.5px;
+  animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* ===== MÀN HÌNH PHẢI - SIDEBAR ===== */
+.sidebar {
+  padding: 0;
+  animation: slideInRight 0.8s ease-out;
+  grid-column: 3;
+}
+
+.sidebar-header {
+  background: linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.15),
+    rgba(255, 255, 255, 0.05)
+  );
+  padding: 18px;
+  text-align: center;
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.sidebar-header h3 {
+  color: #fff;
+  font-size: 1.6rem;
+  font-size: 1.8rem; /* Tăng cỡ chữ của tiêu đề */
+  text-transform: uppercase;
+  font-family: "Montserrat", sans-serif;
+  font-weight: 800;
+  margin: 0;
+}
+
+.history-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tet-red-bright) transparent;
+}
+
+.history-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #ff3b30, #b71c1c);
+  border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.history-item {
+  background: linear-gradient(
+    135deg,
+    #fff 0%,
+    var(--tet-gold-light) 100%
+  );
+  margin-bottom: 15px;
+  padding: 12px 18px;
+  margin-bottom: 18px;
+  padding: 16px 20px; /* Tăng khoảng cách lề bên trong mỗi ô trúng giải */
+  border-radius: 12px;
+  border-left: 6px solid var(--tet-red-bright); /* Thanh bên trái màu đỏ */
+  border-right: none;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+  animation: slideInRight 0.5s ease-out;
+}
+
+.h-info .h-name {
+  font-weight: 800;
+  color: var(--tet-red-deep);
+  font-size: 1.25rem;
+  font-size: 1.5rem; /* Tăng cỡ chữ Tên người trúng giải */
+}
+
+.h-info .h-sub {
+  font-size: 1rem;
+  font-size: 1.15rem; /* Tăng cỡ chữ Mã khách hàng */
+  color: #555;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.h-badge {
+  background: linear-gradient(135deg, #ff3b30, #b71c1c);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 1rem;
+  font-weight: bold;
+  border: 1px solid #fff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  white-space: nowrap; /* Không cho xuống dòng */
+  display: inline-block;
+}
+
+.btn-redraw {
+  background: linear-gradient(135deg, #ff416c, #ff4b2b); /* Dải màu Đỏ Cam hiện đại */
+  color: #ffffff;
+  border: 1px solid #fff;
+  padding: 10px 18px;
+  border-radius: 30px;
+  font-family: "Montserrat", sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(255, 65, 108, 0.4);
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.btn-redraw:hover {
+  transform: translateY(-2px) scale(1.05);
+  box-shadow: 0 8px 20px rgba(255, 65, 108, 0.6);
+}
+
+.btn-redraw:active {
+  transform: translateY(1px) scale(0.95);
+  box-shadow: 0 2px 5px rgba(255, 65, 108, 0.4);
+}
+
+/* ===== SIDEBAR FOOTER ===== */
+.sidebar-footer {
+  padding: 15px 20px;
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.2);
+  margin-top: auto;
+}
+
+.icon-btn {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid var(--tet-red-bright);
+  color: var(--tet-red-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  outline: none;
+  position: relative;
+}
+
+.icon-btn svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
+
+.icon-btn:hover {
+  background: var(--tet-red-bright);
+  color: #fff;
+}
+
+.icon-btn:hover svg {
+  transform: scale(1.1);
+}
+
+.icon-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 130%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #5c0000;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 5px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.2s ease;
+  pointer-events: none;
+  border: 1px solid var(--tet-red-bright);
+}
+
+.icon-btn:hover::after {
+  opacity: 1;
+  visibility: visible;
+  bottom: 140%;
+}
+
+/* ===== MODALS ===== */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 18.66%;
+  width: 62.68%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.85);
+  z-index: 6000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(8px);
+}
+
+.confirm-box {
+  background: linear-gradient(135deg, #fff8e1 0%, #fff 100%);
+  border: 4px solid #ff3b30;
+  padding: 40px;
+  border-radius: 20px;
+  text-align: left;
+  max-width: 500px;
+  width: 90%;
+  box-shadow: 0 0 60px rgba(255, 59, 48, 0.4);
+  animation: popIn 0.3s ease-out;
+}
+
+.confirm-box h3 {
+  color: #ff3b30;
+  margin-top: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.8rem;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.confirm-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.btn-cancel {
+  background: linear-gradient(135deg, #757575, #616161);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.btn-cancel:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4);
+}
+
+.btn-ok {
+  background: linear-gradient(135deg, #ff3b30, #b71c1c);
+  color: #ffffff;
+  border: none;
+  padding: 12px 30px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1rem;
+  box-shadow: 0 4px 10px rgba(255, 59, 48, 0.4);
+  transition: all 0.3s ease;
+}
+
+.btn-ok:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(255, 59, 48, 0.6);
+}
+
+.alert-box {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: linear-gradient(135deg, #fff, #fff8e1);
+  padding: 30px 50px;
+  border-radius: 20px;
+  text-align: center;
+  z-index: 3000;
+  display: none;
+  border: 5px solid #ff3b30;
+  box-shadow: 0 0 100px rgba(0, 0, 0, 0.8);
+}
+
+.alert-box.active {
+  display: block;
+  animation:
+    shake 0.4s,
+    popIn 0.3s;
+}
+
+/* ===== FINAL SCREEN (POPUP NẰM GỌN TRONG MÀN LED CHÍNH 7x3) ===== */
+.final-screen {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle at 50% 40%, rgba(45, 5, 10, 0.98) 0%, rgba(15, 2, 4, 0.99) 100%);
+  z-index: 5000;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 16px 24px 20px;
+  animation: fadeIn 0.4s ease-out;
+  backdrop-filter: blur(20px);
+  border-radius: inherit;
+  box-sizing: border-box;
+}
+
+.final-screen.active {
+  display: flex;
+}
+
+#popupFireworks {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.final-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 2.3rem;
+  color: #FFD700;
+  text-transform: uppercase;
+  margin: 0 0 14px 0;
+  text-shadow: 0 0 24px rgba(255, 215, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.8);
+  text-align: center;
+  animation: popIn 0.6s ease-out;
+  position: relative;
+  z-index: 2;
+  letter-spacing: 2px;
+  font-weight: 900;
+}
+
+#summaryPrizeImg {
+  height: 180px;
+  width: auto;
+  margin-bottom: 25px;
+  border: 4px solid #ffffff;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(255, 59, 48, 0.6);
+  background: #fff;
+  display: none;
+  animation: float 3s ease-in-out infinite;
+  will-change: transform;
+}
+
+.final-table-container {
+  width: 100%;
+  max-width: 1550px;
+  background: linear-gradient(135deg, rgba(50, 6, 10, 0.92) 0%, rgba(28, 3, 5, 0.96) 100%);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(16px);
+  animation: slideInBottom 0.6s ease-out 0.2s both;
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.final-table-container.three-column-layout {
+  width: 98%;
+  max-width: 1720px;
+  height: auto;
+  max-height: var(--led-summary-height, 72vh);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(88, 10, 18, 0.94) 0%, rgba(46, 5, 10, 0.97) 100%);
+  border: 2px solid rgba(255, 215, 0, 0.55);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, 0.8), inset 0 0 40px rgba(255, 215, 0, 0.08);
+  border-radius: 16px;
+  box-sizing: border-box;
+}
+
+.final-table-container.three-column-layout .final-table {
+  display: none;
+}
+
+.three-column-grid {
+  display: flex;
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  overflow-y: auto;
+}
+
+/* THIẾT KẾ DẠNG THÁP 3 DÒNG (PYRAMID LAYOUT VỪA MÀN CHÍNH 7x3) */
+.pyramid-layout-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  align-items: center;
+}
+
+.pyramid-row {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  flex-wrap: nowrap;
+}
+
+/* Thẻ Giải Nhất (Dòng 1 - Ở Giữa) */
+.pyramid-row.row-first .winner-card {
+  width: 260px;
+  border-left: 5px solid #FFD700;
+  background: linear-gradient(135deg, rgba(85, 12, 12, 0.95) 0%, rgba(45, 6, 6, 0.98) 100%);
+  border: 1px solid rgba(255, 215, 0, 0.4);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+  padding: 10px 12px;
+}
+
+/* Thẻ Giải Nhì (Dòng 2 - 2 thẻ song song) */
+.pyramid-row.row-second .winner-card {
+  width: 230px;
+  border-left: 5px solid #ef4444;
+  background: linear-gradient(135deg, rgba(75, 10, 12, 0.92) 0%, rgba(40, 5, 6, 0.96) 100%);
+  border: 1px solid rgba(239, 68, 68, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  padding: 10px 12px;
+}
+
+/* Thẻ Giải Ba (Dòng 3 - 5 thẻ dàn ngang) */
+.pyramid-row.row-third .winner-card {
+  flex: 1;
+  max-width: 185px;
+  min-width: 120px;
+  border-left: 4px solid #f97316;
+  background: linear-gradient(135deg, rgba(70, 12, 10, 0.92) 0%, rgba(35, 6, 5, 0.96) 100%);
+  border: 1px solid rgba(249, 115, 22, 0.35);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  padding: 8px 10px;
+}
+
+/* Tùy chỉnh thanh cuộn cho bảng tổng kết */
+.three-column-grid::-webkit-scrollbar {
+  width: 8px;
+}
+.three-column-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #FFD700, #ff3b30);
+  border-radius: 10px;
+}
+.three-column-grid::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+}
+
+.winner-card {
+  border-radius: 14px;
+  padding: 12px 14px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+  animation: slideInBottom 0.5s ease-out both;
+}
+
+/* Thẻ Giải Nhất */
+.winner-card.card-prize-level-2 {
+  border-left: 6px solid #FFD700;
+  background: linear-gradient(135deg, rgba(90, 15, 0, 0.95) 0%, rgba(50, 8, 0, 0.98) 100%);
+  border: 2px solid #FFD700;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.35);
+}
+
+/* Thẻ Giải Nhì */
+.winner-card.card-prize-level-3 {
+  border-left: 6px solid #ef4444;
+  background: linear-gradient(135deg, rgba(75, 10, 10, 0.92) 0%, rgba(40, 5, 5, 0.96) 100%);
+  border: 1.5px solid rgba(239, 68, 68, 0.6);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Thẻ Giải Ba */
+.winner-card.card-prize-level-4 {
+  border-left: 6px solid #f97316;
+  background: linear-gradient(135deg, rgba(70, 15, 5, 0.92) 0%, rgba(35, 8, 2, 0.96) 100%);
+  border: 1.5px solid rgba(249, 115, 22, 0.6);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+.card-header {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 6px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(255, 215, 0, 0.25);
+}
+
+.card-number {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.6rem;
+  font-weight: 900;
+  color: #FFD700;
+  display: none; /* Ẩn số thứ tự để badge giải hiển thị đúng giữa */
+}
+
+.card-prize {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  padding: 5px 16px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.card-prize.prize-color-first {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #ffffff;
+  border: 1px solid #FFD700;
+}
+.card-prize.prize-color-second {
+  background: linear-gradient(135deg, #dc2626, #991b1b);
+  color: #ffffff;
+}
+.card-prize.prize-color-third {
+  background: linear-gradient(135deg, #ea580c, #c2410c);
+  color: #ffffff;
+}
+
+.card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.card-name {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.55rem;
+  font-weight: 800;
+  color: #333;
+  line-height: 1.3;
+  margin-top: 6px;
+}
+
+.card-info {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.3rem;
+  color: #666;
+  margin-top: 4px;
+}
+
+.card-code {
+  font-weight: 700;
+  color: var(--tet-red-deep);
+}
+
+.card-dept {
+  font-weight: 500;
+  font-style: italic;
+  text-align: right;
+  flex: 1;
+  margin-left: 8px;
+}
+
+.final-table-container:not(.three-column-layout) {
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.final-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #ffffff;
+}
+
+.final-table th {
+  background: linear-gradient(135deg, #b71c1c, #ff3b30);
+  color: #ffffff;
+  padding: 20px 15px;
+  position: sticky;
+  top: 0;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  z-index: 2;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  border-bottom: 2px solid #fff;
+}
+
+.final-table td {
+  padding: 18px 15px;
+  border-bottom: 1px solid #e0c0c0;
+  color: #333;
+  font-size: 1.5rem;
+  font-weight: 500;
+  text-align: center;
+  transition: background 0.2s ease;
+  font-family: "Montserrat", sans-serif;
+}
+
+.final-table tr:nth-child(even) {
+  background: #fff;
+}
+
+.final-table tr:nth-child(odd) {
+  background: #ffebee;
+}
+
+.final-table td:nth-child(1) {
+  font-weight: 900;
+  color: var(--tet-red-bright);
+  text-align: center;
+  font-size: 1.6rem;
+}
+
+.final-table td:nth-child(2) {
+  font-weight: 900;
+  color: var(--tet-red-bright);
+  font-size: 1.6rem;
+}
+
+.final-table td:nth-child(3) {
+  font-weight: bold;
+  font-size: 1.5rem;
+}
+
+.final-table td:nth-child(4) {
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.final-table td:nth-child(5) {
+  font-size: 1.4rem;
+  text-align: center;
+  padding: 10px 15px;
+}
+
+.batch-redraw-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(183, 28, 28, 0.4);
+  background: #ffffff;
+  color: #b71c1c;
+  cursor: pointer;
+  margin: 0 auto;
+  padding: 0;
+  box-shadow: 0 2px 6px rgba(183, 28, 28, 0.15);
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.batch-redraw-btn:hover {
+  background: #b71c1c;
+  color: #ffffff;
+  border-color: #b71c1c;
+  transform: rotate(-180deg) scale(1.18);
+  box-shadow: 0 4px 14px rgba(183, 28, 28, 0.45);
+}
+
+.batch-redraw-btn svg {
+  display: block;
+}
+
+
+.modal-btn-group {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.final-btn {
+  padding: 18px 40px;
+  background: linear-gradient(135deg, #ff3b30 0%, #b71c1c 100%);
+  color: #ffffff;
+  font-family: "Montserrat", sans-serif !important;
+  font-size: 1.4rem;
+  font-weight: 900;
+  border-radius: 60px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: 3px solid #fff;
+  box-shadow: 0 0 25px rgba(255, 59, 48, 0.6);
+  text-transform: uppercase;
+}
+
+.final-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 0 40px rgba(255, 59, 48, 0.8);
+}
+
+/* ===== PARTICLES ===== */
+#tsparticles {
+  position: fixed;
+  width: 62.68%;
+  height: 100%;
+  top: 0;
+  left: 18.66%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ===== RESPONSIVE ===== */
+@media screen and (max-width: 1200px) {
+  body {
+    height: auto;
+    min-height: 100vh;
+    overflow-y: auto;
+  }
+
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto auto;
+    height: auto;
+    padding-bottom: 50px;
+    gap: 20px;
+  }
+
+  .app-header {
+    height: 80px;
+    grid-column: 1;
+  }
+
+  .header-logo {
+    height: 50px;
+  }
+  
+  #logoVPPhai {
+    height: 48px;
+  }
+  
+  .header-logo:nth-child(2) {
+    height: 60px;
+  }
+  
+  .header-logos {
+    gap: 30px;
+    padding: 0 20px;
+  }
+
+  .stage-area {
+    grid-column: 1;
+    order: 1;
+    min-height: 60vh;
+    padding: 20px 0;
+  }
+
+  .prize-panel {
+    grid-column: 1;
+    order: 2;
+  }
+
+  .sidebar {
+    grid-column: 1;
+    order: 3;
+    height: 500px;
+    margin-bottom: 30px;
+  }
+
+  .slots-and-button-wrapper {
+    flex-direction: column;
+    gap: 20px;
+    min-height: auto;
+  }
+
+  .spin-button-wrapper {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+  }
+
+  .slots-wrapper {
+    transform: scale(0.6);
+    margin-bottom: -40px;
+  }
+
+  .btn-spin {
+    width: 150px;
+    height: 150px;
+    font-size: 1.2rem;
+  }
+
+  .winner-name {
+    font-size: 2.2rem;
+  }
+
+  .winner-detail {
+    font-size: 1.4rem;
+    padding: 8px 20px;
+  }
+  
+  .three-column-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+  
+  .card-name {
+    font-size: 1.05rem;
+  }
+  
+  .card-number {
+    font-size: 1.1rem;
+  }
+  
+  .card-prize {
+    font-size: 0.9rem;
+  }
+
+  .final-screen {
+    left: 0;
+    width: 100%;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .slots-wrapper {
+    transform: scale(0.5); /* Tăng kích thước chút cho vòng quay cân đối */
+    margin-bottom: -50px; /* Chỉnh lại khoảng cách bị lẹm */
+    gap: 10px;
+    padding: 20px;
+  }
+
+  .winner-name {
+    font-size: 1.8rem;
+  }
+
+  .header-logo {
+    height: 40px; /* Đồng bộ kích thước trên màn hình Điện thoại */
+  }
+  
+  #logoVPPhai {
+    height: 35px;
+  }
+  
+  .header-logos {
+    gap: 10px;
+    padding: 0 10px; /* Thu gọn padding 2 bên để logo không bị ép */
+  }
+
+  .app-header .lantern-left,
+  .app-header .lantern-right {
+    display: none;
+  }
+  
+  .final-title {
+    font-size: 2rem;
+    margin-bottom: 15px;
+  }
+  
+  .card-name {
+    font-size: 1.1rem;
+  }
+  
+  .three-column-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 10px;
+    max-height: 60vh; /* Không đè lên nút tiếp tục */
+  }
+
+  .btn-spin {
+    width: 110px;
+    height: 110px;
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+}
+
+/* ========================================
+   AWARD THUMB OVERLAY – Tổng quan giải thưởng
+   Phím 1 = Hiện | Phím 2 = Ẩn
+   ======================================== */
+
+.award-thumb-overlay {
+  --img-scale: 1; /* ⚙️ TÙY CHỈNH TỈ LỆ ẢNH TẠI ĐÂY: 1 = 100%, 1.1 = 110%, 0.9 = 90% */
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 6000;
+  display: flex;
+  align-items: flex-start; /* Đẩy ảnh lên phía trên cao thay vì căn giữa */
+  justify-content: center;
+  background: var(--panel-bg-tet); /* Đồng bộ nền với stage-area, xóa hẳn viền đen xung quanh */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+  padding: 0;
+  overflow: hidden;
+}
+
+.award-thumb-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+.award-full-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: top center; /* Luôn ưu tiên căn lên mép trên cùng */
+  border-radius: inherit;
+  transform: scale(var(--img-scale, 1));
+  transform-origin: top center;
+  transition: transform 0.3s ease;
+  animation: popIn 0.4s ease-out;
+}
+  position: relative;
+  width: min(1300px, 94vw);
+  max-height: 94vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(165deg, rgba(75, 0, 0, 0.95) 0%, rgba(25, 0, 0, 0.98) 100%);
+  border: 2px solid #FFD700;
+  border-radius: 28px;
+  box-shadow:
+    0 0 50px rgba(255, 215, 0, 0.35),
+    0 30px 90px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+  transform: scale(0.92) translateY(20px);
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.award-thumb-overlay.active .award-thumb-card {
+  transform: scale(1) translateY(0);
+}
+
+/* ---- Header ---- */
+.award-thumb-header {
+  position: relative;
+  padding: 24px 30px 18px;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.25) 0%, rgba(183, 28, 28, 0.4) 100%);
+  border-bottom: 2px solid rgba(255, 215, 0, 0.4);
+  text-align: center;
+}
+
+.award-thumb-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 2.5rem;
+  letter-spacing: 4px;
+  color: #FFD700;
+  text-shadow: 0 0 25px rgba(255, 215, 0, 0.7), 0 3px 6px rgba(0,0,0,0.8);
+}
+
+.award-thumb-subtitle {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  letter-spacing: 2px;
+  color: #FFE0B2;
+  font-style: italic;
+}
+
+.award-thumb-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 2px solid #FFD700;
+  background: rgba(255, 215, 0, 0.15);
+  color: #FFD700;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+
+.award-thumb-close:hover {
+  background: #FF3B30;
+  color: #FFFFFF;
+  transform: scale(1.12) rotate(90deg);
+  border-color: #FFFFFF;
+}
+
+/* ---- Body ---- */
+.award-thumb-body {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 36px 30px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 215, 0, 0.35) transparent;
+}
+
+.award-summary-total {
+  text-align: center;
+  font-size: 1.2rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: #FFD700;
+  letter-spacing: 2px;
+  margin-bottom: 24px;
+  text-transform: uppercase;
+  background: rgba(255, 215, 0, 0.1);
+  padding: 10px 24px;
+  border-radius: 30px;
+  border: 1px solid rgba(255, 215, 0, 0.3);
+  display: inline-block;
+}
+
+.award-summary-total strong {
+  color: #FFFFFF;
+  font-size: 1.35rem;
+  font-weight: 900;
+}
+
+/* LIST ROWS SHOWCASE (1 HÀNG MỖI GIẢI THƯỞNG) */
+.award-rows-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.award-row-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 28px;
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1.5px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.award-row-card:hover {
+  transform: translateX(8px);
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+}
+
+/* Theme từng hàng */
+.award-row-card.theme-special {
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.22) 0%, rgba(183, 28, 28, 0.35) 100%);
+  border: 2px solid #FFD700;
+  box-shadow: 0 0 25px rgba(255, 215, 0, 0.25), 0 8px 24px rgba(0,0,0,0.4);
+}
+
+.award-row-card.theme-special:hover {
+  box-shadow: 0 0 40px rgba(255, 215, 0, 0.45);
+}
+
+.award-row-card.theme-first {
+  background: linear-gradient(135deg, rgba(255, 149, 0, 0.15) 0%, rgba(50, 10, 0, 0.5) 100%);
+  border-color: rgba(255, 149, 0, 0.5);
+}
+
+.award-row-card.theme-second {
+  background: linear-gradient(135deg, rgba(0, 230, 118, 0.15) 0%, rgba(0, 30, 15, 0.5) 100%);
+  border-color: rgba(0, 230, 118, 0.5);
+}
+
+.award-row-card.theme-third {
+  background: linear-gradient(135deg, rgba(41, 121, 255, 0.15) 0%, rgba(0, 20, 50, 0.5) 100%);
+  border-color: rgba(41, 121, 255, 0.5);
+}
+
+/* Ảnh sản phẩm */
+.award-row-img-wrap {
+  width: 140px;
+  height: 105px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 14px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  transition: transform 0.3s ease;
+  overflow: hidden;
+}
+
+.theme-special .award-row-img-wrap {
+  width: 160px;
+  height: 115px;
+  border-color: #FFD700;
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4);
+}
+
+.award-row-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.35s ease;
+}
+
+.award-row-card:hover .award-row-img {
+  transform: scale(1.1);
+}
+
+/* Thông tin giải */
+.award-row-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.award-row-title {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 1.45rem;
+  letter-spacing: 1.5px;
+  color: #FFD700;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+}
+
+.theme-special .award-row-title {
+  font-size: 1.8rem;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.6);
+}
+
+.award-row-detail {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.35;
+}
+
+/* Badge số lượng giải */
+.award-row-count {
+  flex-shrink: 0;
+}
+
+.award-count-pill {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 30px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 1.15rem;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  background: linear-gradient(135deg, #FFD700, #FF9500);
+  color: #3A0000;
+  box-shadow: 0 4px 15px rgba(255, 215, 0, 0.35);
+}
+
+.theme-first .award-count-pill {
+  background: linear-gradient(135deg, #FFB74D, #FF8F00);
+  color: #3E1800;
+}
+
+.theme-second .award-count-pill {
+  background: linear-gradient(135deg, #69F0AE, #00C853);
+  color: #003314;
+}
+
+.theme-third .award-count-pill {
+  background: linear-gradient(135deg, #82B1FF, #2979FF);
+  color: #001538;
+}
+
+.award-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.award-card-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 1px;
+}
+
+.theme-first .award-card-badge { color: #FFB74D; }
+.theme-second .award-card-badge { color: #69F0AE; }
+.theme-third .award-card-badge { color: #82B1FF; }
+
+.award-card-count {
+  background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  color: #FFFFFF;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+}
+
+.award-card-img-wrap {
+  width: 100%;
+  height: 130px;
+  background: #FFFFFF;
+  border-radius: 14px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1), 0 5px 15px rgba(0,0,0,0.3);
+}
+
+.award-card-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+}
+
+.award-sub-card:hover .award-card-img {
+  transform: scale(1.08);
+}
+
+.award-card-body {
+  width: 100%;
+}
+
+.award-card-detail {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.35;
+}
+
+/* Footer */
+.award-thumb-footer {
+  padding: 16px 30px;
+  border-top: 1.5px solid rgba(255, 215, 0, 0.25);
+  background: rgba(0, 0, 0, 0.35);
+  text-align: center;
+}
+
+.award-thumb-hint {
+  font-size: 1.05rem;
+  color: rgba(255, 248, 225, 0.7);
+  letter-spacing: 1px;
+}
+
+.award-thumb-hint kbd {
+  display: inline-block;
+  background: linear-gradient(135deg, rgba(255, 215, 0, 0.25), rgba(255, 215, 0, 0.1));
+  border: 1.5px solid #FFD700;
+  border-radius: 6px;
+  padding: 3px 12px;
+  font-weight: 800;
+  color: #FFD700;
+  font-size: 1.05rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Responsive thumb */
+@media (max-width: 600px) {
+  .award-thumb-card {
+    width: 98vw;
+    max-height: 95vh;
+    border-radius: 14px;
+  }
+
+  .award-thumb-title {
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  .award-schedule-header,
+  .award-schedule-row {
+    grid-template-columns: 32px 1fr 60px 1fr;
+    font-size: 0.75rem;
+    padding: 8px 10px;
+  }
+
+  .award-prize-icon {
+    font-size: 1.5rem;
+    width: 32px;
+  }
+}
+
+/* =====================================================
+   BỐ CỤC PHÂN TẦNG SÂN KHẤU – TỔNG KẾT 16 GIẢI THƯỞNG
+   (TRẢI TỪ TRÊN XUỐNG DƯỚI, TỪ TRÁI QUA PHẢI, 0% ICON)
+   ===================================================== */
+
+.summary-stage-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  justify-content: space-between;
+}
+
+.stage-tier-row {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Thẻ giải thưởng sân khấu: Tối giản, sang trọng, tương phản cao, không icon/emoji */
+.stage-award-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: 9px;
+  overflow: hidden;
+  background: rgba(22, 3, 7, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.55);
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.2s ease;
+  animation: stageCardFadeIn 0.35s ease-out both;
+  box-sizing: border-box;
+}
+
+.stage-award-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.75);
+}
+
+@keyframes stageCardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Thẻ giải thưởng sân khấu: Phong cách Thẻ Trắng Sứ / Đỏ Tết sang trọng (Đồng bộ với Popup & Lịch Sử) */
+.stage-award-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-radius: 12px;
+  overflow: hidden;
+  background: linear-gradient(135deg, #ffffff 0%, #fffdf5 100%);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  padding: 10px 14px;
+  box-sizing: border-box;
+  transition: transform 0.2s cubic-bezier(0.2, 0.9, 0.3, 1), box-shadow 0.2s ease;
+  animation: stageCardFadeIn 0.35s ease-out both;
+}
+
+.stage-award-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+}
+
+/* Hàng trên: Mã quay + Huy hiệu viên thuốc (Pill Badge) */
+.sac-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.sac-code {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.45rem;
+  font-weight: 900;
+  color: var(--tet-red-deep, #b71c1c);
+  letter-spacing: 0.5px;
+  line-height: 1.1;
+}
+
+/* Huy hiệu viên thuốc (Pill Badge) bo tròn đồng bộ với .h-badge bên Lịch sử */
+.sac-pill-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: 1px solid #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  white-space: nowrap;
+}
+
+/* Hàng giữa: Tên Đại Lý / Khách Hàng */
+.sac-name {
+  font-family: 'Montserrat', 'Google Sans', sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  color: #1e293b;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin: 4px 0 6px;
+}
+
+/* Hàng dưới: Quà tặng & Số điện thoại */
+.sac-bottom-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px dashed rgba(0, 0, 0, 0.1);
+  padding-top: 4px;
+  gap: 6px;
+}
+
+.sac-gift {
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 65%;
+}
+
+.sac-phone {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+/* =====================================================
+   CHI TIẾT PHÂN CẤP TỪNG HẠNG GIẢI (THEO THỨ BẬC)
+   ===================================================== */
+
+/* --- HÀNG 1: GIẢI ĐẶC BIỆT & GIẢI NHẤT (Row Hero) --- */
+.stage-tier-row.row-hero {
+  gap: 12px;
+}
+.stage-tier-row.row-hero .stage-award-card {
+  min-height: 98px;
+  padding: 12px 16px;
+}
+
+/* 👑 CẤP 1: GIẢI ĐẶC BIỆT (Vàng Hoàng Gia) */
+.stage-award-card.tier-1 {
+  border-left: 8px solid #FFD700;
+  border: 2px solid #FFD700;
+  border-left-width: 8px;
+  background: linear-gradient(135deg, #ffffff 0%, #fffbeb 100%);
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.4), 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.stage-award-card.tier-1 .sac-code {
+  font-size: 1.65rem;
+  color: #b71c1c;
+}
+.stage-award-card.tier-1 .sac-pill-badge {
+  background: linear-gradient(135deg, #b71c1c, #7f1d1d);
+  color: #FFD700;
+  border: 1.5px solid #FFD700;
+  box-shadow: 0 2px 8px rgba(255, 215, 0, 0.4);
+}
+.stage-award-card.tier-1 .sac-name {
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #0f172a;
+}
+.stage-award-card.tier-1 .sac-gift {
+  color: #b45309;
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+/* 🥇 CẤP 2: GIẢI NHẤT (Đỏ Ruby Rượu Vang) */
+.stage-award-card.tier-2 {
+  border-left: 7px solid #e11d48;
+  border: 1.5px solid rgba(225, 29, 72, 0.35);
+  border-left-width: 7px;
+  box-shadow: 0 4px 16px rgba(225, 29, 72, 0.22), 0 4px 12px rgba(0, 0, 0, 0.18);
+}
+.stage-award-card.tier-2 .sac-code {
+  font-size: 1.5rem;
+  color: #b71c1c;
+}
+.stage-award-card.tier-2 .sac-pill-badge {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+.stage-award-card.tier-2 .sac-name {
+  font-size: 1.15rem;
+}
+.stage-award-card.tier-2 .sac-gift {
+  color: #be123c;
+  font-weight: 700;
+  font-size: 0.82rem;
+}
+
+/* --- HÀNG 2: CÁC GIẢI NHÌ (Row Second) --- */
+.stage-tier-row.row-second {
+  gap: 10px;
+}
+.stage-tier-row.row-second .stage-award-card {
+  min-height: 90px;
+  padding: 10px 14px;
+}
+
+/* 🥈 CẤP 3: GIẢI NHÌ (Đỏ Đô Sáng) */
+.stage-award-card.tier-3 {
+  border-left: 6px solid #dc2626;
+  border: 1.5px solid rgba(220, 38, 38, 0.3);
+  border-left-width: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+.stage-award-card.tier-3 .sac-code {
+  font-size: 1.4rem;
+  color: #b71c1c;
+}
+.stage-award-card.tier-3 .sac-pill-badge {
+  background: linear-gradient(135deg, #ff3b30, #b71c1c);
+  color: #ffffff;
+  border: 1px solid #ffffff;
+}
+.stage-award-card.tier-3 .sac-name {
+  font-size: 1.1rem;
+}
+.stage-award-card.tier-3 .sac-gift {
+  color: #991b1b;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+/* --- HÀNG 3: CÁC GIẢI BA (Row Third - 6 cột đều đặn) --- */
+.stage-tier-row.row-third {
+  gap: 8px;
+}
+.stage-tier-row.row-third .stage-award-card {
+  min-height: 80px;
+  padding: 8px 10px;
+}
+
+/* 🥉 CẤP 4: GIẢI BA (Cam Đồng Lễ Hội) */
+.stage-award-card.tier-4 {
+  border-left: 5px solid #ea580c;
+  border: 1px solid rgba(234, 88, 12, 0.25);
+  border-left-width: 5px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.16);
+}
+.stage-award-card.tier-4 .sac-code {
+  font-size: 1.25rem;
+  color: #b71c1c;
+}
+.stage-award-card.tier-4 .sac-pill-badge {
+  background: linear-gradient(135deg, #ea580c, #c2410c);
+  color: #ffffff;
+  font-size: 0.7rem;
+  padding: 2px 7px;
+  border: 1px solid #ffffff;
+}
+.stage-award-card.tier-4 .sac-name {
+  font-size: 0.95rem;
+  margin: 3px 0 4px;
+}
+.stage-award-card.tier-4 .sac-gift {
+  color: #c2410c;
+  font-weight: 600;
+  font-size: 0.72rem;
+}
+.stage-award-card.tier-4 .sac-phone {
+  font-size: 0.72rem;
+}
+
+@media (max-width: 1200px) {
+  .stage-tier-row {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)) !important;
+  }
+}
+
+/* Giữ lại fallback cho layout cũ nếu cần */
+.winners-summary-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* --- Animation row trượt vào từ trái --- */
+@keyframes sumRowSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-32px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- Hàng người trúng (nền trắng) --- */
+.summary-winner-row {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  border-bottom: 1px solid #ffcdd2;
+  background: #ffffff;
+  animation: sumRowSlideIn 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: background 0.15s ease;
+}
+
+.summary-winner-row:nth-child(even) {
+  background: #fff5f5;
+}
+
+.summary-winner-row:last-child {
+  border-bottom: none;
+}
+
+.summary-winner-row:hover {
+  background: #ffebee;
+}
+
+/* STT */
+.swh-stt {
+  min-width: 44px;
+  flex-shrink: 0;
+  text-align: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #b71c1c;
+  padding: 11px 6px;
+  border-right: 1px solid #ffcdd2;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(183, 28, 28, 0.04);
+}
+
+/* Mã quay */
+.swh-code {
+  min-width: 105px;
+  flex-shrink: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 900;
+  color: #b71c1c;
+  padding: 11px 16px;
+  border-right: 1px solid #ffcdd2;
+  white-space: nowrap;
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+}
+
+/* Tên đại lý */
+.swh-name {
+  flex: 1;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #1e293b;
+  padding: 11px 16px;
+  line-height: 1.3;
+}
+
+/* --- Nút ↺ Quay lại --- */
+.swh-redraw-btn {
+  flex-shrink: 0;
+  width: 38px;
+  height: 38px;
+  margin: 5px 10px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff3b30, #b71c1c);
+  border: 2.5px solid #ffffff;
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px rgba(183, 28, 28, 0.45);
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  padding: 0;
+  outline: none;
+}
+
+.swh-redraw-btn svg {
+  width: 17px;
+  height: 17px;
+  fill: currentColor;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.swh-redraw-btn:hover {
+  transform: scale(1.22);
+  box-shadow: 0 5px 18px rgba(183, 28, 28, 0.7);
+  background: linear-gradient(135deg, #ff1744, #8b0000);
+}
+
+.swh-redraw-btn:hover svg {
+  transform: rotate(-220deg);
+}
+
+.swh-redraw-btn:active {
+  transform: scale(0.9);
+}
+
+/* Tooltip quay lại */
+.swh-redraw-btn::after {
+  content: 'Quay lại';
+  position: absolute;
+  right: 52px;
+  top: 50%;
+  transform: translateY(-50%);
+  background: #1e293b;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 6px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.swh-redraw-btn:hover::after {
+  opacity: 1;
+}
+
+/* --- Panel trái: Thẻ Trắng Sứ Chữ Đỏ khi hiển thị 4 giải tổng kết --- */
+#allPrizesList.four-prizes {
+  gap: 8px;
+  padding: 4px;
+}
+
+#allPrizesList.four-prizes .all-prize-card {
+  min-height: 120px;
+}
+
+#allPrizesList.four-prizes .apc-img {
+  max-height: 68px;
+  height: 68px;
+}
+
+#allPrizesList.four-prizes .apc-prize-name {
+  font-size: 0.8rem !important;
+  padding: 3px 12px !important;
+  letter-spacing: 0.5px;
+}
+
+#allPrizesList.four-prizes .apc-detail {
+  font-size: 0.88rem;
+  padding: 4px 8px 6px;
+}
+
+#allPrizesList.four-prizes .apc-header {
+  padding: 6px 8px 3px;
+}
+
+#allPrizesList.four-prizes .apc-img-wrap {
+  padding: 4px 8px;
+}
+
+/* ==========================================================================
+   ⭐ PHONG CÁCH THIẾT KẾ MỚI CHO BẢNG TỔNG KẾT TẤT CẢ CÁC GIẢI (3 MÀN LED)
+   - Tối ưu không gian, không dùng số #1 #2
+   - Loại bỏ phụ đề chương trình theo yêu cầu
+   - Hiển thị đầy đủ 100% 4 phân cấp giải không bị tràn
+   ========================================================================== */
+
+/* --- 1. MÀN TRÁI: THẺ QUÀ TẶNG NỀN TRẮNG SỨ BO GÓC --- */
+.modern-prize-card {
+  background: #ffffff;
+  border: 1px solid #f0e6e6;
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-sizing: border-box;
+}
+
+.modern-prize-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+}
+
+.mpc-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.mpc-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.78rem;
+  color: #ffffff;
+  padding: 3px 12px;
+  border-radius: 20px;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.mpc-badge.tier-1 {
+  background: linear-gradient(135deg, #b91c1c, #991b1b);
+}
+.mpc-badge.tier-2 {
+  background: linear-gradient(135deg, #e11d48, #be123c);
+}
+.mpc-badge.tier-3 {
+  background: linear-gradient(135deg, #ea580c, #c2410c);
+}
+.mpc-badge.tier-4 {
+  background: linear-gradient(135deg, #d97706, #b45309);
+}
+
+.mpc-count {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: #b3001b;
+  letter-spacing: 0.5px;
+}
+
+.mpc-body {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mpc-img-box {
+  width: 52px;
+  height: 52px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  padding: 3px;
+  box-sizing: border-box;
+}
+
+.mpc-img-box img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.mpc-name {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+/* --- 2. MÀN CHÍNH GIỮA: VÒNG NGUYỆT QUẾ VÀNG & BẢNG TRẮNG PHÂN TẦNG --- */
+.final-wreath-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 6px;
+  animation: popIn 0.5s ease-out;
+}
+
+.final-wreath-header .wreath-leaf {
+  font-size: 2rem;
+  filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.6));
+  line-height: 1;
+}
+
+.final-wreath-header .wreath-leaf.right {
+  transform: scaleX(-1);
+}
+
+.final-title-text-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.final-title-main {
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1.1;
+  text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7), 0 0 20px rgba(255, 215, 0, 0.5);
+}
+
+.final-table-container.three-column-layout {
+  background: #ffffff !important;
+  border: 2px solid rgba(255, 215, 0, 0.75) !important;
+  box-shadow: 0 14px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(255, 215, 0, 0.25) !important;
+  border-radius: 14px !important;
+  padding: 8px 16px 8px !important;
+  position: relative !important;
+  max-height: calc(100% - 10px) !important;
+  max-width: 1080px !important;
+  width: 100% !important;
+  margin: 0 auto !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.stage-summary-sub-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 0 8px 6px;
+  flex-shrink: 0;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.sssh-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sssh-trophy {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.sssh-title {
+  color: #b3001b;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.sssh-right {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #475569;
+}
+
+.sssh-total-num {
+  color: #d90429;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+
+/* --- 2. MÀN CHÍNH GIỮA: MASTER TABLE HỢP NHẤT (CĂN GIỮA TOẢ RA TỪ TÂM) --- */
+.summary-master-table-wrap {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-master-table {
+  width: 100%;
+  height: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.summary-master-table thead th {
+  background: #f1f5f9 !important;
+  color: #1e293b !important;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.88rem;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 8px 12px;
+  border-bottom: 3px solid #94a3b8 !important;
+  vertical-align: middle;
+  text-align: center !important;
+}
+
+.summary-master-table thead th:not(:last-child) {
+  border-right: 2px solid #cbd5e1 !important;
+}
+
+/* Đường kẻ ngang ngăn cách giữa các hàng */
+.summary-master-table tbody tr td {
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+/* ⭐ BORDER PHÂN TẦNG RÕ RỆT GIỮA CÁC CẤP GIẢI (3px sắc nét) */
+.summary-master-table tbody tr.tier-boundary-row > td {
+  border-top: 3.5px solid #94a3b8 !important;
+}
+
+.summary-master-table tbody tr:first-child.tier-boundary-row > td {
+  border-top: none !important;
+}
+
+/* Đường viền dọc phân tách rõ 3 cột */
+.summary-master-table td.smt-prize-cell {
+  border-right: 2px solid #cbd5e1 !important;
+}
+
+.summary-master-table td.smt-code-cell {
+  border-right: 2px solid #cbd5e1 !important;
+}
+
+/* Zebra striping nhẹ giữa các dòng cho các giải có nhiều người trúng (Giải Ba) */
+.summary-master-table tbody tr:nth-child(even) .smt-code-cell,
+.summary-master-table tbody tr:nth-child(even) .smt-name-cell {
+  background: #f8fafc;
+}
+
+.summary-master-table tbody tr:hover .smt-code-cell,
+.summary-master-table tbody tr:hover .smt-name-cell {
+  background: #fffdf0;
+}
+
+/* Cột GIẢI THƯỞNG: Căn giữa, có vạch màu bên trái nhận diện phân cấp */
+.smt-prize-cell {
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 6px 12px;
+  background: #ffffff;
+}
+
+.smt-prize-cell.tier-1 {
+  border-left: 7px solid #eab308 !important;
+  background: #fffdf5 !important;
+}
+.smt-prize-cell.tier-2 {
+  border-left: 7px solid #e11d48 !important;
+  background: #fff8f8 !important;
+}
+.smt-prize-cell.tier-3 {
+  border-left: 7px solid #ea580c !important;
+  background: #fffaf5 !important;
+}
+.smt-prize-cell.tier-4 {
+  border-left: 7px solid #ca8a04 !important;
+  background: #fefcf5 !important;
+}
+
+.smt-prize-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 0.98rem;
+  line-height: 1.25;
+  text-align: center;
+  margin-bottom: 3px;
+}
+
+.smt-prize-cell.tier-1 .smt-prize-name { color: #b3001b; }
+.smt-prize-cell.tier-2 .smt-prize-name { color: #e11d48; }
+.smt-prize-cell.tier-3 .smt-prize-name { color: #ea580c; }
+.smt-prize-cell.tier-4 .smt-prize-name { color: #d97706; }
+
+.smt-prize-pill {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.72rem;
+  padding: 2px 10px;
+  border-radius: 12px;
+  display: inline-block;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.smt-prize-pill.tier-1 { background: #fef08a; color: #854d0e; border: 1px solid #fde047; }
+.smt-prize-pill.tier-2 { background: #fee2e2; color: #991b1b; border: 1px solid #fecdd3; }
+.smt-prize-pill.tier-3 { background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+.smt-prize-pill.tier-4 { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+/* Cột MÃ SỐ: Căn giữa làm trục tâm, số đỏ to rõ nổi bật */
+.smt-code-cell {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 1.22rem;
+  color: #d90429;
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 5px 10px;
+  letter-spacing: 0.5px;
+}
+
+/* Cột TÊN CỬA HÀNG / KHÁCH HÀNG: Căn giữa cân đối, chữ đậm nét */
+.smt-name-cell {
+  font-family: 'Montserrat', 'Segoe UI', Roboto, sans-serif;
+  font-weight: 800;
+  font-size: 1.02rem;
+  color: #0f172a;
+  text-align: center !important;
+  vertical-align: middle !important;
+  padding: 5px 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.smt-empty-cell {
+  color: #94a3b8;
+  font-style: italic;
+  text-align: center;
+  vertical-align: middle;
+  padding: 8px;
+}
+
+.stb-ribbon-decor {
+  position: absolute;
+  bottom: 2px;
+  left: 4px;
+  pointer-events: none;
+  opacity: 0.85;
+  z-index: 2;
+}
+
+/* --- 3. MÀN PHẢI: TIMELINE DANH SÁCH TRÚNG GIẢI (GỌN GÀNG, KHÔNG SỐ #1, #2) --- */
+.modern-timeline-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  background: #ffffff;
+  border: 1px solid #f3e8e8;
+  border-radius: 8px;
+  margin-bottom: 4px;
+  gap: 8px;
+  box-sizing: border-box;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.modern-timeline-item:hover {
+  transform: translateX(2px);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+}
+
+.mti-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.25;
+  gap: 1px;
+}
+
+.mti-code-line {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.mti-label {
+  color: #64748b;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.mti-code-val {
+  color: #d90429;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 900;
+  font-size: 0.95rem;
+}
+
+.mti-guest {
+  color: #0f172a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+.mti-badge {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.3px;
+}
+
+.mti-badge.tier-1 {
+  background: #fef08a;
+  color: #854d0e;
+}
+.mti-badge.tier-2 {
+  background: #fff1f2;
+  color: #e11d48;
+  border: 1px solid #fecdd3;
+}
+.mti-badge.tier-3 {
+  background: #fff7ed;
+  color: #ea580c;
+  border: 1px solid #ffedd5;
+}
+.mti-badge.tier-4 {
+  background: #fefce8;
+  color: #ca8a04;
+  border: 1px solid #fef08a;
+}
+

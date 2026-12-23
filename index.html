@@ -1,0 +1,1879 @@
+<!doctype html>
+<html lang="vi">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Year End Party – Tết 2027 | PMT CORP</title>
+
+  <script src="led-config.js"></script>
+  <link rel="stylesheet" href="event.css">
+  <script src="tocdoquay.js"></script>
+  <script src="draw-engine.js"></script>
+
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tsparticles@2.11.0/tsparticles.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+  <link rel="icon" id="appFavicon" href="Logo/logo PMT giua.png" type="image/png" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <!-- Script tạo favicon vuông: logo hiển thị đầy đủ, không bị cắt, không bị méo -->
+  <script>
+    (function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var size = 64;
+          var canvas = document.createElement('canvas');
+          canvas.width = size;
+          canvas.height = size;
+          var ctx = canvas.getContext('2d');
+          // Tính tỉ lệ để logo vừa khít ô vuông (contain)
+          var scale = Math.min(size / img.width, size / img.height);
+          var w = img.width * scale;
+          var h = img.height * scale;
+          var x = (size - w) / 2;
+          var y = (size - h) / 2;
+          ctx.drawImage(img, x, y, w, h);
+          var link = document.getElementById('appFavicon');
+          if (link) link.href = canvas.toDataURL('image/png');
+        } catch (e) {
+          // Bỏ qua nếu chạy trực tiếp qua giao thức file://
+        }
+      };
+      img.src = 'Logo/logo PMT giua.png';
+    })();
+  </script>
+  <link rel="stylesheet" href="style.css?v=14" />
+  <link rel="stylesheet" href="tet2027-theme.css?v=3" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Google+Sans:wght@400;500;700&family=Montserrat:wght@700;800;900&family=Roboto:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+
+  <style>
+    /* --- CSS GOOGLE SANS & MODAL QUẢN LÝ DATABASE SUPABASE (FULL STAGE & CENTER POPUPS) --- */
+    .db-stage-modal, .db-submodal-overlay {
+      font-family: 'Google Sans', 'Google Sans Flex', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    }
+
+    .db-stage-modal {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 150;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(6px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 8px;
+      box-sizing: border-box;
+    }
+
+    .db-modal-box {
+      font-family: 'Google Sans', 'Google Sans Flex', sans-serif !important;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      border-radius: 10px;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+      color: #0f172a;
+      overflow: hidden;
+      animation: dbModalPop 0.2s ease-out;
+    }
+
+    @keyframes dbModalPop {
+      from { transform: scale(0.97); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .db-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: #0f172a;
+      border-bottom: 2px solid #334155;
+    }
+
+    .db-modal-header h3 {
+      font-family: 'Google Sans', sans-serif !important;
+      margin: 0;
+      color: #f8fafc;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .db-close-btn {
+      background: none;
+      border: none;
+      color: #94a3b8;
+      font-size: 2.2rem;
+      cursor: pointer;
+      line-height: 1;
+      transition: color 0.2s, transform 0.1s;
+    }
+    .db-close-btn:hover {
+      color: #ffffff;
+      transform: scale(1.1);
+    }
+
+    .db-modal-body {
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      overflow: hidden;
+      flex: 1;
+      background: #ffffff;
+    }
+
+    .db-action-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f8fafc;
+      padding: 14px 20px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .db-search-input {
+      flex: 1;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 16px;
+      color: #0f172a;
+      font-size: 1rem;
+      height: 44px;
+      font-family: 'Google Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+      box-sizing: border-box;
+    }
+    .db-search-input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .btn-download-template {
+      background: #475569;
+      color: #ffffff;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 6px;
+      padding: 0 18px;
+      height: 44px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-download-template:hover {
+      background: #334155;
+      transform: translateY(-1px);
+    }
+
+    .btn-import-excel {
+      background: #0284c7;
+      color: #ffffff;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 6px;
+      padding: 0 20px;
+      height: 44px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-import-excel:hover {
+      background: #0369a1;
+      transform: translateY(-1px);
+    }
+
+    .btn-open-add-modal {
+      background: #10b981;
+      color: #ffffff;
+      font-family: 'Google Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      border: none;
+      border-radius: 6px;
+      padding: 0 20px;
+      height: 44px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-open-add-modal:hover {
+      background: #059669;
+      transform: translateY(-1px);
+    }
+
+    .db-total-count {
+      font-size: 0.95rem;
+      color: #1e293b;
+      white-space: nowrap;
+      font-weight: 700;
+      background: #ffffff;
+      padding: 10px 18px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .db-table-wrapper {
+      flex: 1;
+      overflow-y: auto;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      background: #ffffff;
+    }
+
+    .db-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 1rem;
+      font-family: 'Google Sans', sans-serif;
+    }
+    .db-table th {
+      position: sticky;
+      top: 0;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 12px 18px;
+      text-align: left;
+      border-bottom: 2px solid #cbd5e1;
+      z-index: 1;
+    }
+    .db-table td {
+      padding: 12px 18px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #0f172a;
+    }
+    .db-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+    .db-table tr:hover {
+      background: #e2e8f0;
+    }
+
+    .db-code-badge {
+      display: inline-block;
+      background: #dbeafe;
+      color: #1e40af;
+      font-weight: 700;
+      font-family: 'Google Sans', monospace;
+      padding: 4px 12px;
+      border-radius: 6px;
+      font-size: 1.05rem;
+    }
+
+    .btn-db-edit, .btn-db-delete {
+      padding: 7px 16px;
+      border-radius: 6px;
+      border: none;
+      font-size: 0.9rem;
+      font-weight: 700;
+      font-family: 'Google Sans', sans-serif;
+      cursor: pointer;
+      margin: 0 3px;
+      transition: background 0.2s;
+    }
+    .btn-db-edit {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .btn-db-edit:hover {
+      background: #0369a1;
+    }
+    .btn-db-delete {
+      background: #ef4444;
+      color: #ffffff;
+    }
+    .btn-db-delete:hover {
+      background: #dc2626;
+    }
+
+    /* --- SUB-MODALS CĂN GIỮA MÀN HÌNH CHO THÊM / SỬA / XÓA --- */
+    .db-submodal-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 300;
+      background: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    .db-submodal-box {
+      background: #ffffff;
+      border-radius: 12px;
+      width: 100%;
+      max-width: 520px;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.5);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      animation: dbModalPop 0.22s ease-out;
+      border: 1px solid #cbd5e1;
+      font-family: 'Google Sans', sans-serif !important;
+    }
+
+    .db-submodal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background: #0f172a;
+      color: #ffffff;
+    }
+
+    .db-submodal-header h4 {
+      margin: 0;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: #f8fafc;
+      font-family: 'Google Sans', sans-serif !important;
+    }
+
+    .db-delete-header {
+      background: #991b1b !important;
+    }
+
+    .db-submodal-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .db-form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .db-form-group label {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #334155;
+    }
+    .db-form-group input {
+      height: 46px;
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 1.05rem;
+      font-family: 'Google Sans', sans-serif;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .db-form-group input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    }
+
+    .db-submodal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 12px;
+      padding: 16px 24px;
+      background: #f8fafc;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .btn-submodal-cancel {
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 22px;
+      cursor: pointer;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-submodal-cancel:hover {
+      background: #cbd5e1;
+    }
+
+    .btn-submodal-save {
+      background: #2563eb;
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 24px;
+      cursor: pointer;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-submodal-save:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-submodal-delete {
+      background: #dc2626;
+      color: #ffffff;
+      font-weight: 700;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 24px;
+      cursor: pointer;
+      font-family: 'Google Sans', sans-serif;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .btn-submodal-delete:hover {
+      background: #b91c1c;
+    }
+  </style>
+  <link rel="stylesheet" href="finale.css">
+</head>
+
+<body class="opening">
+  <canvas id="fireworks"></canvas>
+
+  <div id="tsparticles"></div>
+
+  <audio id="audioSpin" src="audio/nhacnen.mp3" loop></audio>
+  <audio id="audioWin" src="audio/tingting.mp3"></audio>
+  <audio id="audioFinal" src="audio/nhaccongbogiai.mp3" loop></audio>
+
+  <header class="app-header">
+    <svg class="springDefs" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="petalTint" x2="0" y2="1">
+          <stop stop-color="#fff4e6"/><stop offset=".38" stop-color="#ffb4bd"/><stop offset="1" stop-color="#db3667"/>
+        </linearGradient>
+        <linearGradient id="barkTint" x2="0" y2="1">
+          <stop stop-color="#d89456"/><stop offset=".2" stop-color="#92502c"/><stop offset=".65" stop-color="#582118"/><stop offset="1" stop-color="#320f13"/>
+        </linearGradient>
+        <g id="peachPetal">
+          <path d="M0 2 C-14 -6 -12 -25 -2 -21 L0 -19 Q7 -25 10 -16 C12 -10 6 -3 0 2" fill="url(#petalTint)" stroke="#ffdaaf" stroke-width=".45"/>
+          <path d="M0 0 Q-5 -8 -4 -14 M0 0 Q5 -9 6 -13" stroke="#b93055" stroke-width=".6" opacity=".4" fill="none"/>
+        </g>
+        <g id="bloom"><use href="#peachPetal" transform="rotate(0)"/><use href="#peachPetal" transform="rotate(72)"/><use href="#peachPetal" transform="rotate(144)"/><use href="#peachPetal" transform="rotate(216)"/><use href="#peachPetal" transform="rotate(288)"/><circle r="5" fill="#bb2942"/><g transform="rotate(0)"><path d="M0 0L0 -7" stroke="#ffe995" stroke-width=".7"/><circle cy="-7" r="1.15" fill="#ffe9a2"/></g><g transform="rotate(40)"><path d="M0 0L0 -7" stroke="#ffe995" stroke-width=".7"/><circle cy="-7" r="1.15" fill="#ffe9a2"/></g><g transform="rotate(80)"><path d="M0 0L0 -7" stroke="#ffe995" stroke-width=".7"/><circle cy="-7" r="1.15" fill="#ffe9a2"/></g><g transform="rotate(120)"><path d="M0 0L0 -7" stroke="#ffe995" stroke-width=".7"/><circle cy="-7" r="1.15" fill="#ffe9a2"/></g><g transform="rotate(160)"><path d="M0 0L0 -7" stroke="#ffe995" stroke-width=".7"/><circle cy="-7" r="1.15" fill="#ffe9a2"/></g><g transform="rotate(200)"><path d="M0 0L0 -7" stroke="#ffe995" stroke-width=".7"/><circle cy="-7" r="1.15" fill="#ffe9a2"/></g><g transform="rotate(240)"><path d="M0 0L0 -7" stroke="#ffe995" stroke-width=".7"/><circle cy="-7" r="1.15" fill="#ffe9a2"/></g><g transform="rotate(280)"><path d="M0 0L0 -7" stroke="#ffe995" stroke-width=".7"/><circle cy="-7" r="1.15" fill="#ffe9a2"/></g><g transform="rotate(320)"><path d="M0 0L0 -7" stroke="#ffe995" stroke-width=".7"/><circle cy="-7" r="1.15" fill="#ffe9a2"/></g></g>
+        <g id="bud">
+          <path d="M0 1Q-10 -9 0 -15Q10 -8 0 1" fill="url(#petalTint)"/>
+          <path d="M0 3L-6 -5L0 -2L5 -5Z" fill="#de9646"/>
+        </g>
+        <g id="flowerBranch">
+          <path d="M-6 38Q55 65 98 53L151 65Q185 64 218 41L267 44L318 53Q360 31 400 49L447 56L504 47L552 29L505 50L449 60L398 53Q357 37 318 59L266 51L220 50Q173 78 149 75L96 65Q49 82 -6 60Z" fill="url(#barkTint)" stroke="#e39957" stroke-width=".7"/>
+          <g fill="none" stroke="#57201a" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M25 59Q54 46 66 34L70 10M88 60Q113 42 126 17M170 67L201 32L218 10M251 46L281 67L305 79L337 86M314 54L345 36L379 13M422 54L447 45L463 24" stroke-width="4"/>
+            <path d="M23 61L62 86M107 44L98 22M155 67L160 92M199 36L178 30L166 12M213 45L246 54M293 54L275 38L269 13M364 46L389 34M328 46L312 26M449 57L413 79M482 51L481 64M502 48L538 47" stroke-width="2.5"/>
+          </g>
+          <path d="M1 51Q59 70 93 57L136 66M229 44L266 47L309 54M350 41L377 18M270 55L300 78L326 84M400 50L446 57L491 51" fill="none" stroke="#edb367" stroke-width="1.3"/>
+          <use href="#bud" transform="translate(62 86) rotate(147) scale(1)" />
+          <use href="#bud" transform="translate(98 22) rotate(-42) scale(0.9)" />
+          <use href="#bud" transform="translate(126 17) rotate(5) scale(0.8)" />
+          <use href="#bud" transform="translate(160 92) rotate(124) scale(0.8)" />
+          <use href="#bud" transform="translate(219 10) rotate(32) scale(0.78)" />
+          <use href="#bud" transform="translate(246 54) rotate(145) scale(0.6)" />
+          <use href="#bud" transform="translate(312 26) rotate(-35) scale(0.8)" />
+          <use href="#bud" transform="translate(337 86) rotate(136) scale(0.9)" />
+          <use href="#bud" transform="translate(378 13) rotate(39) scale(0.8)" />
+          <use href="#bud" transform="translate(413 79) rotate(-125) scale(0.8)" />
+          <use href="#bud" transform="translate(463 24) rotate(12) scale(0.66)" />
+          <use href="#bud" transform="translate(538 47) rotate(72) scale(0.8)" />
+          <use href="#bud" transform="translate(553 29) rotate(44) scale(0.7)" />
+          <use href="#bloom" transform="translate(33 68) rotate(23) scale(1.1)" />
+          <use href="#bloom" transform="translate(66 39) rotate(72) scale(0.69)" />
+          <use href="#bloom" transform="translate(116 60) rotate(-8) scale(0.98)" />
+          <use href="#bloom" transform="translate(144 76) rotate(31) scale(0.8)" />
+          <use href="#bloom" transform="translate(168 61) rotate(12) scale(0.51)" />
+          <use href="#bloom" transform="translate(201 26) rotate(52) scale(0.9)" />
+          <use href="#bloom" transform="translate(231 34) rotate(0) scale(0.6)" />
+          <use href="#bloom" transform="translate(283 67) rotate(27) scale(1.03)" />
+          <use href="#bloom" transform="translate(308 83) rotate(0) scale(0.53)" />
+          <use href="#bloom" transform="translate(349 39) rotate(11) scale(0.82)" />
+          <use href="#bloom" transform="translate(389 34) rotate(48) scale(0.51)" />
+          <use href="#bloom" transform="translate(425 59) rotate(2) scale(0.65)" />
+          <use href="#bloom" transform="translate(481 64) rotate(18) scale(0.54)" />
+          <use href="#bloom" transform="translate(511 42) rotate(25) scale(0.4)" />
+          <use href="#bloom" transform="translate(69 10) rotate(56) scale(0.44)" />
+          <use href="#bloom" transform="translate(269 13) rotate(4) scale(0.5)" />
+          <use href="#bloom" transform="translate(167 12) rotate(0) scale(0.43)" />
+        </g>
+      </defs>
+    </svg>
+    <svg class="peachSprig leftSprig" aria-hidden="true" viewBox="0 0 590 110" preserveAspectRatio="xMinYMid meet"><use href="#flowerBranch"/></svg>
+    <svg class="peachSprig rightSprig" aria-hidden="true" viewBox="0 0 590 110" preserveAspectRatio="xMinYMid meet"><use href="#flowerBranch" transform="translate(-16 102) scale(1 -0.9)"/></svg>
+    <div class="goldTrail" aria-hidden="true"></div>
+    <div class="header-logos">
+      <img src="Logo/logo HV trai.png" alt="Logo Trái" class="header-logo" onerror="this.style.display='none'" />
+      <div class="header-brand-center">
+        <img src="Logo/logo PMT giua.png" alt="PMT CORP" class="header-logo" onclick="if (!busy) window.location.reload()"
+          title="PMT CORP - Bấm để tải lại trang" onerror="this.style.display='none'" />
+      </div>
+      <img src="Logo/logo MC phai.png" alt="Logo Phải" class="header-logo" id="logoVPPhai"
+        onerror="this.style.display='none'" />
+    </div>
+  </header>
+  <div class="petalDrift" aria-hidden="true"></div>
+
+  <!-- Tùy chọn bật/tắt âm thanh & chế độ trình chiếu toàn màn hình -->
+  <div class="stage-top-controls">
+    <button class="utility-btn" id="settingsBtn" title="Cài đặt chương trình" aria-label="Cài đặt chương trình">⚙</button>
+    <button type="button" id="soundToggleBtn" class="utility-btn" onclick="TetSoundEngine.toggle()" title="Bật / Tắt âm thanh">
+      <svg class="icon-sound-on" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>
+      <svg class="icon-sound-off" viewBox="0 0 24 24" style="display:none;"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>
+      <span class="sound-label">Âm thanh: BẬT</span>
+    </button>
+    <button type="button" id="fullscreenToggleBtn" class="utility-btn" onclick="toggleFullscreen()" title="Toàn màn hình (LED Sân khấu)">
+      <svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>
+      <span>Toàn màn hình</span>
+    </button>
+  </div>
+
+  <div class="alert-box" id="quitAlert">
+    <h2 style="color: var(--tet-red-bright); margin-bottom: 10px">⚠️ CẢNH BÁO</h2>
+    <p id="quitMsg" style="font-size: 1.2rem; color: #333; margin-bottom: 20px">
+      Nhân viên này đã nghỉ việc!
+    </p>
+    <button onclick="closeQuitAlert()" style="
+          background: #555;
+          color: #fff;
+          padding: 10px 30px;
+          border: none;
+          border-radius: 5px;
+          cursor: pointer;
+        ">
+      QUAY LẠI
+    </button>
+  </div>
+
+  <dialog id="confirmModal" class="settings" aria-labelledby="resetTitle" aria-describedby="resetQuestion">
+    <h2 id="resetTitle">Xác nhận đặt lại chương trình</h2>
+    <p id="resetQuestion"></p>
+    <footer>
+      <button autofocus onclick="closeConfirmModal()">Hủy bỏ</button>
+      <button class="primary" onclick="executeReset()">Đồng ý đặt lại</button>
+    </footer>
+  </dialog>
+  <div class="container">
+    <div class="tet-panel prize-panel">
+
+      <!-- View bình thường khi đang quay giải -->
+      <div id="singlePrizeView"
+        style="display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%;">
+        <div class="prize-title-box">
+          <div class="prize-name" id="displayPrizeTitle">GIẢI THƯỞNG</div>
+        </div>
+        <img src="" id="prizeImage" class="prize-img" alt="Hình giải thưởng" style="display: none" />
+        <div id="displayPrizeDetail" class="prize-detail"></div>
+      </div>
+
+      <div id="allPrizesView">
+        <div class="showcaseTitle">PHẦN THƯỞNG</div>
+        <div id="allPrizesList"></div>
+      </div>
+    </div>
+
+    <div class="tet-panel stage-area">
+      <!-- MÀN HÌNH POPUP CHÍNH NẰM TRỌN TRONG MÀN LED CHÍNH 7x3 -->
+      <div id="finalScreen" class="final-screen">
+        <canvas id="popupFireworks"></canvas>
+
+        <h1 class="final-title">
+          <span id="finalTitleText">DANH SÁCH TRÚNG GIẢI</span>
+        </h1>
+        <img id="summaryPrizeImg" src="" alt="Giải thưởng" />
+
+        <div class="final-table-container" id="finalTableContainer">
+          <table class="final-table" id="finalTable">
+            <thead>
+              <tr>
+                <th style="width: 60px">STT</th>
+                <th style="width: 140px">GIẢI</th>
+                <th style="width: 120px">MÃ NV</th>
+                <th style="width: 240px">HỌ TÊN</th>
+                <th style="width: 100px; text-align: center;">QUAY LẠI</th>
+              </tr>
+            </thead>
+            <tbody id="finalTableBody"></tbody>
+          </table>
+
+
+        </div>
+
+        <section id="finaleBoard">
+          <div id="winnerTotal"></div>
+          <div id="threeColumnGrid"></div>
+          <nav id="finalePages" hidden aria-label="Trang kết quả">
+            <button id="prevFinale" aria-label="Trang trước">‹</button>
+            <span id="pageInfo"></span>
+            <button id="nextFinale" aria-label="Trang sau">›</button>
+            <button id="pauseFinale">Tạm dừng</button>
+          </nav>
+        </section>
+        <div id="saveStatusBanner" class="save-status-banner" style="display:none;"></div>
+
+        <div class="modal-btn-group" id="finalBtnGroup">
+          <button id="finalBtn" class="final-btn" onclick="handleFinalBtnClick()">
+            TIẾP TỤC
+          </button>
+        </div>
+        <p id="redrawHint"
+          style="display:none; margin-top:14px; color:rgba(255,255,255,0.6); font-size:0.92rem; font-style:italic; position:relative; z-index:2; text-align:center; line-height:2;">
+          Nhấn <kbd
+            style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.35);border-radius:5px;padding:2px 8px;font-weight:700;color:#FFD700;">R</kbd>
+          nếu người trúng vắng mặt để quay bù
+        </p>
+      </div>
+
+      <!-- OVERLAY ẢNH TẤT CẢ GIẢI THƯỞNG (Phím 1 = hiện, Phím 2 = ẩn) - Nằm trọn trong màn LED chính 7x3 -->
+      <div id="awardThumbOverlay" class="award-thumb-overlay" onclick="hideAwardThumb()">
+        <img src="img/tatcagiaithuong.png" alt="Tất cả giải thưởng" class="award-full-img"
+          onerror="if(this.src.endsWith('.png')){this.src='img/tatcagiaithuong.jpg';}" />
+      </div>
+
+      <!-- Wrapper mới chứa slots và nút quay -->
+      <div class="slots-and-button-wrapper">
+        <div class="slots-wrapper" title="Ctrl + kéo để di chuyển • Shift + kéo hoặc lăn chuột để đổi cỡ • Ctrl + nhấp đúp để đặt lại">
+          <div class="slot-window">
+            <div class="reel" id="reel0">
+              <div class="reel-cell">0</div>
+            </div>
+          </div>
+          <div class="slot-window">
+            <div class="reel" id="reel1">
+              <div class="reel-cell">0</div>
+            </div>
+          </div>
+          <div class="slot-window">
+            <div class="reel" id="reel2">
+              <div class="reel-cell">0</div>
+            </div>
+          </div>
+          <div class="slot-window"><div class="reel" id="reel3"></div></div>
+          <div class="slot-window"><div class="reel" id="reel4"></div></div>
+          <div class="slot-window"><div class="reel" id="reel5"></div></div>
+        </div>
+      </div>
+
+
+      <div class="winner-info-area">
+        <div id="winnerInfo" title="Ctrl + kéo để di chuyển • Shift + kéo hoặc lăn chuột để đổi cỡ • Ctrl + nhấp đúp để đặt lại">
+          <div class="winner-name">TẾT 2027</div>
+        </div>
+      </div>
+
+      <p class="instruction-text" id="introDate">
+        Chúc Mừng Năm Mới An Khang Thịnh Vượng • 2027
+      </p>
+
+      <div class="shortcut-hint-bar" id="shortcutHintBar">
+        <span><kbd>Enter</kbd> / <kbd>Space</kbd> <span id="turnHint">Quay hoặc tiếp tục</span></span>
+        <span><kbd>R</kbd> Hủy khi đang quay · Quay bù khi có kết quả</span>
+      </div>
+    </div>
+
+
+    <div class="tet-panel sidebar">
+      <div class="sidebar-header" onclick="testShowSummary()" style="cursor: pointer;" title="Bấm để xem Bảng Tổng Kết (hoặc phím số 3)">
+        <h3>DANH SÁCH TRÚNG GIẢI</h3>
+      </div>
+
+      <div class="history-list" id="historyList"></div>
+      <div id="rightPrizes"></div>
+
+      <div class="sidebar-footer">
+        <button onclick="exportToPDF()" class="icon-btn" data-tooltip="Tải danh sách PDF">
+          <svg viewBox="0 0 24 24">
+            <path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Nút quay – kéo thả tự do, đặt trực tiếp vào body để tránh bị backdrop-filter giam -->
+  <div class="spin-button-wrapper" id="spinBtnWrapper">
+    <div class="drag-handle" id="dragHandle"></div>
+    <span class="drag-tip">Ctrl + kéo để di chuyển<br>Shift + kéo hoặc lăn chuột để đổi cỡ</span>
+    <button class="btn-spin" id="spinBtn" title="Giữ Shift và kéo sang phải để phóng to, sang trái để thu nhỏ" onclick="controlTurn()">
+      BẮT ĐẦU<br>QUAY
+    </button>
+  </div>
+
+
+
+  <div id="saveToast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <dialog id="abortTurn" class="settings" aria-labelledby="abortTitle">
+    <form method="dialog">
+      <h2 id="abortTitle">Hủy lượt quay này?</h2>
+      <p>Quay về trạng thái sẵn sàng của cùng giải. Lượt này không tính kết quả.</p>
+      <footer>
+        <button value="resume" autofocus>Tiếp tục quay</button>
+        <button class="primary" value="abort">Hủy lượt quay</button>
+      </footer>
+    </form>
+  </dialog>
+  <dialog id="prizes" class="settings">
+    <header><h2>Cài đặt chương trình</h2><button type="button" id="closePrefs">Đóng</button></header>
+    <nav class="prefTabs">
+      <button type="button" id="showPrizes">Cơ cấu giải thưởng</button>
+      <button type="button" id="showStaff">Danh sách nhân viên</button>
+      <button type="button" id="showStage">Ảnh nền</button>
+      <button type="button" id="showDisplay">Hiển thị</button>
+      <button type="button" id="showMode">Phương án quay</button>
+      <button type="button" id="showReset">Đặt lại chương trình</button>
+    </nav>
+    <form id="modeForm" hidden>
+      <div id="pairBanner" hidden>Mã kết nối <strong id="pairCode"></strong></div>
+      <div class="prefBody">
+        <div class="modeGrid">
+          <div>
+            <label><input type="radio" name="scenario" value="auto"> Phương án 1 · Tự động
+              <span>Quay và dừng theo thời gian, số người mỗi lượt đã đặt cho từng giải.</span></label>
+            <label><input type="radio" name="scenario" value="manual"> Phương án 2 · Quay từng lượt
+              <span>Mỗi lượt một người. Nhấn Quay, chờ đếm ngược và quay ít nhất 3 giây. Nhấn Dừng để các ô giảm tốc theo cấu hình giải.</span></label>
+            <label><input id="allowNext" type="checkbox"> Cho phép bấm Tiếp tục trên điện thoại</label>
+            <p>Máy chính có thể dùng Enter hoặc Space để quay, dừng và tiếp tục.</p>
+          </div>
+          <div class="pairBox">
+            <h3>Điều khiển từ xa</h3>
+            <p id="linkStatus" role="status"></p>
+            <div id="pairDetails" hidden>
+              <div id="pairQR"></div>
+              
+              <p id="linkHint"></p>
+              <a id="pairURL" target="_blank" rel="noreferrer">Mở trang điều khiển</a>
+            </div>
+            <button type="button" id="makeLink">Tạo mã kết nối</button>
+            <button type="button" id="endLink" hidden>Ngắt kết nối</button>
+          </div>
+        </div>
+      </div>
+      <footer><span>Mỗi lần tạo mã mới, điện thoại cũ sẽ bị ngắt kết nối.</span><button class="primary">Lưu phương án</button></footer>
+    </form>
+    <form id="resetForm" hidden>
+      <div class="prefBody">
+        <section class="resetPanel">
+          <h3>Đặt lại kết quả quay</h3>
+          <p id="resetInfo"></p>
+          <p>Danh sách nhân viên, cơ cấu giải, ảnh nền và cài đặt hiển thị vẫn được giữ nguyên.</p>
+          <button type="button" class="primary" id="resetProgram" onclick="requestReset()">Đặt lại chương trình</button>
+        </section>
+      </div>
+    </form>
+    <form id="displayForm" hidden>
+      <div class="prefBody">
+      <div id="displayBar" aria-hidden="true"><span>Giải</span><span>Quay số</span><span>Kết quả</span></div>
+      <p>Chiều rộng trái / giữa / phải &nbsp; <strong id="displayRatio"></strong></p>
+      <div class="stageGrid">
+        <fieldset id="leftSizes"><legend>Giải thưởng bên trái</legend></fieldset>
+        <fieldset id="rightSizes"><legend>Người trúng bên phải</legend></fieldset>
+      </div>
+      <p>100% là kích thước ban đầu, riêng ảnh tính theo chiều rộng trong cột. Đóng mà chưa lưu để hủy thay đổi.</p>
+      
+      </div>
+      <p id="displayError" role="alert"></p>
+      <footer><button type="button" id="defaultDisplay">Khôi phục mặc định</button><button class="primary">Lưu hiển thị</button></footer>
+    </form>
+    <form id="staffForm" hidden>
+      <div class="prefBody">
+      <p id="sourceInfo"></p>
+      <div class="staffTools">
+        <input id="dbSearchInput" type="search" aria-label="Tìm nhân viên" placeholder="Tìm mã NV, họ tên, bộ phận…">
+        <button type="button" id="newStaff">＋ Thêm</button>
+        <button type="button" id="chooseList">Nhập Excel</button>
+        <input id="importList" type="file" accept=".xlsx,.xls,.csv" hidden>
+        <button type="button" id="exportList">Xuất Excel</button>
+      </div>
+      <p id="staffHint">Bấm vào ô để sửa. Nhấn Enter để lưu các dòng đã sửa.</p>
+      <div class="staffScroll">
+        <table aria-label="Danh sách nhân viên">
+          <thead><tr><th>Mã NV</th><th>Họ tên</th><th>Bộ phận</th></tr></thead>
+          <tbody id="dbTableBody"></tbody>
+        </table>
+        <p id="noStaff" hidden></p>
+      </div>
+      
+      </div>
+      <p id="staffMessage" role="status"></p>
+      <footer>
+        <strong id="dbTotalCount"></strong>
+        <div>
+          <button type="button" id="undoStaff">Hủy sửa</button>
+          <button class="primary" id="saveStaff">Lưu thay đổi</button>
+        </div>
+      </footer>
+    </form>
+    <form id="stageForm" hidden>
+      <fieldset id="stageFields">
+      <div class="prefBody">
+        <div class="stageGrid">
+          <div>
+            <img id="photoSource" alt="" hidden>
+            <div id="stagePreview" role="img" aria-label="Xem trước ảnh nền, kéo để chỉnh vị trí"></div>
+            <label>Thu phóng <output id="zoomValue">100%</output>
+              <input id="photoZoom" type="range" min="100" max="300" step="1" value="100">
+            </label>
+            <div class="frameButtons">
+              <button type="button" id="fillPhoto">Phủ kín</button>
+              <button type="button" id="fitPhoto">Hiện trọn ảnh</button>
+              <button type="button" id="centerPhoto">Căn giữa</button>
+            </div>
+          </div>
+          <div>
+            <label>Ảnh nền chương trình<input type="file" id="stageFile" accept="image/jpeg,image/png,image/webp"></label>
+            <p>Kéo ảnh trong khung để chỉnh vị trí. Lăn chuột hoặc dùng thanh thu phóng để kéo theo cả hai chiều.</p>
+            <p>Chọn “Hiện trọn ảnh” nếu logo bị cắt. Có thể xuất hiện viền khi tỷ lệ ảnh khác màn hình.</p><button type="button" id="resetPhoto">Dùng ảnh mặc định</button>
+          </div>
+        </div>
+        
+        
+        </div>
+      <p id="stageError" role="alert"></p>
+      <footer><span>Ảnh nền được lưu trên trình duyệt này.</span><button class="primary">Lưu ảnh nền</button></footer>
+      </fieldset>
+    </form>
+    <form id="editPrizes">
+      <div class="prefBody">
+      <p id="lockHint">Sau đếm ngược, cả 6 ô quay cùng lúc. Từ trái sang phải, từng ô giảm tốc đến khi dừng hẳn. Hết khoảng chờ, ô tiếp theo mới giảm tốc.</p>
+      <p id="timingHelp">Đơn vị là giây. Để trống để dùng số mặc định hiện mờ. Tổng mỗi lượt gồm 3 giây đếm ngược, 6 lần giảm tốc và 5 khoảng chờ.</p>
+      <fieldset id="fields">
+        <div id="rows"></div>
+        <button type="button" id="addPrize">＋ Thêm giải</button>
+      </fieldset>
+      
+      
+      <div id="participants">
+
+        <button type="button" id="demo">Quay thử với 260 nhân viên mẫu</button>
+        <button type="button" id="exitDemo">Thoát quay thử</button>
+      </div>
+      </div>
+      <p id="saveError" role="alert"></p>
+      <footer><strong id="totals"></strong><button class="primary" id="savePrefs">Lưu cơ cấu</button></footer>
+    </form>
+  </dialog>
+  <template id="prizeRow">
+    <section>
+      <label>Tên giải<input name="tenGiai" required maxlength="80"></label>
+      <label>Phần quà<input name="tenQua" maxlength="150"></label>
+      <label>Số giải<input name="soLuong" type="number" min="1" required></label>
+      <label>Người/lượt<input name="soNguoiMoiLuot" type="number" min="1" required></label>
+      <div class="prizePhoto">
+        <label>Đường dẫn ảnh phần quà
+          <input name="hinhAnh" maxlength="1024" placeholder="img/giai1.png hoặc https://…">
+          <small>Chép ảnh vào thư mục img rồi nhập img/tên-file.png, hoặc dán liên kết HTTPS trực tiếp đến ảnh.</small>
+        </label>
+        <img alt="Ảnh phần quà" hidden referrerpolicy="no-referrer">
+        <span role="status"></span>
+      </div>
+      <div class="timingInputs">
+        <label>Quay cùng lúc (giây)<input class="prizeTime" name="fastSeconds" type="number" min="0.1" max="300" step="0.1"></label>
+        <label>Giảm tốc mỗi ô (giây)<input class="prizeTime" name="slowSeconds" type="number" min="0.1" max="300" step="0.1"></label>
+        <label>Chờ giữa hai ô (giây)<input class="prizeTime" name="gapSeconds" type="number" min="0" max="300" step="0.1"></label>
+      </div>
+      <label class="impactOption"><input type="checkbox" name="reelImpact"> Tiếng trống và chớp sáng khi từng ô dừng</label>
+      <label class="impactOption"><input type="checkbox" name="reelReverse"> Lộn số · 40% cơ hội một ô số từ ô 2 đến ô 6 lùi một nấc</label>
+      <output class="turnTime"></output>
+      <div><label><input type="checkbox" name="kichHoat"> Bật</label></div>
+      <div><button type="button" title="Lên trước">↑</button><button type="button" title="Xuống sau">↓</button><button type="button" title="Xóa giải">×</button></div>
+    </section>
+  </template>
+  <strong id="trialLabel" hidden style="position:fixed;top:0;left:0;background:#fff1be;color:#84051b;padding:6px;z-index:999999">LƯU TRÊN MÁY</strong><div id="countdown" hidden aria-live="assertive"></div>
+  <script src="event.js"></script>
+  <script src="tet-qr.js"></script>
+  <script src="tet-supabase.js"></script>
+  <script src="remote-link.js"></script>
+  <script src="mode.js"></script>
+  <script src="finale.js"></script>
+  <script>
+    let allWinners = [];
+
+    let currentBatchIndex = 0;
+    let isSpinning = false;
+    let pendingRedrawPrize = null;
+    let currentPopupWinners = null; // ⭐ Lưu danh sách người trúng của popup hiện tại (dùng cho phím R)
+
+    // ⭐ STATE MACHINE QUAY SỐ (IDLE | SPINNING | DECELERATING | RESULT)
+    let drawState = (typeof DrawState !== 'undefined') ? DrawState.IDLE : 'IDLE';
+    let reelController = null;
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen?.().catch(() => {});
+      } else {
+        document.exitFullscreen?.().catch(() => {});
+      }
+    }
+
+    function updateSpinButtonUI(state, labelOverride) {
+      const btn = document.getElementById('spinBtn');
+      if (!btn) return;
+
+      btn.classList.remove('state-idle', 'state-spinning', 'state-decelerating');
+      if (state === DrawState.SPINNING) {
+        btn.classList.add('state-spinning');
+        btn.innerHTML = labelOverride || 'ĐANG QUAY';
+        btn.disabled = true;
+      } else if (state === DrawState.DECELERATING) {
+        btn.classList.add('state-decelerating');
+        btn.innerHTML = labelOverride || 'ĐANG DỪNG';
+        btn.disabled = true;
+        btn.style.opacity = '0.9';
+        btn.style.pointerEvents = 'none';
+        btn.style.cursor = 'not-allowed';
+      } else {
+        btn.classList.add('state-idle');
+        btn.innerHTML = labelOverride || 'BẮT ĐẦU<br>QUAY';
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.pointerEvents = 'auto';
+        btn.style.cursor = 'pointer';
+      }
+    }
+
+    function setDrawState(nextState, labelOverride) {
+      drawState = nextState;
+      isSpinning = (nextState === DrawState.SPINNING || nextState === DrawState.DECELERATING);
+      updateSpinButtonUI(nextState, labelOverride);
+    }
+
+    function initReelEngine() {
+      if (typeof SlotReelController === 'undefined') return;
+      const cfg = (typeof REEL_SYSTEM_CONFIG !== 'undefined')
+        ? REEL_SYSTEM_CONFIG
+        : { reelCount: 3, alphabet: '0123456789', padChar: '0', spinSpeedPxPerSec: 2600 };
+      if (!reelController) {
+        reelController = new SlotReelController(cfg);
+      } else {
+        reelController.initReels();
+      }
+    }
+
+    let _fireworksStopFlag = null; // Hàm gọi để dừng phiên pháo hoa hiện tại
+    function stopCurrentFireworks() {
+      if (_fireworksStopFlag) {
+        _fireworksStopFlag();
+        _fireworksStopFlag = null;
+      }
+      // Xóa canvas
+      const fw = document.getElementById('popupFireworks');
+      if (fw) {
+        const fwCtx = fw.getContext('2d');
+        fwCtx.clearRect(0, 0, fw.width, fw.height);
+      }
+    }
+    function setupIntroUI() {
+      document.getElementById("singlePrizeView").style.display = "flex";
+
+      document.getElementById("displayPrizeTitle").innerText = "GIẢI THƯỞNG";
+      document.getElementById("displayPrizeDetail").innerText = "";
+      document.getElementById("prizeImage").style.display = "none";
+      setDrawState(DrawState.IDLE, "BẮT ĐẦU<br>QUAY");
+
+      if (reelController) {
+        reelController.setStaticCode("000");
+      }
+
+      const currentWinnerInfo = document.getElementById("winnerInfo");
+      if (currentWinnerInfo) {
+        currentWinnerInfo.innerHTML = `
+          <div class="winner-name">TẾT 2027</div>
+        `;
+      }
+
+      const introDate = document.getElementById("introDate");
+      if (introDate) introDate.style.display = "block";
+
+    }
+
+    function updateUIForNextBatch() {
+      const introDate = document.getElementById("introDate");
+      if (introDate) introDate.style.display = "none";
+
+      if (currentBatchIndex < KICH_BAN_QUAY.length) {
+        const batchData = KICH_BAN_QUAY[currentBatchIndex];
+        renderHistory();
+        const prizeInfo = CONFIG_GIAI_THUONG[batchData.prizeId];
+
+        document.getElementById("displayPrizeTitle").innerText = batchData.label;
+        document.getElementById("displayPrizeDetail").textContent = `${prizeInfo.detail}`;
+
+        initReelEngine();
+        if (reelController) {
+          reelController.setStaticCode("000");
+        }
+
+        const alreadyWonForPrize = allWinners.filter(w => w.prize === batchData.prizeId).length;
+        const totalForPrize = prizeInfo.count || batchData.count;
+        document.getElementById("winnerInfo").innerHTML =
+          `<div class="winner-name ready-status" style="font-size:2.1rem; opacity: 0.9">SẴN SÀNG • CÒN ${totalForPrize - alreadyWonForPrize}/${totalForPrize} GIẢI</div>`;
+
+        setDrawState(DrawState.IDLE, "BẮT ĐẦU<br>QUAY");
+
+        const imgEl = document.getElementById("prizeImage");
+        imgEl.style.display = prizeInfo.img ? 'block' : 'none';
+        imgEl.onerror = () => { imgEl.style.display = 'none'; };
+        if (prizeInfo.img) imgEl.src = prizeInfo.img;
+      } else {
+        showSummaryModal("final");
+      }
+    }
+
+    function showBatchPopup(winnersList, titleText) {
+      const modal = document.getElementById("finalScreen");
+      const container = document.getElementById("finalTableContainer");
+      const tbody = document.getElementById("finalTableBody");
+      const table = document.getElementById("finalTable");
+      const title = document.getElementById("finalTitleText");
+      const img = document.getElementById("summaryPrizeImg");
+
+      // ✅ Lưu lại danh sách người trúng để phím R có thể truy cập
+      currentPopupWinners = winnersList;
+      renderHistory();
+
+      // ✅ THÊM: Tắt nhạc nền và hủy callback onended của nhạc win khi hiển thị popup
+      const audioWin = document.getElementById("audioWin");
+      if (audioWin) audioWin.onended = null;
+      const audioSpin = document.getElementById("audioSpin");
+      if (audioSpin) audioSpin.pause();
+
+      title.innerText = titleText;
+      tbody.innerHTML = "";
+      img.style.display = "none";
+
+      // Reset classes
+      container.classList.remove("three-column-layout");
+      table.style.display = "table";
+
+      // Khôi phục nút Tiếp Tục cho popup quay thông thường
+      const btn = document.getElementById("finalBtn");
+      const btnGroup = document.getElementById("finalBtnGroup");
+      if (btn) {
+        btn.innerText = "TIẾP TỤC";
+        btn.onclick = handleFinalBtnClick;
+        btn.style.pointerEvents = "auto";
+        btn.style.opacity = "1";
+        btn.style.cursor = "pointer";
+        btn.removeAttribute("data-final");
+      }
+      if (btnGroup) btnGroup.style.display = "flex";
+
+      // Luôn ẩn gợi ý phím R (phím R vẫn hoạt động ngầm)
+      const redrawHint = document.getElementById("redrawHint");
+      if (redrawHint) redrawHint.style.display = "none";
+
+      if (winnersList.length > 0) {
+        winnersList.forEach((w, index) => {
+          const pName = CONFIG_GIAI_THUONG[w.prize].name;
+          const agencyName = w.name || w.pos || '';
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td>${index + 1}</td>
+            <td>${escapeText(pName)}</td>
+            <td style="font-weight:800; color:var(--tet-red-deep);">Mã: ${escapeText(w.code)}</td>
+            <td style="font-weight:700; color:#1e293b;">${escapeText(agencyName)}</td>
+            <td style="text-align: center;">
+                <button class="batch-redraw-btn" title="Quay bù người này">
+                <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20">
+                  <path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/>
+                </svg>
+              </button>
+            </td>
+          `;
+          tr.querySelector('button').onclick = () => prepareRedraw(w.code,w.prize);
+          tbody.appendChild(tr);
+        });
+      }
+
+      modal.classList.add("active");
+
+      if (winnersList.length > 0 && winnersList[0].prize === 1) {
+        launchCelebrationFireworks();
+      }
+    }
+
+    function renderHistory() {
+      const prizeId = currentPopupWinners?.[0]?.prize ?? KICH_BAN_QUAY[currentBatchIndex]?.prizeId;
+      const list = document.getElementById("historyList");
+      list.innerHTML = "";
+      for (let i = allWinners.length - 1; i >= 0; i--) {
+        const w = allWinners[i];
+        if (w.prize !== prizeId) continue;
+        const pName = CONFIG_GIAI_THUONG[w.prize].name;
+        const agencyName = w.name || w.pos || '';
+        const item = document.createElement("div");
+        item.className = "history-item";
+        item.innerHTML = `
+            <div class="h-info">
+              <div class="h-name" style="font-size: calc(1.55rem * var(--size-code,1)); color: var(--tet-red-deep); font-weight:800;">Mã: ${escapeText(w.code)}</div>
+              ${agencyName ? `<div style="font-size: calc(1.25rem * var(--size-person,1)); color: #1e293b; font-weight: 800; margin-top: 4px; line-height: 1.3;">${escapeText(agencyName)}</div>` : ''}
+            </div>
+            <div style="text-align: right;">
+              <span class="h-badge">${escapeText(pName)}</span>
+            </div>
+          `;
+        list.appendChild(item);
+      }
+    }
+
+    function testShowSummary() {
+      if (busy || !snapshot || currentPopupWinners) return;
+      if (el('finalScreen').classList.contains('active')) {
+        closeFinale();
+        return;
+      }
+      if (!allWinners.length) return alert('Chưa có kết quả quay thưởng.');
+      showSummaryModal("final");
+    }
+
+    function exportToPDF() {
+      if (allWinners.length === 0) {
+        alert("Chưa có danh sách trúng thưởng để xuất!");
+        return;
+      }
+      const dataToExport = [...allWinners].sort((a, b) => a.prize - b.prize);
+      const wrapper = document.createElement("div");
+      wrapper.style.position = "fixed";
+      wrapper.style.top = "-9999px";
+      wrapper.style.left = "0";
+      wrapper.style.width = "1200px";
+      wrapper.style.background = "#FFF8E1";
+      wrapper.style.padding = "40px";
+      wrapper.style.fontFamily = "Montserrat, sans-serif";
+      wrapper.style.color = "#333";
+      wrapper.style.boxSizing = "border-box";
+
+      const h2 = document.createElement("h2");
+      h2.innerText = "DANH SÁCH TRÚNG GIẢI CHƯƠNG TRÌNH TẤT TIÊN 2027";
+      h2.style.textAlign = "center";
+      h2.style.color = "#d32f2f";
+      h2.style.fontSize = "28px";
+      h2.style.marginBottom = "30px";
+      h2.style.textTransform = "uppercase";
+      h2.style.fontWeight = "900";
+      wrapper.appendChild(h2);
+
+      const table = document.createElement("table");
+      table.style.width = "100%";
+      table.style.borderCollapse = "collapse";
+      table.style.fontSize = "16px";
+
+      const thead = document.createElement("thead");
+      thead.innerHTML = `<tr style="background: #b71c1c; color: #FFFFFF;">
+                <th style="padding:15px; border:1px solid #FFFFFF;">STT</th>
+                <th style="padding:15px; border:1px solid #FFFFFF;">GIẢI THƯỞNG</th>
+                <th style="padding:15px; border:1px solid #FFFFFF;">MÃ NV • HỌ TÊN</th>
+            </tr>`;
+      table.appendChild(thead);
+
+      const tbody = document.createElement("tbody");
+      dataToExport.forEach((w, index) => {
+        const pName = CONFIG_GIAI_THUONG[w.prize].name;
+        const tr = document.createElement("tr");
+        const bg = index % 2 === 0 ? "#ffffff" : "#ffebee";
+        tr.innerHTML = `
+                    <td style="padding:12px; border:1px solid #ccc; text-align:center; background:${bg}; font-weight:bold;">${index + 1}</td>
+                    <td style="padding:12px; border:1px solid #ccc; text-align:center; background:${bg}; color:#b71c1c; font-weight:800;">${escapeText(pName)}</td>
+                    <td style="padding:12px; border:1px solid #ccc; text-align:center; background:${bg};">${escapeText(w.code)} • ${escapeText(w.name)}</td>
+                `;
+        tbody.appendChild(tr);
+      });
+      table.appendChild(tbody);
+      wrapper.appendChild(table);
+
+      const footer = document.createElement("div");
+      footer.innerText =
+        "Xuất bản lúc: " + new Date().toLocaleString("vi-VN");
+      footer.style.marginTop = "20px";
+      footer.style.textAlign = "right";
+      footer.style.fontSize = "12px";
+      footer.style.fontStyle = "italic";
+      wrapper.appendChild(footer);
+
+      document.body.appendChild(wrapper);
+
+      html2canvas(wrapper, { scale: 2, useCORS: true }).then((canvas) => {
+        const imgData = canvas.toDataURL("image/png");
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF("p", "mm", "a4");
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+        const margin = 10;
+        const printWidth = pageWidth - margin * 2;
+        const imgProps = pdf.getImageProperties(imgData);
+        const pdfHeight = (imgProps.height * printWidth) / imgProps.width;
+
+        let finalWidth = printWidth;
+        let finalHeight = pdfHeight;
+
+        if (pdfHeight > pageHeight - margin * 2) {
+          finalHeight = pageHeight - margin * 2;
+          finalWidth = (imgProps.width * finalHeight) / imgProps.height;
+        }
+
+        const xPos = (pageWidth - finalWidth) / 2;
+        pdf.addImage(imgData, "PNG", xPos, margin, finalWidth, finalHeight);
+        pdf.save("DanhSachTrungGiaiChuongTrinhQuaySo.pdf");
+        document.body.removeChild(wrapper);
+      });
+    }
+
+    function closeQuitAlert() {
+      document.getElementById("quitAlert").classList.remove("active");
+      isSpinning = false;
+    }
+    function requestReset() {
+      if (busy || !snapshot) return;
+      el("confirmModal").showModal();
+    }
+    function closeConfirmModal() {
+      el("confirmModal").close();
+    }
+    function showAwardThumb() {
+      const overlay = document.getElementById('awardThumbOverlay');
+      if (overlay) overlay.classList.add('active');
+    }
+
+    function hideAwardThumb() {
+      const overlay = document.getElementById('awardThumbOverlay');
+      if (overlay) overlay.classList.remove('active');
+    }
+
+    // ⭐ CHỨC NĂNG 1: XỬ LÝ PHÍM BẤM
+    document.addEventListener("keydown", function (event) {
+      if (activeTurn && event.key.toLowerCase() === 'r' && !event.ctrlKey && !event.metaKey && !event.altKey) {
+        event.preventDefault();
+        if (!event.repeat) confirmAbort();
+        return;
+      }
+      if (event.repeat && !document.querySelector('dialog[open]') && ['Enter',' ','ArrowRight'].includes(event.key)) {
+        event.preventDefault();
+        return;
+      }
+      if (activeTurn && ['Enter',' ','ArrowRight'].includes(event.key) && !document.querySelector('dialog[open]')) {
+        event.preventDefault();
+        if (!event.repeat) controlTurn();
+        return;
+      }
+      if (busy || !snapshot || document.querySelector('dialog[open]')) return;
+      if (document.body.classList.contains('opening')) {
+        if (event.target.closest?.('.stage-top-controls')) return;
+        if (['Enter', ' '].includes(event.key)) {
+          event.preventDefault();
+          if (!event.repeat) startProgram();
+        }
+        return;
+      }
+      const tag = (event.target && event.target.tagName || '').toUpperCase();
+      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (event.target && event.target.isContentEditable)) {
+        return;
+      }
+
+
+
+      // ⭐ PHÍM 1: Hiện thumb tổng quan giải thưởng
+      if (event.key === '1') {
+        event.preventDefault();
+        showAwardThumb();
+        return;
+      }
+      // ⭐ PHÍM 2: Ẩn thumb tổng quan giải thưởng
+      if (event.key === '2') {
+        event.preventDefault();
+        hideAwardThumb();
+        return;
+      }
+      // ⭐ PHÍM 3 hoặc s: Mở/xem trước Bảng Tổng Kết Danh Sách Trúng Giải
+      if (event.key === '3' || event.key === 's' || event.key === 'S') {
+        event.preventDefault();
+        testShowSummary();
+        return;
+      }
+      // ⭐ PHÍM R hoặc ArrowLeft (nút Back slide trên clicker): Quay bù (vắng mặt)
+      // Chỉ hoạt động khi popup đang mở & chưa phải tổng kết cuối
+      if (event.key === 'r' || event.key === 'R' || event.key === 'ArrowLeft') {
+        const isSummaryOpen = document.getElementById("finalScreen").classList.contains("active");
+        const finalBtn = document.getElementById("finalBtn");
+        const isFinalSummary = finalBtn && finalBtn.getAttribute("data-final") === "true";
+        if (isSummaryOpen && !isFinalSummary && currentPopupWinners && currentPopupWinners.length === 1) {
+          event.preventDefault();
+          const w = currentPopupWinners[0];
+          prepareRedraw(w.code, w.prize);
+          return;
+        }
+        // Nếu ArrowLeft không dùng cho quay bù thì không block các hành động khác
+        if (event.key === 'ArrowLeft') return;
+        return;
+      }
+
+      const allowedKeys = ["Enter", " ", "ArrowRight"];
+      if (allowedKeys.includes(event.key)) {
+        if (event.repeat) return;
+        event.preventDefault();
+        if (drawState === DrawState.DECELERATING) return;
+        triggerSpinAction();
+      }
+    });
+
+    function triggerSpinAction() {
+      const isAlertOpen = document
+        .getElementById("quitAlert")
+        .classList.contains("active");
+      const isSummaryOpen = document
+        .getElementById("finalScreen")
+        .classList.contains("active");
+      const isConfirmOpen =
+        el("confirmModal").open;
+      const btn = document.getElementById("spinBtn");
+      if (isConfirmOpen) return;
+      if (isSummaryOpen) {
+        // Kiểm tra xem có phải bảng tổng kết cuối không
+        const finalBtn = document.getElementById("finalBtn");
+        if (finalBtn && finalBtn.getAttribute("data-final") === "true") {
+          // Không làm gì khi bấm Enter ở bảng cuối
+          return;
+        } else {
+          handleFinalBtnClick();
+        }
+        return;
+      }
+      if (isAlertOpen) {
+        closeQuitAlert();
+        return;
+      }
+      if (btn && !btn.disabled) {
+        btn.click();
+      }
+    }
+
+    // ⭐ CHỨC NĂNG 3: HÀM PHÁO HOA VỚI THỜI GIAN TÙY CHỈNH
+    function launchCelebrationFireworks(duration = 3000) {
+      // ⭐ NGẮT PHIÊN PHÁO HOA CŨ TRƯỚC KHI BẮT ĐẦU PHIÊN MỚI
+      stopCurrentFireworks();
+
+      const canvas = document.getElementById("popupFireworks");
+      const ctx = canvas.getContext("2d");
+
+      // Set canvas size bằng với popup
+      const popup = document.getElementById("finalScreen");
+      canvas.width = popup.offsetWidth;
+      canvas.height = popup.offsetHeight;
+
+      let particles = [];
+      let rockets = [];
+      let isStopped = false; // Cờ để ngắt phiên này từ bên ngoài
+
+      // Đăng ký hàm dừng cho phiên này
+      _fireworksStopFlag = function () {
+        isStopped = true;
+        clearInterval(rocketInterval);
+        isLaunching = false;
+        particles = [];
+        rockets = [];
+      };
+
+      // Class cho tên lửa pháo hoa
+      function Rocket(x, y, targetX, targetY, color) {
+        this.x = x;
+        this.y = y;
+        this.targetX = targetX;
+        this.targetY = targetY;
+        this.color = color;
+        this.velocity = {
+          x: (targetX - x) / 60,
+          y: (targetY - y) / 60
+        };
+        this.trail = [];
+        this.trailLength = 15;
+        this.exploded = false;
+
+        this.update = function () {
+          if (!this.exploded) {
+            this.trail.push({ x: this.x, y: this.y });
+            if (this.trail.length > this.trailLength) {
+              this.trail.shift();
+            }
+
+            this.x += this.velocity.x;
+            this.y += this.velocity.y;
+
+            // Kiểm tra đến đích
+            if (Math.abs(this.y - this.targetY) < 10) {
+              this.exploded = true;
+              createExplosion(this.targetX, this.targetY, this.color);
+            }
+          }
+        };
+
+        this.draw = function () {
+          if (!this.exploded) {
+            ctx.save();
+
+            // Vẽ vệt sáng
+            for (let i = 0; i < this.trail.length; i++) {
+              const t = this.trail[i];
+              const alpha = (i + 1) / this.trail.length;
+              ctx.globalAlpha = alpha * 0.7;
+              ctx.beginPath();
+              ctx.arc(t.x, t.y, 2, 0, Math.PI * 2);
+              ctx.fillStyle = this.color;
+              ctx.fill();
+            }
+
+            // Vẽ đầu tên lửa
+            ctx.globalAlpha = 1;
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, 3, 0, Math.PI * 2);
+            ctx.fillStyle = '#fff';
+            ctx.fill();
+
+            ctx.restore();
+          }
+        };
+      }
+
+      // Class cho hạt pháo hoa nổ
+      function Particle(x, y, color, isStar) {
+        this.x = x;
+        this.y = y;
+        this.color = color;
+        this.isStar = isStar; // Để tạo hình ngôi sao
+
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 8 + 4;
+
+        this.velocity = {
+          x: Math.cos(angle) * speed,
+          y: Math.sin(angle) * speed
+        };
+
+        this.alpha = 1;
+        this.life = 100;
+        this.gravity = 0.08;
+        this.friction = 0.98;
+        this.size = Math.random() * 3 + 2;
+
+        this.draw = function () {
+          ctx.save();
+          ctx.globalAlpha = this.alpha;
+
+          if (this.isStar && this.life > 60) {
+            // Vẽ hình sao
+            this.drawStar(this.x, this.y, 5, this.size * 1.5, this.size * 0.7);
+          } else {
+            // Vẽ hình tròn
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+
+            // Thêm ánh sáng
+            const gradient = ctx.createRadialGradient(this.x, this.y, 0, this.x, this.y, this.size * 2);
+            gradient.addColorStop(0, this.color);
+            gradient.addColorStop(1, 'transparent');
+            ctx.fillStyle = gradient;
+            ctx.fill();
+          }
+
+          ctx.restore();
+        };
+
+        this.drawStar = function (cx, cy, spikes, outerRadius, innerRadius) {
+          let rot = Math.PI / 2 * 3;
+          let x = cx;
+          let y = cy;
+          const step = Math.PI / spikes;
+
+          ctx.beginPath();
+          ctx.moveTo(cx, cy - outerRadius);
+
+          for (let i = 0; i < spikes; i++) {
+            x = cx + Math.cos(rot) * outerRadius;
+            y = cy + Math.sin(rot) * outerRadius;
+            ctx.lineTo(x, y);
+            rot += step;
+
+            x = cx + Math.cos(rot) * innerRadius;
+            y = cy + Math.sin(rot) * innerRadius;
+            ctx.lineTo(x, y);
+            rot += step;
+          }
+
+          ctx.lineTo(cx, cy - outerRadius);
+          ctx.closePath();
+          ctx.fillStyle = this.color;
+          ctx.fill();
+        };
+
+        this.update = function () {
+          this.velocity.x *= this.friction;
+          this.velocity.y *= this.friction;
+          this.velocity.y += this.gravity;
+          this.x += this.velocity.x;
+          this.y += this.velocity.y;
+          this.alpha -= 0.01;
+          this.life--;
+        };
+      }
+
+      // Tạo vụ nổ
+      function createExplosion(x, y, baseColor) {
+        const particleCount = 90;
+        const colors = [
+          baseColor,
+          '#FFD700', // vàng
+          '#FF69B4', // hồng
+          '#00FFFF', // cyan
+          '#FF6347', // đỏ cam
+          '#FFFFFF'  // trắng
+        ];
+
+        for (let i = 0; i < particleCount; i++) {
+          const color = colors[Math.floor(Math.random() * colors.length)];
+          const isStar = Math.random() > 0.7; // 30% là hình sao
+          particles.push(new Particle(x, y, color, isStar));
+        }
+      }
+
+      // Bắn tên lửa
+      function launchRocket() {
+        const side = Math.random() > 0.5 ? 'left' : 'right';
+        const startX = side === 'left' ? 50 : canvas.width - 50;
+        const startY = canvas.height - 50;
+
+        const targetX = canvas.width * (0.2 + Math.random() * 0.6);
+        const targetY = canvas.height * (0.15 + Math.random() * 0.25);
+
+        const colors = ['#FF1744', '#F50057', '#D500F9', '#651FFF', '#2979FF', '#00E5FF', '#1DE9B6', '#76FF03', '#FFEA00', '#FF6D00'];
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        rockets.push(new Rocket(startX, startY, targetX, targetY, color));
+      }
+
+      // Bắn liên tục
+      let rocketInterval = setInterval(() => {
+        if (isStopped) return;
+        launchRocket();
+        // Thỉnh thoảng bắn 2 tên cùng lúc
+        if (Math.random() > 0.85) {
+          setTimeout(() => { if (!isStopped) launchRocket(); }, 100);
+        }
+      }, 850);
+
+      let isLaunching = true;
+
+      setTimeout(() => {
+        if (!isStopped) {
+          clearInterval(rocketInterval);
+          isLaunching = false;
+        }
+      }, duration);
+
+      function animate() {
+        // Nếu bị dừng từ bên ngoài -> thoát ngay, không requestAnimationFrame tiếp
+        if (isStopped) return;
+
+        // Chỉ làm nhạt vệt pháo hoa, giữ lớp nền bên dưới trong suốt.
+        ctx.save();
+        ctx.globalCompositeOperation = "destination-out";
+        ctx.globalAlpha = 0.12;
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.restore();
+        // Vẽ và cập nhật tên lửa
+        rockets.forEach((rocket, index) => {
+          rocket.update();
+          rocket.draw();
+          if (rocket.exploded) {
+            rockets.splice(index, 1);
+          }
+        });
+
+        // Vẽ và cập nhật các hạt
+        particles.forEach((p, index) => {
+          if (p.life > 0 && p.alpha > 0) {
+            p.update();
+            p.draw();
+          } else {
+            particles.splice(index, 1);
+          }
+        });
+
+        if (!isLaunching && particles.length === 0 && rockets.length === 0) {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          return;
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
+    }
+  </script>
+
+  <script>
+    tsParticles.load("tsparticles", {
+      fpsLimit: 60,
+      particles: {
+        number: { value: 50, density: { enable: true, area: 800 } },
+        shape: {
+          type: "circle"
+        },
+        color: { value: ["#ff3b30", "#ffd700", "#fffae0", "#ffffff"] },
+        opacity: { value: 0.6, random: true },
+        size: { value: { min: 4, max: 15 }, random: true },
+        move: {
+          enable: true,
+          speed: 2.5,
+          direction: "top", // Hiệu ứng bong bóng nước bay lên
+          random: true,
+          straight: false,
+          outModes: { default: "out" },
+        },
+      },
+      detectRetina: true,
+    });
+  </script>
+
+  <!-- ⭐ DRAG & DROP NÚT QUAY ⭐ -->
+  <script>
+    (function () {
+      var STORAGE_KEY = 'spinBtnPos_v2';  // v2 = bỏ qua cache cũ bị hỏng
+      var wrapper = document.getElementById('spinBtnWrapper');
+      if (!wrapper) return;
+
+      // Áp tọa độ left/top (px), clamp trong viewport
+      function applyPos(left, top) {
+        var vw = window.innerWidth, vh = window.innerHeight;
+        var w = wrapper.offsetWidth || 200, h = wrapper.offsetHeight || 220;
+        left = Math.max(0, Math.min(left, vw - w));
+        top = Math.max(0, Math.min(top, vh - h));
+        wrapper.style.left = left + 'px';
+        wrapper.style.top = top + 'px';
+        wrapper.style.right = 'auto';
+        wrapper.style.bottom = 'auto';
+      }
+
+      // Lưu vị trí sau khi kéo
+      function savePos() {
+        var r = wrapper.getBoundingClientRect();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({ left: r.left, top: r.top }));
+      }
+
+      const button = document.getElementById('spinBtn');
+      const sizeKey = 'spinBtnDiameter';
+      let sizing = null;
+      let suppressClick = false;
+
+      function setDiameter(value) {
+        const limit = Math.min(480, innerWidth, innerHeight - 22);
+        const size = Math.min(limit, Math.max(96, Math.round(value)));
+        button.style.width = button.style.height = size + 'px';
+        button.style.fontSize = (size * 0.108) + 'px';
+        return size;
+      }
+
+      function resizeAround(center, value) {
+        const size = setDiameter(value);
+        applyPos(center.x - wrapper.offsetWidth / 2, center.y - wrapper.offsetHeight / 2);
+        return size;
+      }
+
+      function centerPoint() {
+        const r = wrapper.getBoundingClientRect();
+        return {x:r.left + r.width/2, y:r.top + r.height/2};
+      }
+
+      function saveSize() {
+        localStorage.setItem(sizeKey, String(button.offsetWidth));
+        savePos();
+      }
+
+      const savedSize = Number(localStorage.getItem(sizeKey));
+      if (savedSize > 0) setDiameter(savedSize);
+
+      wrapper.addEventListener('pointerdown', e => {
+        suppressClick = false;
+        if (!e.shiftKey || e.button !== 0 || busy || dragging) return;
+        e.preventDefault();
+        suppressClick = true;
+        sizing = {id:e.pointerId, x:e.clientX, y:e.clientY, size:button.offsetWidth, center:centerPoint()};
+        wrapper.setPointerCapture(e.pointerId);
+        wrapper.classList.add('resizing');
+      });
+      wrapper.addEventListener('pointermove', e => {
+        if (!sizing || sizing.id !== e.pointerId) return;
+        const dx = e.clientX - sizing.x, dy = sizing.y - e.clientY;
+        resizeAround(sizing.center, sizing.size + dx + dy);
+      });
+      function finishResize() {
+        if (!sizing) return;
+        sizing = null;
+        wrapper.classList.remove('resizing');
+        saveSize();
+      }
+      wrapper.addEventListener('lostpointercapture', finishResize);
+      window.addEventListener('blur', finishResize);
+      wrapper.addEventListener('click', e => {
+        if (e.shiftKey || (suppressClick && e.detail !== 0)) {
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      }, true);
+      wrapper.addEventListener('wheel', e => {
+        if (!e.shiftKey || busy || sizing) return;
+        e.preventDefault();
+        resizeAround(centerPoint(), button.offsetWidth - Math.sign(e.deltaY || e.deltaX) * 10);
+        saveSize();
+      }, {passive:false});
+
+      // Khôi phục vị trí lưu (chỉ nếu vị trí hợp lệ, nằm trong màn hình)
+      try {
+        var saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          var p = JSON.parse(saved);
+          var vw = window.innerWidth, vh = window.innerHeight;
+          // Kiểm tra vị trí có hợp lệ không (nằm trong viewport)
+          var isValid = p.left >= 0 && p.left < vw - 50 && p.top >= 0 && p.top < vh - 50;
+          if (isValid) {
+            setTimeout(function () { applyPos(p.left, p.top); }, 80);
+          } else {
+            localStorage.removeItem(STORAGE_KEY); // Xóa vị trí sai
+          }
+        }
+      } catch (e) { localStorage.removeItem(STORAGE_KEY); }
+
+      // --- Drag state ---
+      var dragging = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
+
+      function startDrag(cx, cy) {
+        var r = wrapper.getBoundingClientRect();
+        dragging = true;
+        startX = cx; startY = cy;
+        startLeft = r.left; startTop = r.top;
+        wrapper.classList.add('is-dragging');
+        var btn = document.getElementById('spinBtn');
+        if (btn) btn.style.pointerEvents = 'none';
+      }
+
+      function onDragMove(cx, cy) {
+        if (!dragging) return;
+        applyPos(startLeft + cx - startX, startTop + cy - startY);
+      }
+
+      function endDrag() {
+        if (!dragging) return;
+        dragging = false;
+        wrapper.classList.remove('is-dragging');
+        var btn = document.getElementById('spinBtn');
+        if (btn) btn.style.pointerEvents = '';
+        savePos();
+      }
+
+      // Mouse – chỉ kéo khi giữ Ctrl
+      wrapper.addEventListener('mousedown', function (e) {
+        if (e.button !== 0) return;
+        if (!e.ctrlKey || e.shiftKey || sizing) return; // ⭐ Phải giữ Ctrl mới kéo được
+        if (e.target.id === 'spinBtn' || (e.target.closest && e.target.closest('#spinBtn'))) return;
+        e.preventDefault();
+        startDrag(e.clientX, e.clientY);
+      });
+      document.addEventListener('mousemove', function (e) { onDragMove(e.clientX, e.clientY); });
+      document.addEventListener('mouseup', endDrag);
+
+      // Đổi cursor khi giữ/thả Ctrl
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Control') wrapper.style.cursor = 'grab';
+      });
+      document.addEventListener('keyup', function (e) {
+        if (e.key === 'Control') wrapper.style.cursor = '';
+      });
+
+      // Tooltip: chỉ hiện khi hover đúng vào thanh kéo (drag-handle)
+      var handle = document.getElementById('dragHandle');
+      var tip = wrapper.querySelector('.drag-tip');
+      if (handle && tip) {
+        handle.addEventListener('mouseenter', function () { tip.style.opacity = '1'; });
+        handle.addEventListener('mouseleave', function () { tip.style.opacity = '0'; });
+      }
+
+      // Touch – chỉ kéo khi có 2 ngón (thay thế Ctrl trên mobile)
+      wrapper.addEventListener('touchstart', function (e) {
+        if (e.touches.length < 2) return; // ⭐ Phải 2 ngón mới kéo được (mobile)
+        if (e.target.id === 'spinBtn' || (e.target.closest && e.target.closest('#spinBtn'))) return;
+        var t = e.touches[0];
+        startDrag(t.clientX, t.clientY);
+      }, { passive: true });
+      document.addEventListener('touchmove', function (e) {
+        if (!dragging) return;
+        var t = e.touches[0];
+        onDragMove(t.clientX, t.clientY);
+      }, { passive: true });
+      document.addEventListener('touchend', endDrag);
+
+      // Resize – giữ nút trong viewport
+      window.addEventListener('resize', function () {
+        if (!wrapper.offsetWidth) return;
+        const diameter = Number(localStorage.getItem(sizeKey));
+        if (diameter > 0) setDiameter(diameter);
+        var r = wrapper.getBoundingClientRect();
+        applyPos(r.left, r.top);
+      });
+
+    })();
+  </script>
+
+</body>
+
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

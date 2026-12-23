@@ -1,0 +1,816 @@
+﻿/* ==========================================================================
+   YEAR END PARTY – TẾT 2027 | PMT CORP
+   Design System & Theme Override
+   Palette:
+     - Đỏ đô:          #780D19
+     - Đỏ tươi:        #C51D28
+     - Vàng gold:      #D4AF37
+     - Vàng champagne: #F5DEAA
+     - Trắng kem:      #FFF7E8
+   ========================================================================== */
+
+:root {
+  --tet-maroon: #780D19;
+  --tet-maroon-dark: #4A060E;
+  --tet-red: #C51D28;
+  --tet-gold: #D4AF37;
+  --tet-gold-bright: #F0D06B;
+  --tet-champagne: #F5DEAA;
+  --tet-cream: #FFF7E8;
+
+  /* Map existing tokens to Tết 2027 palette */
+  --tet-red-deep: #780D19;
+  --tet-red-bright: #C51D28;
+  --tet-gold-light: #FFF7E8;
+  --panel-bg-tet: rgba(74, 6, 14, 0.72);
+  --tet-white: #FFF7E8;
+
+  --font-display: "SVN-Gilroy", "Be Vietnam Pro", "Montserrat", sans-serif;
+  --font-body: "SVN-Gilroy", "Be Vietnam Pro", "Roboto", sans-serif;
+
+  --reel-cell-height: 180px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--tet-maroon-dark);
+  background-image: url("background/red_theme_bg.svg");
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--tet-cream);
+}
+
+/* ===== HEADER ===== */
+.app-header {
+  height: 108px;
+  background: linear-gradient(
+    90deg,
+    rgba(60, 4, 11, 0.96) 0%,
+    rgba(120, 13, 25, 0.88) 50%,
+    rgba(60, 4, 11, 0.96) 100%
+  );
+  border-bottom: 2px solid rgba(212, 175, 55, 0.65);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.55);
+}
+
+.app-header::before {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(245, 222, 170, 0.14),
+    transparent
+  );
+  animation: headerShine 5s infinite;
+}
+
+.app-header .lantern-left,
+.app-header .lantern-right {
+  font-size: 32px;
+  color: var(--tet-gold);
+  filter: drop-shadow(0 0 12px rgba(212, 175, 55, 0.7));
+  animation: float 5s ease-in-out infinite;
+}
+
+/* Event subtitle pill inside header (does NOT modify PMT CORP logo!) */
+.header-brand-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.header-logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 0 120px;
+}
+
+/* Preserve official PMT CORP logo colors & proportions completely */
+.header-logo {
+  height: 76px;
+  width: auto;
+  object-fit: contain;
+  animation: none;
+  filter: none;
+  transition: transform 0.25s ease;
+}
+
+.header-logo:hover {
+  animation: none;
+  filter: none;
+  transform: scale(1.04);
+}
+
+.header-event-tag {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--tet-champagne);
+  text-transform: uppercase;
+  opacity: 0.92;
+  white-space: nowrap;
+}
+
+/* ===== UTILITY CONTROLS (SOUND + FULLSCREEN) ===== */
+.stage-top-controls {
+  position: fixed;
+  top: 28px;
+  right: 28px;
+  z-index: 600;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.utility-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(74, 6, 14, 0.85);
+  border: 1.5px solid rgba(212, 175, 55, 0.7);
+  color: var(--tet-champagne);
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.utility-btn:hover {
+  background: rgba(120, 13, 25, 0.95);
+  border-color: var(--tet-gold-bright);
+  color: var(--tet-cream);
+  transform: translateY(-1px);
+}
+
+.utility-btn.muted {
+  opacity: 0.65;
+  border-color: rgba(245, 222, 170, 0.35);
+}
+
+.utility-btn svg {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+/* ===== PANELS ===== */
+.container {
+  height: calc(100vh - 108px);
+}
+
+.tet-panel {
+  background: linear-gradient(
+    180deg,
+    rgba(94, 9, 19, 0.82) 0%,
+    rgba(58, 5, 11, 0.88) 100%
+  );
+  border: 1.5px solid rgba(212, 175, 55, 0.45);
+  border-radius: 20px;
+  box-shadow:
+    0 12px 36px rgba(0, 0, 0, 0.45),
+    inset 0 0 24px rgba(212, 175, 55, 0.08);
+  animation: none;
+}
+
+/* Left Panel (Prize) */
+.prize-panel {
+  margin: 12px 0 12px 12px;
+  height: calc(100% - 24px);
+}
+
+.prize-title-box {
+  border-top: 1.5px solid rgba(212, 175, 55, 0.45);
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.45);
+  margin-bottom: 20px;
+}
+
+.prize-title-box::before,
+.prize-title-box::after {
+  color: var(--tet-gold);
+}
+
+.prize-name {
+  font-family: var(--font-display);
+  color: var(--tet-champagne);
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5);
+}
+
+.prize-img {
+  border: 3px solid var(--tet-gold);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 22px rgba(212, 175, 55, 0.35);
+  background: #ffffff;
+}
+
+.prize-detail {
+  font-family: var(--font-display);
+  color: var(--tet-cream);
+  font-weight: 700;
+  animation: none;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+/* Right Panel (History Sidebar) */
+.sidebar {
+  margin: 12px 12px 12px 0;
+  height: calc(100% - 24px);
+}
+
+.sidebar-header {
+  background: linear-gradient(135deg, rgba(120, 13, 25, 0.95), rgba(74, 6, 14, 0.95)) !important;
+  border-bottom: 1.5px solid rgba(212, 175, 55, 0.5) !important;
+}
+
+.sidebar-header h3 {
+  font-family: var(--font-display) !important;
+  color: var(--tet-champagne) !important;
+  font-weight: 800 !important;
+  letter-spacing: 1px;
+}
+
+.history-item {
+  background: linear-gradient(135deg, var(--tet-cream) 0%, #FFF1D6 100%) !important;
+  border: 1px solid rgba(212, 175, 55, 0.55) !important;
+  border-left: 5px solid var(--tet-gold) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.28) !important;
+}
+
+.h-name {
+  font-family: var(--font-display) !important;
+  color: var(--tet-maroon) !important;
+}
+
+.h-badge {
+  background: linear-gradient(135deg, var(--tet-red), var(--tet-maroon)) !important;
+  color: var(--tet-champagne) !important;
+  border: 1px solid var(--tet-gold) !important;
+  font-family: var(--font-display) !important;
+}
+
+.sidebar-footer {
+  border-top: 1px solid rgba(212, 175, 55, 0.35) !important;
+  background: rgba(58, 5, 11, 0.65) !important;
+}
+
+.icon-btn {
+  background: rgba(245, 222, 170, 0.12) !important;
+  border: 1.5px solid rgba(212, 175, 55, 0.55) !important;
+  color: var(--tet-champagne) !important;
+}
+
+.icon-btn:hover {
+  background: var(--tet-gold) !important;
+  color: var(--tet-maroon) !important;
+}
+
+/* ===== CENTER STAGE AREA ===== */
+.stage-area {
+  padding: clamp(24px, 6vh, 64px) clamp(20px, 3vw, 56px) 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* Stage title eyebrow */
+.stage-event-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 22px;
+  border-radius: 999px;
+  background: rgba(74, 6, 14, 0.72);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  color: var(--tet-champagne);
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+}
+
+/* ===== 3 SLOT REELS – METALLIC GOLD FRAME + CHAMPAGNE BACKGROUND ===== */
+.slots-and-button-wrapper {
+  min-height: auto;
+  margin-bottom: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.slots-wrapper {
+  background: linear-gradient(
+    145deg,
+    #F5DEAA 0%,
+    #D4AF37 22%,
+    #9C741A 50%,
+    #D4AF37 78%,
+    #F5DEAA 100%
+  );
+  padding: 36px 46px;
+  border-radius: 36px;
+  border: 2px solid #FFF7E8;
+  display: flex;
+  gap: clamp(18px, 2.6vw, 42px);
+  position: relative;
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(212, 175, 55, 0.3),
+    inset 0 2px 6px rgba(255, 247, 232, 0.9),
+    inset 0 -4px 10px rgba(74, 6, 14, 0.35);
+  z-index: 5;
+}
+
+.slots-wrapper::before {
+  content: "QUAY SỐ TRÚNG THƯỞNG • TẾT 2027";
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(135deg, var(--tet-red) 0%, var(--tet-maroon) 100%);
+  color: var(--tet-champagne);
+  padding: 7px 28px;
+  border-radius: 999px;
+  border: 2px solid var(--tet-gold);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+.slot-window {
+  width: clamp(130px, 10.5vw, 220px);
+  height: var(--reel-cell-height);
+  background: linear-gradient(
+    180deg,
+    #EAD09A 0%,
+    #FFF7E8 18%,
+    #FFFBF2 50%,
+    #FFF7E8 82%,
+    #EAD09A 100%
+  );
+  border-radius: 20px;
+  overflow: hidden;
+  position: relative;
+  border: 4px solid #8A6516;
+  box-shadow:
+    inset 0 12px 22px rgba(120, 13, 25, 0.22),
+    inset 0 -12px 22px rgba(120, 13, 25, 0.22),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+  transition: box-shadow 0.25s ease, transform 0.2s ease, border-color 0.25s ease;
+}
+
+.slot-window:hover {
+  transform: none;
+  box-shadow:
+    inset 0 12px 22px rgba(120, 13, 25, 0.22),
+    inset 0 -12px 22px rgba(120, 13, 25, 0.22),
+    0 8px 24px rgba(0, 0, 0, 0.4),
+    0 0 18px rgba(245, 222, 170, 0.45);
+}
+
+.slot-window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 247, 232, 0.35) 0%,
+    rgba(255, 247, 232, 0) 28%,
+    rgba(255, 247, 232, 0) 72%,
+    rgba(120, 13, 25, 0.14) 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+.slot-window.stopping {
+  border-color: var(--tet-cream);
+  animation: slotStopPulse 0.48s ease-out;
+}
+
+@keyframes slotStopPulse {
+  0% {
+    transform: scale(1);
+    box-shadow:
+      0 0 0 0 rgba(245, 222, 170, 0.9),
+      0 0 40px rgba(212, 175, 55, 0.95);
+  }
+  45% {
+    transform: scale(1.045);
+    box-shadow:
+      0 0 0 8px rgba(245, 222, 170, 0),
+      0 0 55px rgba(255, 247, 232, 0.95);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow:
+      inset 0 12px 22px rgba(120, 13, 25, 0.22),
+      inset 0 -12px 22px rgba(120, 13, 25, 0.22),
+      0 8px 20px rgba(0, 0, 0, 0.35);
+  }
+}
+
+.reel {
+  width: 100%;
+  position: relative;
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+}
+
+.reel-cell {
+  height: var(--reel-cell-height);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: clamp(5.2rem, 7.5vw, 9.2rem);
+  font-weight: 900;
+  color: var(--tet-maroon);
+  text-shadow: 0 3px 0 rgba(212, 175, 55, 0.35);
+  line-height: 1;
+  user-select: none;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle motion blur when spinning fast */
+.reel.is-blurring .reel-cell {
+  filter: blur(1.4px);
+}
+
+/* ===== STATE INDICATOR & WINNER INFO AREA ===== */
+.winner-info-area {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 6px 16px;
+  width: 100%;
+}
+
+.winner-name {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--tet-champagne);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.55);
+  letter-spacing: 1px;
+}
+
+.winner-detail {
+  font-family: var(--font-display);
+  color: var(--tet-cream);
+}
+
+.instruction-text {
+  font-family: var(--font-body);
+  color: rgba(245, 222, 170, 0.85);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+.shortcut-hint-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  color: rgba(245, 222, 170, 0.72);
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.shortcut-hint-bar kbd {
+  background: rgba(245, 222, 170, 0.14);
+  border: 1px solid rgba(212, 175, 55, 0.5);
+  border-radius: 6px;
+  padding: 2px 8px;
+  color: var(--tet-cream);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+/* ===== CONTROL BUTTON – STATE MACHINE (IDLE / SPINNING / DECELERATING) ===== */
+.spin-button-wrapper {
+  z-index: 500;
+}
+
+.btn-spin {
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  font-family: var(--font-display) !important;
+  font-size: 1.32rem;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  line-height: 1.28;
+  transition: transform 0.18s ease, box-shadow 0.2s ease, background 0.25s ease, color 0.2s ease, opacity 0.2s ease;
+  text-transform: uppercase;
+}
+
+/* State: IDLE (and intro) -> Gold bg, Deep Red text */
+.btn-spin,
+.btn-spin.state-idle {
+  background: linear-gradient(145deg, #FFF0B8 0%, #F5DEAA 25%, #D4AF37 70%, #B38A1E 100%) !important;
+  color: var(--tet-maroon) !important;
+  border: 4px solid var(--tet-cream) !important;
+  box-shadow:
+    0 9px 0 #7C5B10,
+    0 18px 36px rgba(0, 0, 0, 0.5),
+    0 0 28px rgba(212, 175, 55, 0.45) !important;
+}
+
+.btn-spin.state-idle:hover:not(:disabled) {
+  transform: translateY(-3px) scale(1.03);
+  box-shadow:
+    0 12px 0 #7C5B10,
+    0 22px 42px rgba(0, 0, 0, 0.55),
+    0 0 38px rgba(245, 222, 170, 0.7) !important;
+}
+
+/* State: SPINNING -> Bright Red bg, Cream/White text */
+.btn-spin.state-spinning {
+  background: linear-gradient(145deg, #E12D39 0%, #C51D28 55%, #8E111B 100%) !important;
+  color: var(--tet-cream) !important;
+  border: 4px solid var(--tet-gold) !important;
+  box-shadow:
+    0 9px 0 #5E0A11,
+    0 18px 38px rgba(0, 0, 0, 0.55),
+    0 0 34px rgba(197, 29, 40, 0.75) !important;
+  animation: spinningBtnPulse 1s ease-in-out infinite;
+}
+
+@keyframes spinningBtnPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.04); }
+}
+
+/* State: DECELERATING -> Disabled muted state */
+.btn-spin.state-decelerating,
+.btn-spin:disabled {
+  background: linear-gradient(145deg, #6E5840 0%, #4E3C2B 100%) !important;
+  color: rgba(255, 247, 232, 0.65) !important;
+  border: 4px solid rgba(212, 175, 55, 0.4) !important;
+  box-shadow:
+    0 6px 0 #2E2218,
+    0 12px 24px rgba(0, 0, 0, 0.4) !important;
+  cursor: not-allowed !important;
+  pointer-events: none !important;
+  animation: none !important;
+  opacity: 0.92 !important;
+}
+
+.btn-spin:active:not(:disabled) {
+  transform: translateY(4px) scale(0.98);
+}
+
+/* Save Retry Banner inside Result Popup */
+.save-status-banner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 20px;
+  border-radius: 12px;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin-top: 12px;
+  position: relative;
+  z-index: 3;
+}
+
+.save-status-banner.saving {
+  background: rgba(212, 175, 55, 0.18);
+  border: 1px solid rgba(212, 175, 55, 0.6);
+  color: var(--tet-champagne);
+}
+
+.save-status-banner.saved {
+  background: rgba(16, 185, 129, 0.18);
+  border: 1px solid rgba(16, 185, 129, 0.65);
+  color: #D1FAE5;
+}
+
+.save-status-banner.error {
+  background: rgba(197, 29, 40, 0.28);
+  border: 1.5px solid #FF8A80;
+  color: var(--tet-cream);
+}
+
+.btn-retry-save {
+  background: var(--tet-gold);
+  color: var(--tet-maroon);
+  border: none;
+  border-radius: 8px;
+  padding: 7px 16px;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+
+.btn-retry-save:hover {
+  background: var(--tet-champagne);
+  transform: scale(1.04);
+}
+
+/* ===== RESULT / SUMMARY POPUP THEME ===== */
+.final-screen {
+  background: radial-gradient(circle at 50% 35%, rgba(120, 13, 25, 0.97) 0%, rgba(45, 3, 8, 0.99) 100%) !important;
+  border: 2px solid rgba(212, 175, 55, 0.7) !important;
+}
+
+/* Ensure fireworks canvas stays strictly behind winner text */
+#popupFireworks {
+  z-index: 1 !important;
+  pointer-events: none !important;
+}
+
+.final-title,
+.final-table-container,
+.modal-btn-group,
+.save-status-banner {
+  position: relative;
+  z-index: 3 !important;
+}
+
+.final-title {
+  color: var(--tet-champagne) !important;
+  font-family: var(--font-display) !important;
+}
+
+.final-btn {
+  background: linear-gradient(145deg, #F5DEAA 0%, #D4AF37 60%, #B38A1E 100%) !important;
+  color: var(--tet-maroon) !important;
+  border: 3px solid var(--tet-cream) !important;
+  font-family: var(--font-display) !important;
+  font-weight: 900 !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+.final-btn:hover {
+  background: linear-gradient(145deg, #FFF7E8 0%, #F0D06B 70%, #D4AF37 100%) !important;
+  transform: translateY(-2px);
+}
+
+/* ===== FULL HD (1920x1080) & 4K (3840x2160) LED SCALING ===== */
+@media (min-width: 2400px) {
+  :root {
+    --reel-cell-height: 280px;
+  }
+
+  .app-header {
+    height: 150px;
+  }
+
+  .container {
+    height: calc(100vh - 150px);
+  }
+
+  .header-logo {
+    height: 112px;
+  }
+
+  .header-event-tag {
+    font-size: 1.25rem;
+    letter-spacing: 5px;
+  }
+
+  .slots-wrapper {
+    padding: 58px 76px;
+    border-radius: 52px;
+  }
+
+  .slots-wrapper::before {
+    font-size: 1.4rem;
+    padding: 12px 42px;
+    top: -30px;
+  }
+
+  .slot-window {
+    width: 300px;
+    border-radius: 30px;
+    border-width: 6px;
+  }
+
+  .reel-cell {
+    font-size: 13.5rem;
+  }
+
+  .btn-spin {
+    width: 280px;
+    height: 280px;
+    font-size: 2rem;
+  }
+
+  .prize-name {
+    font-size: 3rem;
+  }
+
+  .prize-detail {
+    font-size: 2.3rem;
+  }
+}
+
+@media (max-height: 760px) {
+  :root {
+    --reel-cell-height: 150px;
+  }
+
+  .slots-wrapper {
+    padding: 26px 34px;
+  }
+
+  .btn-spin {
+    width: 158px;
+    height: 158px;
+    font-size: 1.12rem;
+  }
+}
+/* Dải hoa đào trên sân khấu */
+.app-header {
+  isolation:isolate;
+  border:0;
+  background:radial-gradient(ellipse at 50% 105%,#ba3027 0%,transparent 50%),
+    linear-gradient(100deg,#530717,#921321 45%,#94101d 55%,#530717);
+  box-shadow:0 3px 14px #37000880;
+}
+.app-header .header-logos{position:relative;width:auto;padding:0;z-index:3}
+.app-header .header-logo{height:64px;max-width:26vw;filter:drop-shadow(0 3px 5px #49000a66)}
+@media(min-width:2400px){.app-header .header-logo{height:94px}}
+.app-header::before{
+  left:0;width:40%;pointer-events:none;
+  background:linear-gradient(109deg,transparent 18%,#ffe19a19 38%,#fff2ac44 49%,#ffecad20 55%,transparent 78%);
+  animation:silkLight 6.4s ease-in-out infinite
+}
+@keyframes silkLight{0%{transform:translateX(-110%)}80%,100%{transform:translateX(260%)}}
+.springDefs,.peachSprig,.petalDrift,.goldTrail{position:absolute;pointer-events:none}
+.peachSprig{width:36%;height:99%;top:0;left:0;transform-origin:0 50%;filter:drop-shadow(0 3px 3px #3f091a70);animation:sprigBreeze 7s ease-in-out infinite alternate}
+.rightSprig{left:auto;right:0;scale:-1 1;transform-origin:50% 50%;animation:sprigBreeze 8.4s ease-in-out -4s infinite alternate}
+@keyframes sprigBreeze{from{transform:rotate(-.55deg)}to{transform:rotate(.6deg) translateY(1px)}}
+/* A viewport layer lets petals pass the header without clipping at the gold trim. */
+.petalDrift{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:15}
+body.opening .petalDrift{display:none}
+.petalDrift i{
+  position:absolute;top:48px;left:var(--origin);
+  width:clamp(9px,.86vw,23px);aspect-ratio:1.45;
+  animation:driftDown var(--fall) linear var(--offset) infinite;
+}
+.petalDrift i::before{
+  content:"";display:block;width:100%;height:100%;
+  border-radius:85% 25% 75% 30%;
+  background:linear-gradient(145deg,#fff5cd 4%,#ffbfc5 45%,#ef6896 90%);
+  box-shadow:inset 0 1px 1px #fff9;
+  animation:petalTurn var(--turn) ease-in-out var(--offset) infinite;
+}
+.petalDrift i:nth-child(even)::before{animation-direction:reverse}
+@media(min-width:2400px){.petalDrift i{top:68px}}
+@keyframes driftDown{
+  0%{transform:translate(0,0) scale(var(--size));opacity:0}
+  7%{opacity:var(--light)}
+  90%{opacity:var(--light)}
+  100%{transform:translate(var(--wind),100vh) scale(var(--size));opacity:0}
+}
+@keyframes petalTurn{
+  0%{transform:translateX(-1.5vw) rotate(0deg) scaleY(.9)}
+  30%{transform:translateX(.8vw) rotate(110deg) scaleY(.36)}
+  52%{transform:translateX(1.5vw) rotate(155deg) scaleY(1)}
+  80%{transform:translateX(-.7vw) rotate(280deg) scaleY(.25)}
+  100%{transform:translateX(-1.5vw) rotate(360deg) scaleY(.9)}
+}
+.goldTrail{bottom:0;left:0;width:100%;height:3px;z-index:4;
+  background:linear-gradient(90deg,#bd7129,#ffe287 22%,#d98c32 37%,#fff2a1 50%,#d98c32 63%,#ffe287 78%,#bd7129);
+  box-shadow:0 0 8px #ffad2c,0 -2px 16px #ffae2780}
+.goldTrail::before,.goldTrail::after{content:"";position:absolute;left:0;top:0;width:32%;height:100%;animation:goldSweep 4.6s linear infinite}
+.goldTrail::before{background:linear-gradient(90deg,transparent,#ffdc58 24%,#fffce6 48%,white 53%,#ffda5a 66%,transparent);filter:drop-shadow(0 0 5px #ffdf57)}
+.goldTrail::after{height:30px;top:-14px;background:radial-gradient(ellipse 16% 48%,#fff 1%,#fffcc0cc 15%,#ffd42a55 49%,transparent),radial-gradient(ellipse 1% 50%,white,transparent)}
+@keyframes goldSweep{from{transform:translateX(-100%)}to{transform:translateX(315%)}}
+@media(prefers-reduced-motion:reduce){
+  .app-header::before,.peachSprig,.petalDrift i,.goldTrail::before,.goldTrail::after{animation:none}
+  .petalDrift{display:none}
+}
+

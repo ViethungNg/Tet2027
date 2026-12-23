@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="100%" height="100%">
+  <defs>
+    <!-- Nền đỏ đô chuyển sắc sâu sang trọng (Tết 2027) -->
+    <radialGradient id="tetBgGrad" cx="50%" cy="46%" r="72%" fx="50%" fy="42%">
+      <stop offset="0%" stop-color="#A81825" />
+      <stop offset="38%" stop-color="#780D19" />
+      <stop offset="76%" stop-color="#4E0710" />
+      <stop offset="100%" stop-color="#2D0308" />
+    </radialGradient>
+
+    <!-- Ánh sáng vàng kim trung tâm dịu mắt -->
+    <radialGradient id="centerGlow" cx="50%" cy="45%" r="42%">
+      <stop offset="0%" stop-color="#F5DEAA" stop-opacity="0.18" />
+      <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#780D19" stop-opacity="0" />
+    </radialGradient>
+
+    <!-- Gradient vàng gold cho dải lụa & viền -->
+    <linearGradient id="goldSilk1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F5DEAA" stop-opacity="0.65" />
+      <stop offset="45%" stop-color="#D4AF37" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#C51D28" stop-opacity="0" />
+    </linearGradient>
+
+    <linearGradient id="goldSilk2" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5DEAA" stop-opacity="0.6" />
+      <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.3" />
+      <stop offset="100%" stop-color="#C51D28" stop-opacity="0" />
+    </linearGradient>
+
+    <!-- Gradient ống nhựa cách điệu PMT CORP (tinh tế ở viền) -->
+    <linearGradient id="pipeGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F5DEAA" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#D4AF37" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#780D19" stop-opacity="0.15" />
+    </linearGradient>
+
+    <linearGradient id="blossomMai" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF7E8" />
+      <stop offset="100%" stop-color="#D4AF37" />
+    </linearGradient>
+
+    <linearGradient id="blossomDao" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFF0F0" />
+      <stop offset="100%" stop-color="#E87A88" />
+    </linearGradient>
+
+    <filter id="softGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="6" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Nền chính -->
+  <rect width="1920" height="1080" fill="url(#tetBgGrad)" />
+  <rect width="1920" height="1080" fill="url(#centerGlow)" />
+
+  <!-- Họa tiết ống nhựa cách điệu PMT CORP (đặt chìm tinh tế 2 bên mép) -->
+  <g opacity="0.22" stroke="url(#pipeGold)" fill="none">
+    <!-- Cụm ống góc trái dưới -->
+    <path d="M -20 960 L 180 960 Q 250 960 250 890 L 250 760 Q 250 700 310 700 L 420 700" stroke-width="26" stroke-linecap="round" />
+    <path d="M -20 960 L 180 960 Q 250 960 250 890 L 250 760 Q 250 700 310 700 L 420 700" stroke="#F5DEAA" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="14 22" />
+    <path d="M -20 1020 L 240 1020 Q 320 1020 320 940 L 320 860" stroke-width="16" stroke-linecap="round" />
+
+    <!-- Cụm ống góc phải dưới -->
+    <path d="M 1940 960 L 1740 960 Q 1670 960 1670 890 L 1670 760 Q 1670 700 1610 700 L 1500 700" stroke-width="26" stroke-linecap="round" />
+    <path d="M 1940 960 L 1740 960 Q 1670 960 1670 890 L 1670 760 Q 1670 700 1610 700 L 1500 700" stroke="#F5DEAA" stroke-opacity="0.25" stroke-width="2" stroke-dasharray="14 22" />
+    <path d="M 1940 1020 L 1680 1020 Q 1600 1020 1600 940 L 1600 860" stroke-width="16" stroke-linecap="round" />
+  </g>
+
+  <!-- Dải lụa vàng kim uốn lượn ở viền -->
+  <g filter="url(#softGlow)" fill="none">
+    <path d="M -60 220 C 160 160, 260 40, 480 -20" stroke="url(#goldSilk1)" stroke-width="3" />
+    <path d="M -40 280 C 200 210, 320 70, 560 -10" stroke="url(#goldSilk1)" stroke-width="1.5" opacity="0.7" />
+    <path d="M 1980 220 C 1760 160, 1660 40, 1440 -20" stroke="url(#goldSilk2)" stroke-width="3" />
+    <path d="M 1960 280 C 1720 210, 1600 70, 1360 -10" stroke="url(#goldSilk2)" stroke-width="1.5" opacity="0.7" />
+
+    <path d="M -80 880 C 280 980, 620 1040, 960 1070 C 1300 1040, 1640 980, 2000 880" stroke="url(#goldSilk1)" stroke-width="2.5" opacity="0.55" />
+    <path d="M -80 915 C 300 1005, 640 1055, 960 1080 C 1280 1055, 1620 1005, 2000 915" stroke="#F5DEAA" stroke-opacity="0.2" stroke-width="1.2" />
+  </g>
+
+  <!-- Mây vàng cách điệu ở 2 góc trên và 2 góc dưới -->
+  <g fill="#D4AF37" opacity="0.14">
+    <!-- Mây trái trên -->
+    <path d="M -10 120 Q 50 75 110 110 Q 150 65 215 100 Q 255 115 240 140 L -10 140 Z" />
+    <!-- Mây phải trên -->
+    <path d="M 1930 120 Q 1870 75 1810 110 Q 1770 65 1705 100 Q 1665 115 1680 140 L 1930 140 Z" />
+    <!-- Mây trái dưới -->
+    <path d="M -20 1020 Q 70 965 140 1005 Q 200 950 280 995 Q 335 1025 320 1080 L -20 1080 Z" />
+    <!-- Mây phải dưới -->
+    <path d="M 1940 1020 Q 1850 965 1780 1005 Q 1720 950 1640 995 Q 1585 1025 1600 1080 L 1940 1080 Z" />
+  </g>
+
+  <!-- Cành hoa mai vàng góc trên trái -->
+  <g opacity="0.72">
+    <path d="M -10 40 Q 95 95 190 130 Q 250 155 310 190" fill="none" stroke="#5A2A1A" stroke-width="6" stroke-linecap="round" />
+    <path d="M 110 96 Q 150 55 205 42" fill="none" stroke="#5A2A1A" stroke-width="4" stroke-linecap="round" />
+    <path d="M 195 132 Q 200 185 235 215" fill="none" stroke="#5A2A1A" stroke-width="3" stroke-linecap="round" />
+
+    <!-- Cụm hoa mai 5 cánh -->
+    <g transform="translate(95, 76) scale(0.95)">
+      <circle cx="0" cy="-14" r="9" fill="url(#blossomMai)" />
+      <circle cx="13" cy="-4" r="9" fill="url(#blossomMai)" />
+      <circle cx="8" cy="11" r="9" fill="url(#blossomMai)" />
+      <circle cx="-8" cy="11" r="9" fill="url(#blossomMai)" />
+      <circle cx="-13" cy="-4" r="9" fill="url(#blossomMai)" />
+      <circle cx="0" cy="0" r="5" fill="#C51D28" />
+    </g>
+    <g transform="translate(200, 44) scale(0.75)">
+      <circle cx="0" cy="-14" r="9" fill="url(#blossomMai)" />
+      <circle cx="13" cy="-4" r="9" fill="url(#blossomMai)" />
+      <circle cx="8" cy="11" r="9" fill="url(#blossomMai)" />
+      <circle cx="-8" cy="11" r="9" fill="url(#blossomMai)" />
+      <circle cx="-13" cy="-4" r="9" fill="url(#blossomMai)" />
+      <circle cx="0" cy="0" r="5" fill="#C51D28" />
+    </g>
+    <g transform="translate(262, 162) scale(0.8)">
+      <circle cx="0" cy="-14" r="9" fill="url(#blossomMai)" />
+      <circle cx="13" cy="-4" r="9" fill="url(#blossomMai)" />
+      <circle cx="8" cy="11" r="9" fill="url(#blossomMai)" />
+      <circle cx="-8" cy="11" r="9" fill="url(#blossomMai)" />
+      <circle cx="-13" cy="-4" r="9" fill="url(#blossomMai)" />
+      <circle cx="0" cy="0" r="5" fill="#C51D28" />
+    </g>
+    <g transform="translate(152, 136) scale(0.6)">
+      <circle cx="0" cy="-14" r="9" fill="url(#blossomMai)" />
+      <circle cx="13" cy="-4" r="9" fill="url(#blossomMai)" />
+      <circle cx="8" cy="11" r="9" fill="url(#blossomMai)" />
+      <circle cx="-8" cy="11" r="9" fill="url(#blossomMai)" />
+      <circle cx="-13" cy="-4" r="9" fill="url(#blossomMai)" />
+      <circle cx="0" cy="0" r="5" fill="#C51D28" />
+    </g>
+  </g>
+
+  <!-- Cành hoa đào góc trên phải -->
+  <g opacity="0.68">
+    <path d="M 1930 45 Q 1825 98 1730 132 Q 1670 155 1610 192" fill="none" stroke="#4F2117" stroke-width="6" stroke-linecap="round" />
+    <path d="M 1810 100 Q 1770 58 1715 44" fill="none" stroke="#4F2117" stroke-width="4" stroke-linecap="round" />
+    <path d="M 1720 136 Q 1712 188 1678 220" fill="none" stroke="#4F2117" stroke-width="3" stroke-linecap="round" />
+
+    <g transform="translate(1825, 78) scale(0.95)">
+      <circle cx="0" cy="-14" r="9" fill="url(#blossomDao)" />
+      <circle cx="13" cy="-4" r="9" fill="url(#blossomDao)" />
+      <circle cx="8" cy="11" r="9" fill="url(#blossomDao)" />
+      <circle cx="-8" cy="11" r="9" fill="url(#blossomDao)" />
+      <circle cx="-13" cy="-4" r="9" fill="url(#blossomDao)" />
+      <circle cx="0" cy="0" r="4.5" fill="#D4AF37" />
+    </g>
+    <g transform="translate(1720, 46) scale(0.75)">
+      <circle cx="0" cy="-14" r="9" fill="url(#blossomDao)" />
+      <circle cx="13" cy="-4" r="9" fill="url(#blossomDao)" />
+      <circle cx="8" cy="11" r="9" fill="url(#blossomDao)" />
+      <circle cx="-8" cy="11" r="9" fill="url(#blossomDao)" />
+      <circle cx="-13" cy="-4" r="9" fill="url(#blossomDao)" />
+      <circle cx="0" cy="0" r="4.5" fill="#D4AF37" />
+    </g>
+    <g transform="translate(1656, 164) scale(0.8)">
+      <circle cx="0" cy="-14" r="9" fill="url(#blossomDao)" />
+      <circle cx="13" cy="-4" r="9" fill="url(#blossomDao)" />
+      <circle cx="8" cy="11" r="9" fill="url(#blossomDao)" />
+      <circle cx="-8" cy="11" r="9" fill="url(#blossomDao)" />
+      <circle cx="-13" cy="-4" r="9" fill="url(#blossomDao)" />
+      <circle cx="0" cy="0" r="4.5" fill="#D4AF37" />
+    </g>
+    <g transform="translate(1766, 138) scale(0.58)">
+      <circle cx="0" cy="-14" r="9" fill="url(#blossomDao)" />
+      <circle cx="13" cy="-4" r="9" fill="url(#blossomDao)" />
+      <circle cx="8" cy="11" r="9" fill="url(#blossomDao)" />
+      <circle cx="-8" cy="11" r="9" fill="url(#blossomDao)" />
+      <circle cx="-13" cy="-4" r="9" fill="url(#blossomDao)" />
+      <circle cx="0" cy="0" r="4.5" fill="#D4AF37" />
+    </g>
+  </g>
+
+  <!-- Điểm sáng vàng kim rải rác nhẹ ở viền -->
+  <g fill="#F5DEAA" opacity="0.65">
+    <circle cx="120" cy="340" r="2.5" />
+    <circle cx="240" cy="270" r="1.8" />
+    <circle cx="80" cy="560" r="3" opacity="0.45" />
+    <circle cx="310" cy="640" r="2" opacity="0.4" />
+    <circle cx="1800" cy="340" r="2.5" />
+    <circle cx="1680" cy="270" r="1.8" />
+    <circle cx="1840" cy="560" r="3" opacity="0.45" />
+    <circle cx="1610" cy="640" r="2" opacity="0.4" />
+    <circle cx="480" cy="980" r="2.2" />
+    <circle cx="1440" cy="980" r="2.2" />
+    <circle cx="960" cy="1020" r="2.5" opacity="0.5" />
+  </g>
+
+  <!-- Khung viền vàng mảnh sang trọng cho màn LED sân khấu -->
+  <rect x="14" y="14" width="1892" height="1052" rx="12" fill="none" stroke="#D4AF37" stroke-opacity="0.28" stroke-width="2" />
+  <rect x="24" y="24" width="1872" height="1032" rx="8" fill="none" stroke="#F5DEAA" stroke-opacity="0.14" stroke-width="1" />
+</svg>
