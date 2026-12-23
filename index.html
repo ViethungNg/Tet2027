@@ -744,6 +744,7 @@
       <button type="button" id="showStage">Ảnh nền</button>
       <button type="button" id="showDisplay">Hiển thị</button>
       <button type="button" id="showMode">Phương án quay</button>
+      <button type="button" id="showCloud">Đồng bộ</button>
       <button type="button" id="showReset">Đặt lại chương trình</button>
     </nav>
     <form id="modeForm" hidden>
@@ -773,6 +774,25 @@
         </div>
       </div>
       <footer><span>Mỗi lần tạo mã mới, điện thoại cũ sẽ bị ngắt kết nối.</span><button class="primary">Lưu phương án</button></footer>
+    </form>
+    <form id="cloudForm" hidden>
+      <div class="prefBody">
+        <div class="resetPanel">
+          <h3>Đồng bộ chương trình</h3>
+          <p id="cloudStatus" role="status">Chỉ lưu trên máy này.</p>
+          <p id="cloudCounts"></p>
+          <button type="button" id="cloudConnect" class="primary">Kết nối Supabase</button>
+          <div id="devicePanel" hidden>
+            <p>Quản trị viên thêm ID này vào cột userId của bảng ThietBi và bật duyet. Sau đó bấm Kiểm tra lại.</p>
+            <input id="cloudId" aria-label="ID trình duyệt" readonly onclick="this.select()">
+          </div>
+          <div id="cloudChoice" hidden>
+            <button type="button" id="cloudDownload">Dùng bản Supabase</button>
+            <button type="button" id="cloudUpload">Đưa bản trên máy lên</button>
+          </div>
+          <p>Khi đã kết nối, chương trình lưu trên máy trước rồi đồng bộ khi có mạng. Chỉ quay trên một máy chính tại một thời điểm. Lượt quay thử không đồng bộ.</p>
+        </div>
+      </div>
     </form>
     <form id="resetForm" hidden>
       <div class="prefBody">
@@ -908,6 +928,7 @@
   <script src="tet-supabase.js"></script>
   <script src="remote-link.js"></script>
   <script src="mode.js"></script>
+  <script src="cloud.js"></script>
   <script src="finale.js"></script>
   <script>
     let allWinners = [];
@@ -1677,8 +1698,10 @@
 
       // Lưu vị trí sau khi kéo
       function savePos() {
+        if (rehearsal) return;
         var r = wrapper.getBoundingClientRect();
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ left: r.left, top: r.top }));
+        cloudChanged();
       }
 
       const button = document.getElementById('spinBtn');
@@ -1706,6 +1729,7 @@
       }
 
       function saveSize() {
+        if (rehearsal) return;
         localStorage.setItem(sizeKey, String(button.offsetWidth));
         savePos();
       }
@@ -1764,6 +1788,14 @@
         }
       } catch (e) { localStorage.removeItem(STORAGE_KEY); }
 
+      window.addEventListener('cloudLayout',()=>{
+        const point = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        if (point) applyPos(point.left,point.top);
+        else for (const k of ['left','right','top','bottom']) wrapper.style[k]='';
+        const size = Number(localStorage.getItem(sizeKey));
+        if (size) setDiameter(size);
+        else { button.style.width='';button.style.height='';button.style.fontSize=''; }
+      });
       // --- Drag state ---
       var dragging = false, startX = 0, startY = 0, startLeft = 0, startTop = 0;
 

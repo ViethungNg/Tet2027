@@ -59,13 +59,14 @@ el('modeForm').onsubmit = event => {
   if (busy) return;
   manualMode = el('modeForm').elements.scenario.value === 'manual';
   remoteNext = el('allowNext').checked;
-  localStorage.setItem(modeKey,manualMode ? 'manual' : 'auto');
-  localStorage.setItem(modeKey+'.next',remoteNext ? 'on' : 'off');
+  if (!rehearsal) localStorage.setItem(modeKey,manualMode ? 'manual' : 'auto');
+  if (!rehearsal) localStorage.setItem(modeKey+'.next',remoteNext ? 'on' : 'off');
   showModeHints();
+  cloudChanged();
   if (!manualMode) disconnectRemote();
   refreshPairPanel();
   totals();
-  notifySaved('phương án quay',false);
+  notifySaved('phương án quay');
 };
 
 function disconnectRemote() {

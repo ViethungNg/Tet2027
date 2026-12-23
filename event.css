@@ -165,7 +165,7 @@ body:has(#countdown:not([hidden])) #saveToast {display:none}
 }
 #prizes[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
 #prizes h2{margin:0}
-#prizes .prefTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:12px 0}
+#prizes .prefTabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px 0}
 #prizes .prefTabs button{padding:10px 4px}
 #prizes form:not([hidden]),#stageFields{
   display:flex;flex-direction:column;min-height:0;min-width:0;flex:1;margin:0
@@ -221,6 +221,10 @@ body:has(#countdown:not([hidden])) #saveToast {display:none}
 .resetPanel h3{color:#911427;font:700 21px system-ui}
 .resetPanel button{margin-top:12px}
 #confirmModal{width:500px}
+#cloudForm [hidden]{display:none}
+#cloudForm button{margin-right:6px}
+#cloudStatus{font-weight:700}
+#cloudId{user-select:all}
 .modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px}
 #modeForm label,.pairBox{display:block;background:white;border:1px solid #e6ccab;border-radius:16px;padding:18px;margin-bottom:12px;font-size:17px;cursor:pointer}
 #modeForm label:has(:checked){border-color:#ae2337;background:#fff1e5}

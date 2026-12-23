@@ -40,8 +40,11 @@ function commitEvent(op,data) {
   if (saved?.revision !== snapshot.revision)
     throw Error('Một tab khác đã thay đổi dữ liệu. Hãy tải lại trang.');
   if (op !== 'read') {
-    data.revision = crypto.randomUUID();
-    localStorage.setItem(storageName,JSON.stringify(data));
+    if (data.sync) cloudChanged(data);
+    else {
+      data.revision = crypto.randomUUID();
+      localStorage.setItem(storageName,JSON.stringify(data));
+    }
   }
   return data;
 }
@@ -156,7 +159,7 @@ async function openSettings(staff = false) {
     const fresh = await requestEvent();
     if (fresh.revision !== snapshot.revision) return location.reload();
     const locked = !!snapshot.results.length;
-    el('sourceInfo').textContent = rehearsal ? 'Đang quay thử. Kết quả không lưu.' : 'Danh sách chỉ lưu trên trình duyệt này.';
+    el('sourceInfo').textContent = rehearsal ? 'Đang quay thử. Kết quả không lưu.' : el('cloudStatus').textContent;
     el('importList').disabled = locked || rehearsal;
     el('demo').hidden = rehearsal;
     el('exitDemo').hidden = !rehearsal;
@@ -543,6 +546,7 @@ window.addEventListener('load', async () => {
   }
   applyEvent(saved || {prizes:defaultPrizes(),employees:[],results:[]});
   await stageReady;
+  startCloud();
 
 });
 
@@ -656,12 +660,12 @@ const stageDatabase = new Promise((resolve, reject) => {
   open.onsuccess = () => resolve(open.result);
   open.onerror = () => reject(open.error);
 });
-async function stageStorage(value) {
+async function stageStorage(value, key = 'stage') {
   const db = await stageDatabase;
   return new Promise((resolve, reject) => {
     const tx = db.transaction('settings', value ? 'readwrite' : 'readonly');
     const store = tx.objectStore('settings');
-    const request = value ? store.put(value, 'stage') : store.get('stage');
+    const request = value ? store.put(value, key) : store.get(key);
     tx.oncomplete = () => resolve(request.result);
     tx.onabort = () => reject(tx.error);
   });
@@ -760,7 +764,7 @@ function settingsTab(active) {
     if (!allowDiscardStaff()) return;
     staffDirty = false;
   }
-  for (const [panel,button] of Object.entries({editPrizes:'showPrizes',staffForm:'showStaff',stageForm:'showStage',displayForm:'showDisplay',modeForm:'showMode',resetForm:'showReset'})) {
+  for (const [panel,button] of Object.entries({editPrizes:'showPrizes',staffForm:'showStaff',stageForm:'showStage',displayForm:'showDisplay',modeForm:'showMode',cloudForm:'showCloud',resetForm:'showReset'})) {
     el(panel).hidden = panel !== active;
     el(button).setAttribute('aria-pressed',panel === active);
   }
@@ -771,7 +775,7 @@ function settingsTab(active) {
       : 'Thao tác này xóa toàn bộ kết quả quay trên trình duyệt này để bắt đầu lại từ giải đầu tiên. Hãy tải danh sách PDF trước nếu cần lưu kết quả.';
     el('resetQuestion').textContent = rehearsal
       ? 'Thoát lượt quay thử và trở về chương trình đã lưu?'
-      : 'Xóa toàn bộ kết quả quay và bắt đầu lại? Thao tác này không thể hoàn tác.';
+      : 'Đặt lại kết quả hiện tại và bắt đầu lại? Các bản lưu trước trên Supabase vẫn được giữ.';
   }
   if (active === 'staffForm' && !staffDirty) renderDatabaseTable();
   if (active === 'displayForm') loadDisplay(savedDisplay);
@@ -819,11 +823,12 @@ el('stageForm').onsubmit = async e => {
   try {
     await source.decode();
     next.frame.ratio = draftPhoto ? source.naturalWidth / source.naturalHeight : 16/9;
-    await stageStorage(next);
+    if (!rehearsal) await stageStorage(next);
     
     applyStage(next);
+    cloudChanged(snapshot,true);
     el('prizes').close();
-    notifySaved('ảnh nền', false);
+    notifySaved('ảnh nền');
   } catch {
     el('stageError').textContent = 'Không lưu được cấu hình. Kiểm tra dung lượng lưu trữ của trình duyệt.';
   } finally { busy = el('stageFields').disabled = false; }
@@ -868,7 +873,11 @@ function configureStageLayout(block, key, headingHeight = 0) {
     layout = {x:x/bounds.width,y:y/bounds.height,scale:zoom};
     block.style.transform = 'translate('+x+'px,'+y+'px) scale('+scale+')';
   }
-  function save() { localStorage.setItem(key,JSON.stringify(layout)); }
+  window.addEventListener('cloudLayout',()=>{
+    layout = {x:0,y:0,scale:1,...JSON.parse(localStorage.getItem(key)||'{}')};
+    position();
+  });
+  function save() { if (!rehearsal) { localStorage.setItem(key,JSON.stringify(layout)); cloudChanged(); } }
   block.addEventListener('pointerdown', e => {
     if (gesture || e.button !== 0 || !(e.ctrlKey || e.shiftKey)) return;
     e.preventDefault();
@@ -976,11 +985,12 @@ el('displayForm').onsubmit = e => {
   if (busy) return;
   const values = displayValues();
   try {
-    localStorage.setItem(displayKey,JSON.stringify(values));
+    if (!rehearsal) localStorage.setItem(displayKey,JSON.stringify(values));
     savedDisplay = values;
+    cloudChanged();
     applyDisplay(values);
     el('prizes').close();
-    notifySaved('kích thước hiển thị', false);
+    notifySaved('kích thước hiển thị');
   } catch { el('displayError').textContent = 'Không lưu được kích thước trên trình duyệt này.'; }
 };
 el('prizes').addEventListener('close', () => applyDisplay(savedDisplay));
