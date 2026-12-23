@@ -453,12 +453,17 @@ function filterStaff() {
   el('noStaff').hidden = visible > 0;
   el('noStaff').textContent = rows.length ? 'Không tìm thấy nhân viên.' : 'Thêm nhân viên hoặc nhập Excel với ba cột Mã NV, Họ tên, Bộ phận.';
 }
+function brokenVietnamese(person) {
+  return /[?�]/.test(person.hoTen) || /[?�]/.test(person.boPhan || '');
+}
 function renderDatabaseTable() {
   const linked = new Set(snapshot.results.map(r => r.maNv));
   el('dbTableBody').replaceChildren(...snapshot.employees.map(p => staffRow(p,linked)));
   el('staffHint').textContent = 'Bấm vào ô để sửa. Nhấn Enter để lưu.' +
     (snapshot.results.length ? ' Mã đã có kết quả được khóa. Không thể thêm hoặc nhập danh sách khi đang quay.' : '');
-  el('staffMessage').textContent = '';
+  const damaged = snapshot.employees.filter(brokenVietnamese).length;
+  el('staffMessage').textContent = damaged
+    ? damaged+' dòng có ký tự ? hoặc �. Hãy kiểm tra bản Excel gốc trước khi quay.' : '';
   setStaffDirty(false);
   filterStaff();
 }
@@ -555,7 +560,7 @@ window.addEventListener('load', async () => {
 let rehearsal = false;
 function readEmployees(sheet) {
   const rows = XLSX.utils.sheet_to_json(sheet, {header:1, raw:false, defval:'', blankrows:false});
-  const normalize = text => String(text).trim().toLowerCase().replace(/\s+/g,'');
+  const normalize = text => String(text).normalize('NFC').trim().toLowerCase().replace(/\s+/g,'');
   const codes = ['mãnv','mãnhânviên','manv','mãquaythưởng'];
   const names = ['họtên','hoten','tênđạilý/kháchhàng'];
   const header = rows.findIndex(row => {
@@ -571,8 +576,8 @@ function readEmployees(sheet) {
   if (department < 0 && !keys[name+1]) department = name+1;
   return rows.slice(header+1).map(row => ({
     maNv: String(row[code] ?? '').trim(),
-    hoTen: String(row[name] ?? '').trim(),
-    boPhan: String(row[department] ?? '').trim()
+    hoTen: String(row[name] ?? '').normalize('NFC').trim(),
+    boPhan: String(row[department] ?? '').normalize('NFC').trim()
   }));
 }
 
@@ -581,9 +586,19 @@ function tryExcel(file) {
   el('staffForm').inert = true;
   busy = true;
   file.arrayBuffer().then(buffer => {
-    const book = XLSX.read(buffer);
+    let book;
+    if (/\.csv$/i.test(file.name)) {
+      let text;
+      try { text = new TextDecoder('utf-8',{fatal:true}).decode(buffer); }
+      catch { throw Error('CSV không đúng UTF-8. Hãy lưu lại từ Excel dưới dạng .xlsx hoặc CSV UTF-8.'); }
+      book = XLSX.read(text,{type:'string',raw:true});
+    } else {
+      book = XLSX.read(buffer,{type:'array'});
+    }
     const sheet = book.Sheets[book.SheetNames[0]];
     const employees = readEmployees(sheet);
+    const damaged = employees.filter(brokenVietnamese);
+    if (damaged.length) throw Error('Chưa nhập file. '+damaged.length+' dòng có ký tự ? hoặc �, bắt đầu từ mã '+damaged[0].maNv+'. Hãy kiểm tra file gốc.');
     if (!employees.length || employees.some(e => !e.hoTen || !/^[A-Za-z0-9_-]{1,6}$/.test(e.maNv)) ||
         new Set(employees.map(e => e.maNv.padStart(6,'0'))).size !== employees.length)
       throw Error('Kiểm tra Mã NV (1–6 ký tự, không trùng mã hiển thị) và Họ tên.');

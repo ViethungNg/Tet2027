@@ -38,24 +38,12 @@ function scheduleSync() {
   clearTimeout(pendingSync);
   pendingSync = setTimeout(()=>syncCloud(),650);
 }
-async function approvedDevice(interactive) {
+async function connectVisitor() {
   cloudClient ??= supabase.createClient(tetEndpoint,tetPublicKey,{
     auth:{storageKey:'tet2027.auth.v1',detectSessionInUrl:false}
   });
-  let session = checked(await cloudClient.auth.getSession()).session;
-  if (!session && interactive) session = checked(await cloudClient.auth.signInAnonymously()).session;
-  if (!session) throw Error('Hãy kết nối lại trình duyệt.');
-  const id = session.user.id;
-  el('cloudId').value = id;
-  el('devicePanel').hidden = false;
-  el('cloudConnect').textContent = 'Kiểm tra lại';
-  const rows = checked(await cloudClient.from('ThietBi').select('userId,duyet').eq('userId',id).eq('duyet',true));
-  if (!rows.length) {
-    cloudMessage('Trình duyệt chưa được duyệt. Dữ liệu vẫn lưu trên máy.','LƯU TRÊN MÁY');
-    return null;
-  }
-  el('devicePanel').hidden = true;
-  return id;
+  const {session}=checked(await cloudClient.auth.getSession());
+  if (!session) checked(await cloudClient.auth.signInAnonymously());
 }
 async function latest() {
   const [version] = checked(await cloudClient.from('BanLuuTet').select('id,createdAt')
@@ -125,13 +113,21 @@ function offerChoice(version) {
 async function useVersion(owner,version,stamp,interactive) {
   const {id,event,settings} = version;
   const {prefs={},frame,photoId=null} = settings;
+  const validPrizeIds = new Set(event.prizes.filter(p=>p.kichHoat).map(p=>p.id));
+  if (!validPrizeIds.size || event.results.some(r=>r.trangThai==='hop_le' && !validPrizeIds.has(r.giaiThuongId))
+      || event.employees.some(e=>typeof e.maNv!=='string' || typeof e.hoTen!=='string')
+      || event.prizes.some(p=>typeof p.tenGiai!=='string' || !Number.isInteger(p.soLuong) || p.soLuong<1))
+    throw Error('Bản lưu không hợp lệ.');
+  for (const k of [displayKey,'tet2027.reelLayout','tet2027.statusLayout','spinBtnPos_v2']) {
+    if (prefs[k]!=null) JSON.parse(prefs[k]);
+  }
   let photo = null;
   if (photoId) {
     const {image} = checked(await cloudClient.from('AnhNenTet').select('image').eq('id',photoId).single());
     if (!/^data:image\/(png|jpeg|webp);base64,/.test(image)) throw Error('Ảnh nền không hợp lệ.');
     photo = await (await fetch(image)).blob();
   }
-  const next = {...event,revision:crypto.randomUUID(),sync:{owner,base:id,photoId,sentPhoto:photoId,dirty:false}};
+  const next = {...eventBody(event),revision:crypto.randomUUID(),sync:{owner,base:id,photoId,sentPhoto:photoId,dirty:false}};
   if (generation!==stamp || rehearsal || !localCurrent() || (!interactive && (busy || document.querySelector('dialog[open]') || currentPopupWinners))) return;
   busy=true;
   try {
@@ -161,7 +157,7 @@ async function useVersion(owner,version,stamp,interactive) {
 }
 async function syncCloud(choice='') {
   const interactive=!!choice;
-  if (syncing || !snapshot || (!interactive && (!snapshot.sync || conflict))) return;
+  if (syncing || !snapshot || (!interactive && conflict)) return;
   if (!interactive && document.querySelector('dialog[open]') && !snapshot.sync?.dirty) return;
   if (rehearsal) {
     if (interactive) el('cloudStatus').textContent='Hãy thoát chế độ thử trước khi đồng bộ.';
@@ -182,24 +178,24 @@ async function syncCloud(choice='') {
     el('cloudStatus').textContent='Đang kiểm tra quyền và phiên bản…';
   }
   try {
-    const owner=await approvedDevice(interactive);
-    if (!owner) return;
+    await connectVisitor();
+    const owner=tetEndpoint;
     const head=await latest();
     if (stamp!==generation || !localCurrent() || rehearsal) return;
     const sync=snapshot.sync;
-    if (sync?.owner===owner && sync.dirty && snapshot.revision===head) {
+    if (sync?.dirty && snapshot.revision===head) {
       Object.assign(sync,{dirty:false,base:head,sentPhoto:sync.photoId});
       localStorage.setItem(storageName,JSON.stringify(snapshot));
       return synced();
     }
-    if (sync?.owner===owner && sync.base===head) {
+    if (sync?.base===head) {
       if (!sync.dirty) return synced();
       return await saveVersion(owner,head,eventBody(snapshot));
     }
     const version=await fetchVersion(head);
     if (stamp!==generation || !localCurrent() || rehearsal) return;
     const hasLocal = snapshot.revision || stage.photo || stage.frame || Object.values(cloudPrefs()).some(Boolean);
-    const needsChoice = sync ? sync.owner!==owner || sync.dirty : hasLocal;
+    const needsChoice = sync ? sync.dirty : hasLocal;
     if (needsChoice && (conflict!==head || !['download','upload'].includes(choice))) return offerChoice(version);
     if (needsChoice && choice==='upload') {
       if (!confirm('Đặt dữ liệu máy này làm phiên bản mới cho tất cả máy? Các bản cũ vẫn được giữ.')) return offerChoice(version);
@@ -233,10 +229,8 @@ function startCloud() {
   el('cloudConnect').onclick=()=>syncCloud('check');
   el('cloudDownload').onclick=()=>syncCloud('download');
   el('cloudUpload').onclick=()=>syncCloud('upload');
-  if (snapshot.sync) {
-    cloudMessage('Đang kiểm tra bản lưu…','KIỂM TRA ĐỒNG BỘ');
-    syncCloud();
-  }
+  cloudMessage('Đang tải dữ liệu Supabase…','ĐANG ĐỒNG BỘ');
+  syncCloud();
   window.addEventListener('online',scheduleSync);
   document.addEventListener('visibilitychange',()=>{if(!document.hidden) scheduleSync();});
   setInterval(()=>{if(!document.hidden) syncCloud();},30000);
