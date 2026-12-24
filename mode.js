@@ -19,14 +19,21 @@ function showModeHints() {
     : automaticHelp;
 }
 showModeHints();
-function setHideSpin(hidden) {
-  hideSpin = hidden;
+function setModePref(name, value) {
+  if (name === '.hideSpin') hideSpin = value === 'on';
+  else if (name === '.next') remoteNext = value === 'on';
+  else {
+    // Đổi phương án không được làm nút quay tự ẩn hoặc tự hiện.
+    if (!rehearsal) localStorage.setItem(modeKey+'.hideSpin',hideSpin?'on':'off');
+    manualMode = value === 'manual';
+  }
   if (!rehearsal) {
-    localStorage.setItem(modeKey+'.hideSpin',hidden?'on':'off');
+    localStorage.setItem(modeKey+name,value);
     saveLayout();
   }
   showModeHints();
 }
+const setHideSpin = hidden => setModePref('.hideSpin',hidden?'on':'off');
 
 function controlTurn() {
   if (document.querySelector('dialog[open]')) return;

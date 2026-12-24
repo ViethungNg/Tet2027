@@ -1,7 +1,15 @@
 const get = id => document.getElementById(id);
 const buttons = Array.from(document.querySelectorAll('[data-cmd]'));
 const linkStore = 'tet.dashboard';
-let channel, timer, state = null, lastSeen = 0, pending = 0, messageTimer;
+const switches = buttons.filter(button => button.classList.contains('switch'));
+for (const button of switches) {
+  const label = document.createElement('span');
+  label.append(button.textContent,document.createElement('small'));
+  const track = document.createElement('span');
+  track.className = 'track';
+  button.replaceChildren(label,track);
+}
+let channel, timer, state = null, lastSeen = 0, started = 0, pending = 0, messageTimer;
 
 const mainLabels = {
   loading:'ĐANG TẢI', dialog:'CHỜ', wait:'CHỜ', start:'VÀO CHƯƠNG TRÌNH', spin:'QUAY', spinning:'ĐANG QUAY',
@@ -14,15 +22,23 @@ function say(text) {
 }
 function render() {
   const live = !!state && Date.now()-lastSeen < 6000;
-  get('link').textContent = live ? 'Đã kết nối' : 'Đang tìm máy chính…';
+  get('link').textContent = live ? 'Đã kết nối' : 'Đang tìm…';
   get('link').className = live ? 'on' : '';
-  for (const button of buttons) button.disabled = !live || !!pending || !state.can[button.dataset.cmd];
-  if (!state) return;
+  for (const button of buttons) {
+    const off = !live || !state.can[button.dataset.cmd];
+    button.classList.toggle('off',off);
+    // Khóa ngắn khi chờ máy chính nhận lệnh, không làm mờ cả bảng.
+    button.disabled = off || !!pending;
+  }
+  if (!state) {
+    if (channel && !messageTimer) get('message').textContent = Date.now()-started > 12000
+      ? 'Chưa thấy máy chính. Bấm Kết nối lại để quét QR mới.' : 'Đang tìm máy chính…';
+    return;
+  }
   const {action} = state;
   get('prize').textContent = state.prize || (action === 'done' || state.summary ? 'Đã quay hết các giải' : '—');
   get('progress').textContent = [
     state.total && 'Đã quay '+state.won+' / '+state.total+' giải',
-    state.manual ? 'Phương án 2 · Từng lượt' : 'Phương án 1 · Tự động',
     state.trial && 'QUAY THỬ'
   ].filter(Boolean).join(' • ');
   get('main').textContent = action === 'spin' && state.redraw ? 'QUAY BÙ' : mainLabels[action] || 'CHỜ';
@@ -34,15 +50,40 @@ function render() {
   who.hidden = state.popup < 2;
   if (who.length !== state.popup)
     who.replaceChildren(...Array.from({length:state.popup},(_,i)=>new Option('STT '+(i+1),i)));
-  for (const button of buttons) {
-    if (button.dataset.cmd === 'page') button.hidden = !state.page;
-    if (button.hasAttribute('aria-pressed')) button.setAttribute('aria-pressed',state[button.dataset.cmd]);
+  for (const button of switches) {
+    const on = !!state[button.dataset.cmd];
+    button.setAttribute('aria-checked',on);
+    button.querySelector('small').textContent = on ? button.dataset.on : button.dataset.off;
   }
-  document.querySelector('[data-cmd=sound]').textContent = state.sound ? 'Âm thanh: Bật' : 'Âm thanh: Tắt';
-  document.querySelector('[data-cmd=hideSpin]').textContent = state.hideSpin ? 'Nút quay: Đang ẩn' : 'Ẩn nút quay';
+  for (const button of document.querySelectorAll('.modes button'))
+    button.setAttribute('aria-pressed',(button.dataset.value === 'manual') === state.manual);
+  get('pages').hidden = !state.page;
+  get('pause').textContent = (state.paused ? 'Tự chuyển' : 'Tạm dừng')+' · '+state.page;
+  get('phone').textContent = 'Điện thoại quay: '+({on:'đã kết nối',waiting:'chờ kết nối'}[state.phone] || 'chưa tạo mã');
+  const list = JSON.stringify(state.prizes || []);
+  if (get('prizes').dataset.list !== list) {
+    get('prizes').dataset.list = list;
+    get('prizes').replaceChildren(...(state.prizes || []).map(prize => {
+      const item = document.createElement('li'), row = document.createElement('div'), bar = document.createElement('progress');
+      const name = document.createElement('span'), count = document.createElement('span');
+      name.textContent = prize.name;
+      count.textContent = prize.won+' / '+prize.total;
+      row.append(name,count);
+      item.className = prize.current ? 'current' : '';
+      bar.max = prize.total;
+      bar.value = prize.won;
+      bar.setAttribute('aria-label',prize.name);
+      item.append(row,bar);
+      return item;
+    }));
+  }
   document.querySelector('[data-cmd=reset]').textContent = state.trial ? 'Thoát quay thử' : 'Đặt lại chương trình';
 }
-function settle() { clearTimeout(pending); pending = 0; }
+function settle() {
+  clearTimeout(pending);
+  pending = 0;
+  for (const button of buttons) button.removeAttribute('aria-busy');
+}
 function receive(msg) {
   if (msg.kind === 'end') return leave('Máy chính đã ngắt bảng điều khiển.');
   if (msg.kind === 'error') { settle(); say(String(msg.text)); return render(); }
@@ -52,10 +93,11 @@ function receive(msg) {
   state = msg;
   render();
 }
-function send(cmd, value, token) {
+function send(cmd, value, token, button) {
   if (!channel || !state || pending || Date.now()-lastSeen > 6000) return;
   channel.send({kind:'command',cmd,value,token});
-  pending = setTimeout(()=>{ pending = 0; say('Máy chính chưa phản hồi. Kiểm tra màn hình chính trước khi bấm lại.'); render(); },6000);
+  pending = setTimeout(()=>{ settle(); say('Máy chính chưa phản hồi. Kiểm tra màn hình chính trước khi bấm lại.'); render(); },6000);
+  button.setAttribute('aria-busy','true');
   navigator.vibrate?.(50);
   render();
 }
@@ -72,19 +114,20 @@ const questions = {
   abort:() => ['Hủy lượt đang quay?','Kết quả của lượt này không được tính. Chương trình trở về trạng thái sẵn sàng của cùng giải.','Hủy lượt'],
   redraw:() => ['Quay bù?',(state.popup > 1 ? 'Kết quả của người ở STT '+(Number(get('who').value)+1)+' trên màn hình chính' : 'Kết quả của người đang hiện trên màn hình chính')+
     ' sẽ bị hủy. Sau đó bấm QUAY BÙ để chọn người thay thế.','Hủy kết quả'],
+  trial:() => ['Bắt đầu quay thử?','Dùng 260 nhân viên mẫu. Kết quả không lưu và chương trình thật được giữ nguyên.','Quay thử'],
   reset:() => state.trial
     ? ['Thoát quay thử?','Máy chính sẽ tải lại chương trình đã lưu.','Thoát quay thử']
     : ['Đặt lại chương trình?','Xóa toàn bộ kết quả hiện tại và quay lại từ giải đầu tiên. Nhân viên, cơ cấu giải và cài đặt được giữ nguyên.','Đặt lại']
 };
 for (const button of buttons) button.onclick = async () => {
-  if (!state) return;
+  if (!state || pending) return;
   const {cmd} = button.dataset;
   const value = cmd === 'redraw' ? Number(get('who').value || 0) :
-    ['awards','hideSpin','sound'].includes(cmd) ? !state[cmd] : button.dataset.value;
+    button.classList.contains('switch') ? !state[cmd] : button.dataset.value;
   // Lệnh gắn với trạng thái lúc bấm, kể cả khi hộp xác nhận mở lâu.
   const {token} = state;
   if (questions[cmd] && !await ask(...questions[cmd]())) return;
-  send(cmd,value,token);
+  send(cmd,value,token,button);
 };
 
 function leave(message = '') {
@@ -94,7 +137,7 @@ function leave(message = '') {
   channel = state = null;
   if (get('ask').open) get('ask').close('no');
   sessionStorage.removeItem(linkStore);
-  get('desk').hidden = get('leave').hidden = true;
+  get('desk').hidden = get('leave').hidden = get('rescan').hidden = true;
   get('join').hidden = false;
   get('joinError').textContent = message;
   get('link').textContent = 'Chưa kết nối';
@@ -105,7 +148,13 @@ function connect(raw) {
   if (!/^[a-f0-9]{24}$/.test(key)) return leave('Mã bảng điều khiển gồm 24 ký tự.');
   sessionStorage.setItem(linkStore,key);
   get('join').hidden = true;
-  get('desk').hidden = get('leave').hidden = false;
+  get('desk').hidden = get('leave').hidden = get('rescan').hidden = false;
+  get('code').value = key.match(/.{4}/g).join(' ').toUpperCase();
+  get('prize').textContent = '—';
+  get('progress').textContent = '';
+  get('main').textContent = 'CHỜ';
+  get('main').className = '';
+  started = Date.now();
   lastSeen = 0;
   const hello = () => channel?.send({kind:'hello'});
   try {

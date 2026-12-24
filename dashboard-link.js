@@ -19,6 +19,8 @@ function deskState() {
   const summary = document.body.classList.contains('finale');
   const free = !!snapshot && !busy && !document.querySelector('dialog[open]');
   const idle = free && !document.body.classList.contains('opening');
+  // Cửa sổ cài đặt đang mở có thể ghi đè lựa chọn vừa đổi từ xa.
+  const settings = !!snapshot && !document.querySelector('dialog[open]');
   const popup = summary ? 0 : currentPopupWinners?.length || 0;
   const prizeId = currentPopupWinners?.[0]?.prize ?? KICH_BAN_QUAY[currentBatchIndex]?.prizeId;
   const prize = CONFIG_GIAI_THUONG[prizeId];
@@ -28,7 +30,13 @@ function deskState() {
     won: allWinners.filter(w => w.prize === prizeId).length,
     total: prize?.count || 0,
     redraw: pendingRedrawPrize !== null,
-    manual: manualMode, trial: rehearsal, hideSpin,
+    manual: manualMode, trial: rehearsal, hideSpin, remoteNext,
+    prizes: KICH_BAN_QUAY.map(p => ({
+      name: p.label, total: p.count, current: p.prizeId === prizeId,
+      won: allWinners.filter(w => w.prize === p.prizeId).length
+    })),
+    phone: !pairing ? 'none' : pairing.peer && Date.now()-pairing.last < 6500 ? 'on' : 'waiting',
+    paused: finalePaused,
     sound: TetSoundEngine.isEnabled(),
     awards: el('awardThumbOverlay').classList.contains('active'),
     page: summary && !el('finalePages').hidden ? el('pageInfo').textContent : '',
@@ -38,7 +46,11 @@ function deskState() {
       redraw: idle && popup > 0 && eligibleEmployees(snapshot).length > 0,
       summary: idle && (summary || (!popup && allWinners.length > 0)),
       awards: idle,
-      hideSpin: !!snapshot,
+      hideSpin: settings,
+      remoteNext: settings,
+      mode: free,
+      confetti: idle,
+      trial: free && !popup && !summary && !rehearsal,
       sound: true,
       page: summary,
       reset: free
@@ -62,7 +74,11 @@ const deskCommands = {
   awards(d, {value}) { value ? showAwardThumb() : hideAwardThumb(); },
   hideSpin(d, {value}) { setHideSpin(value === true); },
   sound(d, {value}) { TetSoundEngine.setEnabled(value === true); },
-  page(d, {value}) { el(value === 'prev' ? 'prevFinale' : 'nextFinale').click(); },
+  page(d, {value}) { el({prev:'prevFinale',pause:'pauseFinale'}[value] || 'nextFinale').click(); },
+  remoteNext(d, {value}) { setModePref('.next',value === true ? 'on' : 'off'); },
+  mode(d, {value}) { setModePref('',value === 'manual' ? 'manual' : 'auto'); },
+  confetti() { launchGoldConfetti(); },
+  trial() { el('demo').click(); },
   reset(d) { return executeReset(message => deskError(d,message)); }
 };
 async function redrawFromDesk(winner) {

@@ -18,13 +18,14 @@ input{width:100%;margin-bottom:12px;text-align:center}
 #action.stop{background:linear-gradient(145deg,#fc5239,#9b0016);color:white;box-shadow:0 6px #650315,0 0 40px #ffab55}
 button:active:enabled{transform:translateY(4px)}
 button:disabled{opacity:.65;cursor:default}
+#rescan{margin-top:14px;padding:9px 18px;font-size:14px;color:#ffe4ab;background:#ffffff14;border-color:#ffe7a866}
 #next{margin:20px auto 0}
 #status{min-height:2.8em;margin:28px 0 0;font-size:15px}
 #linkedCode{display:block;font:600 clamp(12px,3.7vw,17px) monospace;color:#fff3c2;user-select:all;margin:-16px auto 24px}
 @media(max-height:550px){main{padding:10px}img{max-height:32px}h1{margin:6px 0 20px}#linkedCode{margin-bottom:10px}#status{margin:12px 0 0;min-height:1em}}
 </style>
 </head>
-<body>
+<body data-page="remote.html">
 <main>
 <img src="Logo/logo PMT giua.png" alt="PMT">
 <h1>QUAY THƯỞNG · TẾT 2027</h1>
@@ -35,9 +36,11 @@ button:disabled{opacity:.65;cursor:default}
 <div><button id="next" hidden>Tiếp tục</button></div>
 </div>
 <p id="status" role="status"></p>
+<button type="button" class="scanBtn" id="rescan">Quét QR kết nối lại</button>
 </main>
 <script src="tet-supabase.js"></script>
 <script src="remote-link.js"></script>
 <script src="remote.js"></script>
+<script src="qr-scan.js"></script>
 </body>
 </html>

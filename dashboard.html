@@ -4,103 +4,161 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#670817">
 <title>Bảng điều khiển · Quay thưởng Tết 2027</title>
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#a51f2a,#670817 60%,#380512) fixed;color:#ffe9c0;font:16px/1.45 system-ui}
-.wrap{max-width:980px;margin:auto;padding:16px}
-header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
-header img{height:40px;max-width:110px;object-fit:contain}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#a51f2a,#670817 60%,#380512) fixed;color:#ffe9c0;font:16px/1.4 system-ui;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:1040px;margin:auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+header img{height:34px;max-width:92px;object-fit:contain}
 h1{font-size:19px;margin:0;flex:1}
-h2{font-size:15px;margin:0 0 12px;color:#ffd98a}
-#link{padding:6px 14px;border-radius:20px;background:#0004;font-size:14px}
-#link::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffb13b;margin-right:8px}
+h2{font-size:14px;margin:0 0 10px;color:#ffd98a}
+#link{padding:6px 12px;border-radius:20px;background:#0004;font-size:14px;white-space:nowrap}
+#link::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffb13b;margin-right:7px}
 #link.on::before{background:#55dc7e}
-button,input,select{font:600 16px system-ui;border-radius:12px;min-height:50px;padding:10px 16px}
+button,input,select{font:600 16px/1.25 system-ui;border-radius:12px;min-height:48px;padding:9px 14px}
+header button{white-space:nowrap;min-height:44px;padding:8px 12px;font-size:15px}
 button{border:1px solid #ffe0a04d;background:#ffffff17;color:#fff3da;cursor:pointer;touch-action:manipulation}
-button:hover:enabled{background:#ffffff2b}
+@media(hover:hover){.wrap button:not(#main,.danger):hover:enabled{background:#ffffff2b}}
 button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
-button:active:enabled{transform:translateY(2px)}
-button:disabled{opacity:.38;cursor:default}
-button[aria-pressed=true]{background:#ffdf95;color:#6c0813}
+button:active:enabled{transform:scale(.98)}
+button:disabled{cursor:default}
+button.off{opacity:.42}
+button[aria-busy=true]{animation:wait .7s infinite alternate}
+@keyframes wait{to{opacity:.45}}
 input,select{border:1px solid #ffe7a8;background:#fff8e8;color:#4c0a12}
-#join{max-width:440px;margin:12vh auto;display:grid;gap:12px;text-align:center}
-#desk{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
-.card{background:#25030a66;border:1px solid #e2af5b45;border-radius:20px;padding:18px}
+#join{max-width:440px;margin:8vh auto;display:grid;gap:12px;text-align:center}
+#join .scanBtn{min-height:64px;font-size:19px;background:linear-gradient(150deg,#fff1bb,#ecb546);color:#6c0813}
+#desk{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.col{display:grid;gap:12px}
+.card{background:#25030a66;border:1px solid #e2af5b45;border-radius:18px;padding:14px}
 .now{text-align:center}
-#prize{font-size:28px;font-weight:800;color:#fff3c2;line-height:1.2;overflow-wrap:anywhere}
-#progress{margin:6px 0 20px}
-#main{width:100%;min-height:170px;font-size:34px;font-weight:900;border:3px solid #fff3c2;border-radius:24px;background:linear-gradient(150deg,#fff1bb,#ecb546);color:#6c0813}
-#main:hover:enabled{background:linear-gradient(150deg,#fff6d3,#f3c25d)}
+#prize{font-size:25px;font-weight:800;color:#fff3c2;line-height:1.2;overflow-wrap:anywhere}
+#progress{margin:3px 0 12px;font-size:15px}
+#main{width:100%;min-height:140px;font-size:32px;font-weight:900;border:3px solid #fff3c2;border-radius:20px;background:linear-gradient(150deg,#fff1bb,#ecb546);color:#6c0813}
 #main.stop{background:linear-gradient(145deg,#fc5239,#9b0016);color:#fff}
-#main:disabled{opacity:.6}
-#message{min-height:1.5em;margin:14px 0 0}
-.side{display:grid;gap:16px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.wide{grid-column:1/-1}
-.redraw{display:flex;gap:10px;align-items:center}
-.redraw button{flex:1}
-.note{font-size:14px;opacity:.85;margin:10px 0 0}
-.danger{background:#d3202f;border-color:#ff9f94;color:#fff;width:100%}
-.danger:hover:enabled{background:#e63443}
-dialog{border:0;border-radius:20px;padding:24px;max-width:min(92vw,430px);background:#fff8e8;color:#4c0a12}
-dialog::backdrop{background:#1b0106b3}
-dialog h2{color:#8c1022;font-size:21px}
-dialog footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
-dialog button{background:#f1dfc0;color:#4c0a12}
-dialog button:hover:enabled{background:#e7cfa5}
-dialog .danger{background:#b8152a;color:#fff}
-@media(max-width:560px){header{justify-content:space-between}h1{order:1;flex:0 0 100%;text-align:center}}
-@media(max-width:720px){#desk{grid-template-columns:1fr}#main{min-height:130px}}
+#main.off{opacity:.6}
+#message{margin:10px 0 0}
+#message:empty{display:none}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.now .pair{margin-top:10px}
+#who{grid-column:1/-1}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:60px}
+.switch small{display:block;font-weight:500;font-size:13px;opacity:.8;margin-top:2px}
+.track{flex:none;width:46px;height:27px;border-radius:20px;background:#0007;border:1px solid #ffffff59;position:relative;transition:background .15s}
+.track::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#d9c3b0;transition:transform .15s}
+.switch[aria-checked=true]{background:#ffdf9530;border-color:#ffdf95}
+.switch[aria-checked=true] .track{background:#2fae5b;border-color:#8ff0b0}
+.switch[aria-checked=true] .track::after{transform:translateX(19px);background:#fff}
+.switch[aria-checked=true] small{color:#a5f5bf;opacity:1}
+#pages{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:8px}
+#pages button{padding-inline:6px}
+.modes{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:#0005}
+.modes button{border-color:transparent;background:none}
+.modes button[aria-pressed=true]{background:#ffdf95;color:#6c0813;opacity:1}
+#prizes{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+#prizes div{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+#prizes .current{color:#fff;font-weight:700}
+#prizes progress{display:block;width:100%;height:7px;margin-top:4px;border:0;border-radius:7px;overflow:hidden;background:#0006;accent-color:#ecb546}
+#prizes progress::-webkit-progress-bar{background:#0006}
+#prizes progress::-webkit-progress-value{background:#ecb546}
+#prizes progress::-moz-progress-bar{background:#ecb546}
+.danger{background:#c81c2c;border-color:#ff9f94;color:#fff}
+#ask{border:0;border-radius:20px;padding:22px;max-width:min(92vw,430px);background:#fff8e8;color:#4c0a12}
+#ask::backdrop{background:#1b0106b3}
+#ask h2{color:#8c1022;font-size:21px}
+#ask footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+#ask button{background:#f1dfc0;color:#4c0a12}
+#ask .danger{background:#b8152a;color:#fff}
+@media(max-width:720px){
+.wrap{padding-top:10px}
+#desk{grid-template-columns:1fr}
+#desk,.col{gap:8px}
+.card{padding:10px;border-radius:16px}
+header{gap:8px;margin-bottom:8px}
+header img,.quiet{display:none}
+h2{margin-bottom:7px}
+#progress{margin-bottom:8px}
+#prizes{grid-template-columns:1fr 1fr;gap:8px 14px}
+#prizes div{font-size:14px}
+.track{width:42px}
+.switch[aria-checked=true] .track::after{transform:translateX(15px)}
+h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#link{margin-right:auto}
+#main{min-height:96px;font-size:28px}
+#prize{font-size:22px}
+.switch{padding:7px 9px;font-size:14px;min-height:54px}
+.switch small{font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
-<body>
+<body data-page="dashboard.html">
 <div class="wrap">
 <header>
   <img src="Logo/logo PMT giua.png" alt="PMT">
   <h1>Bảng điều khiển quay thưởng</h1>
   <span id="link" role="status">Chưa kết nối</span>
-  <button id="leave" hidden>Thoát</button>
+  <button type="button" class="scanBtn" id="rescan" hidden>Kết nối lại</button>
+  <button type="button" id="leave" hidden>Thoát</button>
 </header>
 <form id="join">
   <p>Trên máy chính, mở Cài đặt → Điều khiển quay → Tạo bảng điều khiển.</p>
-  <input id="code" aria-label="Mã bảng điều khiển" required placeholder="Nhập mã bảng điều khiển" autocomplete="off" spellcheck="false">
-  <button>Kết nối</button>
+  <button type="button" class="scanBtn">Quét QR</button>
+  <input id="code" aria-label="Mã bảng điều khiển" required placeholder="Hoặc nhập mã 24 ký tự" autocomplete="off" spellcheck="false">
+  <button>Kết nối bằng mã</button>
   <p id="joinError" role="alert"></p>
 </form>
 <main id="desk" hidden>
-  <section class="card now">
-    <div id="prize">—</div>
-    <div id="progress"></div>
-    <button id="main" data-cmd="main" disabled>CHỜ</button>
-    <p id="message" role="status"></p>
-  </section>
-  <div class="side">
-    <section class="card">
-      <h2>Quay lại</h2>
-      <div class="grid">
-        <button class="wide" data-cmd="abort">Hủy lượt đang quay</button>
-        <div class="wide redraw">
-          <select id="who" aria-label="Người cần quay bù" hidden></select>
-          <button data-cmd="redraw">Quay bù người vắng mặt</button>
-        </div>
-      </div>
-      <p class="note">Quay bù dùng được khi bảng chúc mừng đang hiện trên máy chính.</p>
-    </section>
-    <section class="card">
-      <h2>Màn hình chính</h2>
-      <div class="grid">
-        <button data-cmd="awards" aria-pressed="false">Ảnh giải thưởng</button>
-        <button data-cmd="summary" aria-pressed="false">Bảng tổng kết</button>
-        <button data-cmd="page" data-value="prev" hidden>← Trang trước</button>
-        <button data-cmd="page" data-value="next" hidden>Trang sau →</button>
-        <button data-cmd="hideSpin" aria-pressed="false">Ẩn nút quay</button>
-        <button data-cmd="sound" aria-pressed="false">Âm thanh</button>
+  <div class="col">
+    <section class="card now">
+      <div id="prize">—</div>
+      <div id="progress"></div>
+      <button id="main" data-cmd="main" disabled>CHỜ</button>
+      <p id="message" role="status"></p>
+      <div class="pair">
+        <select id="who" aria-label="Người cần quay bù" hidden></select>
+        <button data-cmd="abort">Hủy lượt quay</button>
+        <button data-cmd="redraw">Quay bù</button>
       </div>
     </section>
     <section class="card">
-      <button class="danger" data-cmd="reset">Đặt lại chương trình</button>
+      <h2 class="quiet">Bật / tắt</h2>
+      <div class="pair">
+        <button class="switch" role="switch" data-cmd="hideSpin" data-on="Đang ẩn" data-off="Đang hiện">Ẩn nút quay</button>
+        <button class="switch" role="switch" data-cmd="sound" data-on="Đang bật" data-off="Đang tắt">Âm thanh</button>
+        <button class="switch" role="switch" data-cmd="awards" data-on="Đang chiếu" data-off="Không chiếu">Ảnh giải thưởng</button>
+        <button class="switch" role="switch" data-cmd="summary" data-on="Đang chiếu" data-off="Không chiếu">Bảng tổng kết</button>
+      </div>
+      <div id="pages" hidden>
+        <button data-cmd="page" data-value="prev">← Trước</button>
+        <button data-cmd="page" data-value="pause" id="pause">Tạm dừng</button>
+        <button data-cmd="page" data-value="next">Sau →</button>
+      </div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card">
+      <h2 class="quiet">Phương án quay</h2>
+      <div class="modes">
+        <button data-cmd="mode" data-value="auto">PA 1 · Tự động</button>
+        <button data-cmd="mode" data-value="manual">PA 2 · Từng lượt</button>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Tiến độ các giải</h2>
+      <ul id="prizes"></ul>
+    </section>
+    <section class="card">
+      <h2 id="phone">Điện thoại quay</h2>
+      <button class="switch" role="switch" style="width:100%" data-cmd="remoteNext" data-on="Cho phép" data-off="Không cho phép">Điện thoại được bấm Tiếp tục</button>
+    </section>
+    <section class="card pair">
+      <button data-cmd="confetti">Bắn pháo giấy</button>
+      <button data-cmd="trial">Quay thử</button>
+      <button class="danger" style="grid-column:1/-1" data-cmd="reset">Đặt lại chương trình</button>
     </section>
   </div>
 </main>
@@ -115,5 +173,6 @@ dialog .danger{background:#b8152a;color:#fff}
 <script src="tet-supabase.js"></script>
 <script src="remote-link.js"></script>
 <script src="dashboard.js"></script>
+<script src="qr-scan.js"></script>
 </body>
 </html>
