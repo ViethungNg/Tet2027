@@ -43,7 +43,8 @@ function remoteAction() {
   if (activeTurn?.stop && !activeTurn.cancelled) return 'stop';
   if (busy) return drawState === DrawState.DECELERATING ? 'slowing' : 'wait';
   if (el('finalScreen').classList.contains('active')) {
-    if (el('finalBtn').dataset.final === 'true') return 'done';
+    // Mở bảng tổng kết giữa chương trình chưa phải là kết thúc.
+    if (el('finalBtn').dataset.final === 'true') return currentBatchIndex >= KICH_BAN_QUAY.length ? 'done' : 'wait';
     return remoteNext ? 'next' : 'result';
   }
   if (currentBatchIndex >= KICH_BAN_QUAY.length) return 'done';
@@ -94,9 +95,9 @@ el('modeForm').onsubmit = async event => {
   notifySaved('phương án quay');
 };
 
-function disconnectRemote() {
+function disconnectRemote(notify = true) {
   if (pairing) {
-    pairing.link.send({kind:'end'});
+    if (notify) pairing.link.send({kind:'end'});
     pairing.link.close();
     clearInterval(pairing.timer);
     pairing = null;
@@ -107,8 +108,19 @@ function disconnectRemote() {
   el('pairURL').removeAttribute('href');
   refreshPairPanel();
 }
-el('endLink').onclick = disconnectRemote;
-window.addEventListener('pagehide',disconnectRemote);
+el('endLink').onclick = () => disconnectRemote();
+// Giữ mã khi tải lại trang để điện thoại tự nối lại, kể cả sau khi đặt lại chương trình.
+const pairStore = 'tet2027.phone';
+window.addEventListener('pagehide',()=>{
+  if (!pairing) return;
+  sessionStorage.setItem(pairStore,JSON.stringify({key:pairing.key,peer:pairing.peer}));
+  disconnectRemote(false);
+});
+window.addEventListener('pageshow',()=>{
+  const saved = JSON.parse(sessionStorage.getItem(pairStore) || 'null');
+  sessionStorage.removeItem(pairStore);
+  if (saved && !pairing) openPairing(saved.key,saved.peer);
+});
 
 function publishState(p, force = false) {
   const action = remoteAction();
@@ -181,10 +193,12 @@ function drawPairQR(target, link) {
 el('makeLink').onclick = () => {
   if (busy) return;
   disconnectRemote();
-  const key = remoteKey();
+  openPairing(remoteKey());
+};
+function openPairing(key, peer) {
   const {url,share,local} = pairLinks('remote.html',key);
   try {
-    const p = {last:0,sent:0};
+    const p = {key,peer,last:peer?Date.now():0,sent:0};
     p.link = openRemoteChannel(key,msg=>handleRemote(p,msg), online=>{p.online=online;});
     pairing = p;
     el('pairCode').textContent = key.match(/.{4}/g).join(' ').toUpperCase();
@@ -203,4 +217,4 @@ el('makeLink').onclick = () => {
     disconnectRemote();
     el('linkStatus').textContent = 'Không thể tạo kết nối. Kiểm tra thư viện Supabase và mạng.';
   }
-};
+}
