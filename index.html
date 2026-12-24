@@ -689,7 +689,7 @@
         Chúc Mừng Năm Mới An Khang Thịnh Vượng • 2027
       </p>
 
-      <div class="shortcut-hint-bar" id="shortcutHintBar">
+      <div class="shortcut-hint-bar" id="shortcutHintBar" title="Ctrl + kéo để di chuyển • Shift + kéo hoặc lăn chuột để đổi cỡ • Ctrl + nhấp đúp để đặt lại">
         <span><kbd>Enter</kbd> / <kbd>Space</kbd> <span id="turnHint">Quay hoặc tiếp tục</span></span>
         <span><kbd>R</kbd> Hủy khi đang quay · Quay bù khi có kết quả</span>
       </div>
@@ -744,7 +744,6 @@
       <button type="button" id="showStage">Ảnh nền</button>
       <button type="button" id="showDisplay">Hiển thị</button>
       <button type="button" id="showMode">Phương án quay</button>
-      <button type="button" id="showCloud">Đồng bộ</button>
       <button type="button" id="showReset">Đặt lại chương trình</button>
     </nav>
     <form id="modeForm" hidden>
@@ -763,7 +762,11 @@
             <h3>Điều khiển từ xa</h3>
             <p id="linkStatus" role="status"></p>
             <div id="pairDetails" hidden>
-              <div id="pairQR"></div>
+              <div id="pairQR" aria-label="Mã QR mở trang điều khiển"></div>
+              <div class="pairKey">
+                <code id="pairFullKey"></code>
+                <button type="button" id="copyPairKey">Sao chép mã</button>
+              </div>
               
               <p id="linkHint"></p>
               <a id="pairURL" target="_blank" rel="noreferrer">Mở trang điều khiển</a>
@@ -774,21 +777,6 @@
         </div>
       </div>
       <footer><span>Mỗi lần tạo mã mới, điện thoại cũ sẽ bị ngắt kết nối.</span><button class="primary">Lưu phương án</button></footer>
-    </form>
-    <form id="cloudForm" hidden>
-      <div class="prefBody">
-        <div class="resetPanel">
-          <h3>Đồng bộ chương trình</h3>
-          <p id="cloudStatus" role="status">Chỉ lưu trên máy này.</p>
-          <p id="cloudCounts"></p>
-          <button type="button" id="cloudConnect" class="primary">Kiểm tra lại</button>
-          <div id="cloudChoice" hidden>
-            <button type="button" id="cloudDownload">Dùng bản Supabase</button>
-            <button type="button" id="cloudUpload">Đưa bản trên máy lên</button>
-          </div>
-          <p>Khi đã kết nối, chương trình lưu trên máy trước rồi đồng bộ khi có mạng. Chỉ quay trên một máy chính tại một thời điểm. Lượt quay thử không đồng bộ.</p>
-        </div>
-      </div>
     </form>
     <form id="resetForm" hidden>
       <div class="prefBody">
@@ -1697,7 +1685,7 @@
         if (rehearsal) return;
         var r = wrapper.getBoundingClientRect();
         localStorage.setItem(STORAGE_KEY, JSON.stringify({ left: r.left, top: r.top }));
-        cloudChanged();
+        saveLayout();
       }
 
       const button = document.getElementById('spinBtn');

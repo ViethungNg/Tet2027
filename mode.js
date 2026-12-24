@@ -54,15 +54,23 @@ function loadMode() {
 }
 el('showMode').onclick = () => { if (!busy) settingsTab('modeForm'); };
 el('modeForm').onchange = refreshPairPanel;
-el('modeForm').onsubmit = event => {
+el('modeForm').onsubmit = async event => {
   event.preventDefault();
   if (busy) return;
-  manualMode = el('modeForm').elements.scenario.value === 'manual';
-  remoteNext = el('allowNext').checked;
-  if (!rehearsal) localStorage.setItem(modeKey,manualMode ? 'manual' : 'auto');
-  if (!rehearsal) localStorage.setItem(modeKey+'.next',remoteNext ? 'on' : 'off');
+  busy=true;
+  const prefs={
+    [modeKey]:el('modeForm').elements.scenario.value,
+    [modeKey+'.next']:el('allowNext').checked?'on':'off'
+  };
+  try {
+    await saveProgram(null,{prefs});
+    if (!rehearsal) for (const [key,value] of Object.entries(prefs)) localStorage.setItem(key,value);
+    manualMode=prefs[modeKey]==='manual';
+    remoteNext=prefs[modeKey+'.next']==='on';
+  } catch(error) { alert(error.message); return; }
+  finally {busy=false;}
   showModeHints();
-  cloudChanged();
+
   if (!manualMode) disconnectRemote();
   refreshPairPanel();
   totals();
@@ -77,7 +85,8 @@ function disconnectRemote() {
     pairing = null;
   }
   el('pairQR').replaceChildren();
-  el('pairCode').textContent = '';
+  el('pairCode').textContent = el('pairFullKey').textContent = '';
+  el('copyPairKey').textContent = 'Sao chép mã';
   el('pairURL').removeAttribute('href');
   refreshPairPanel();
 }
@@ -120,6 +129,21 @@ function handleRemote(p, msg) {
   publishState(p,true);
 }
 
+el('copyPairKey').onclick = async () => {
+  const code = el('pairFullKey');
+  try {
+    await navigator.clipboard.writeText(code.textContent);
+    el('copyPairKey').textContent = 'Đã sao chép';
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(code);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    el('copyPairKey').textContent = 'Nhấn Ctrl + C';
+  }
+};
+
 el('makeLink').onclick = () => {
   if (!manualMode || busy) return;
   disconnectRemote();
@@ -132,13 +156,17 @@ el('makeLink').onclick = () => {
     p.link = openRemoteChannel(key,msg=>handleRemote(p,msg), online=>{p.online=online;});
     pairing = p;
     el('pairCode').textContent = key.match(/.{4}/g).join(' ').toUpperCase();
+    el('pairFullKey').textContent = key.toUpperCase();
     el('pairURL').href = url.href;
     el('linkHint').textContent = local ?
-      'Mở liên kết bên dưới trên máy này hoặc nhập mã vào remote.html trên trình duyệt thứ hai.' :
+      'Quét QR để điều khiển qua Vercel hoặc mở liên kết bên dưới trên máy này.' :
       'Quét mã bằng điện thoại. Giữ kín mã và đóng cài đặt để bắt đầu.';
-    if (!local && typeof qrcode === 'function') {
+    if (typeof qrcode === 'function') {
       const qr = qrcode(0,'M');
-      qr.addData(url.href);
+      // Điện thoại không thể truy cập địa chỉ loopback của máy trình chiếu.
+      const remoteURL = local ? new URL('https://tet2027-beta.vercel.app/remote.html') : url;
+      remoteURL.hash = key;
+      qr.addData(remoteURL.href);
       qr.make();
       el('pairQR').innerHTML = qr.createSvgTag(4,16);
     }

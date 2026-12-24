@@ -383,11 +383,13 @@ class SlotReelController {
     });
   }
 
-  startSpinning(employees = []) {
+  startSpinning(employees = [], rampMs = 1800) {
     this.stopAnimation();
     this.initReels(employees);
     this.mode = "spinning";
-    this.lastFrameTime = performance.now();
+    this.lastFrameTime = this.spinStartedAt = performance.now();
+    this.rampMs = Math.max(1, rampMs);
+    this.reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.lastTickTime = 0;
 
     // Slight staggered velocity variation so reels look organic & lively
@@ -395,7 +397,7 @@ class SlotReelController {
       r.stopped = false;
       r.windowEl?.classList.remove("reel-impact");
       r.velocity = this.baseSpeedPxPerSec * (1 + i * 0.06);
-      r.el.classList.add("is-blurring");
+      r.el.classList.remove("is-blurring");
     });
 
     TetSoundEngine.playSpinStart();
@@ -427,7 +429,7 @@ class SlotReelController {
       r.targetChar = chars[i] || this.padChar;
       r.decelStartTime = now + i * (duration + gap);
       r.decelDurationMs = duration;
-      r.reverseMs = i === reverseIndex ? Math.min(360, duration * 0.20) : 0;
+      r.reverseMs = i === reverseIndex ? Math.min(1150, duration * 0.38) : 0;
       r.waitingToBrake = true;
       r.stopped = false;
     });
@@ -452,11 +454,13 @@ class SlotReelController {
 
     if (this.mode === "spinning") {
       activeCount = this.reels.length;
-      maxVelocityRatio = 1;
+      const ramp = Math.max(0, Math.min(1, (now-this.spinStartedAt)/this.rampMs));
+      maxVelocityRatio = 0.035 + 0.965 * ramp * ramp * (3 - 2 * ramp);
       for (let i = 0; i < this.reels.length; i++) {
         const r = this.reels[i];
         const loopHeight = r.alphabet.length * cellH;
-        r.offsetPx = (r.offsetPx + r.velocity * dt) % loopHeight;
+        r.el.classList.toggle("is-blurring", maxVelocityRatio > 0.45);
+        r.offsetPx = (r.offsetPx + r.velocity * maxVelocityRatio * dt) % loopHeight;
         r.el.style.transform = `translate3d(0, ${-r.offsetPx}px, 0)`;
       }
     } else if (this.mode === "decelerating") {
@@ -500,9 +504,17 @@ class SlotReelController {
         if (r.reverseMs && elapsed > forwardMs) {
           // Chờ ô gần đứng yên, nhích lên nhẹ rồi lùi đúng một số trước khi khóa.
           const t = Math.min(1, (elapsed - forwardMs) / r.reverseMs);
-          const slide = Math.max(0, (t - 0.22) / 0.78);
-          const lift = t < 0.22 ? 0.065 * Math.sin(Math.PI * t / 0.22) ** 2 : 0;
-          currentPos += cellH * (lift - slide * slide * (3 - 2 * slide));
+          // Giữ số mồi, hẩy lên, lùi một nấc rồi nhún nhẹ khi chạm đích.
+          const slide = Math.min(1, Math.max(0, (t - 0.38) / 0.50));
+          const lift = t > 0.22 && t < 0.38 ? 0.055 * Math.sin(Math.PI * (t-0.22)/0.16) ** 2 : 0;
+          const settle = t > 0.88 ? 0.026 * Math.sin(Math.PI * (t-0.88)/0.12) ** 2 : 0;
+          currentPos += cellH * (lift - slide * slide * (3 - 2 * slide) - settle);
+          if (r.windowEl && !this.reduceMotion && t > 0.30) {
+            const phase = (t - 0.30) / 0.70;
+            const wobble = Math.sin(phase * Math.PI * 6) * Math.sin(phase * Math.PI) * (1-phase);
+            r.windowEl.style.translate = (wobble * 7)+'px 0';
+            r.windowEl.style.rotate = (wobble * 3)+'deg';
+          }
         }
         const wrappedPos = ((currentPos % loopHeight) + loopHeight) % loopHeight;
         r.offsetPx = wrappedPos;
@@ -518,6 +530,7 @@ class SlotReelController {
 
         if (progress >= 1) {
           r.stopped = true;
+          this.clearWobble(r);
           const exactIdx = Math.max(0, r.alphabet.indexOf(r.targetChar));
           const exactY = exactIdx * cellH;
           r.offsetPx = exactY;
@@ -543,7 +556,7 @@ class SlotReelController {
     // Rhythmic tick sound synchronized to current speed
     if (activeCount > 0) {
       const tickIntervalMs = this.mode === "spinning"
-        ? 78
+        ? 78 + (1 - maxVelocityRatio) * 215
         : 85 + (1 - maxVelocityRatio) * 320;
       if (now - this.lastTickTime >= tickIntervalMs) {
         this.lastTickTime = now;
@@ -569,6 +582,7 @@ class SlotReelController {
   resumeTurn() {
     if (this.pausedAt == null) return;
     const now = performance.now();
+    if (this.mode === 'spinning') this.spinStartedAt += now - this.pausedAt;
     for (const reel of this.reels) reel.decelStartTime += now - this.pausedAt;
     this.lastFrameTime = now;
     this.pausedAt = null;
@@ -582,6 +596,12 @@ class SlotReelController {
     done?.();
   }
 
+  clearWobble(reel) {
+    if (!reel.windowEl || !reel.reverseMs) return;
+    reel.windowEl.style.removeProperty('translate');
+    reel.windowEl.style.removeProperty('rotate');
+  }
+
   stopAnimation() {
     this.pausedAt = null;
     if (this.rafId !== null) {
@@ -590,6 +610,7 @@ class SlotReelController {
     }
     this.decelResolve = null;
     this.reels.forEach((r) => {
+      this.clearWobble(r);
       r.el.classList.remove("is-blurring");
     });
   }

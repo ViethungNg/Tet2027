@@ -11,9 +11,9 @@ create policy approved_roster on public."Nhanvien" for select to authenticated u
 create policy approved_versions on public."BanLuuTet" for select to authenticated using ((select auth.uid()) is not null);
 create policy approved_photos on public."AnhNenTet" for select to authenticated using ((select auth.uid()) is not null);
 create policy append_photo on public."AnhNenTet" for insert to authenticated with check ((select auth.uid()) is not null);
+alter table public."BanLuuTet" add column previous_id uuid generated always as (nullif(parent,'00000000-0000-0000-0000-000000000000'::uuid)) stored references public."BanLuuTet"(id);
 create policy append_version on public."BanLuuTet" for insert to authenticated with check (
  (select auth.uid()) is not null and id<>parent and id<>'00000000-0000-0000-0000-000000000000'::uuid
- and parent=coalesce((select id from public."BanLuuTet" order by "createdAt" desc limit 1),'00000000-0000-0000-0000-000000000000'::uuid)
  and jsonb_typeof(event->'employees')='array' and jsonb_typeof(event->'prizes')='array' and jsonb_typeof(event->'results')='array'
  and event ?& array['employees','prizes','results'] and jsonb_typeof(settings)='object'
  and jsonb_array_length(event->'prizes')>0 and jsonb_array_length(event->'employees')>0

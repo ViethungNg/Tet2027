@@ -2,7 +2,6 @@ const el = id => document.getElementById(id);
 const escapeText = value => String(value ?? '').replace(/[&<>"']/g, c =>
   ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[c]);
 const delay = ms => new Promise(resolve => setTimeout(resolve, ms));
-const storageName = 'tet2027.event.v1';
 let snapshot, busy = false;
 const CONFIG_GIAI_THUONG = {}, KICH_BAN_QUAY = [];
 const imageOK = path => !path || /^(https:\/\/|img\/)[^<>"'\\]+$/i.test(path);
@@ -31,23 +30,7 @@ el('prizes').addEventListener('close', () => {
   if (toast.parentElement === el('prizes')) document.body.append(toast);
 });
 
-async function requestEvent(op = 'read', payload = {}) {
-  return commitEvent(op, localEvent(op,payload));
-}
-function commitEvent(op,data) {
-  if (rehearsal) return data;
-  const saved = JSON.parse(localStorage.getItem(storageName) || 'null');
-  if (saved?.revision !== snapshot.revision)
-    throw Error('Một tab khác đã thay đổi dữ liệu. Hãy tải lại trang.');
-  if (op !== 'read') {
-    if (data.sync) cloudChanged(data);
-    else {
-      data.revision = crypto.randomUUID();
-      localStorage.setItem(storageName,JSON.stringify(data));
-    }
-  }
-  return data;
-}
+function requestEvent(op,payload={}) { return saveProgram(localEvent(op,payload)); }
 function applyEvent(data) {
   snapshot = data;
   const active = data.prizes.filter(p => p.kichHoat);
@@ -156,10 +139,8 @@ async function openSettings(staff = false) {
   if (busy || !snapshot) return;
   busy = true;
   try {
-    const fresh = await requestEvent();
-    if (fresh.revision !== snapshot.revision) return location.reload();
     const locked = !!snapshot.results.length;
-    el('sourceInfo').textContent = rehearsal ? 'Đang quay thử. Kết quả không lưu.' : el('cloudStatus').textContent;
+    el('sourceInfo').textContent = rehearsal ? 'Đang quay thử. Kết quả không lưu.' : '';
     el('importList').disabled = locked || rehearsal;
     el('demo').hidden = rehearsal;
     el('exitDemo').hidden = !rehearsal;
@@ -328,17 +309,16 @@ async function spin() {
     setDrawState(DrawState.SPINNING,'ĐANG QUAY');
     el('winnerInfo').textContent = redraw ? 'ĐANG QUAY BÙ' : 'ĐANG QUAY…';
     audio.play().catch(()=>{});
-    reelController.startSpinning(snapshot.employees);
     const timing = prizeTiming(batch, batch.prizeId);
+    const spinMs = activeTurn.manual ? 3000 : timing.baseSpinTime;
+    reelController.startSpinning(snapshot.employees, Math.min(1800, spinMs * 0.7));
     // Chọn trước khi nhận lệnh dừng. Thời điểm bấm không ảnh hưởng kết quả.
     const data = localEvent('draw',{id:batch.dbId,redraw,manual:activeTurn.manual});
+    await waitForTurn(spinMs);
+    if (activeTurn.cancelled) return;
     if (activeTurn.manual) {
-      await waitForTurn(3000);
-      if (activeTurn.cancelled) return;
       updateSpinButtonUI(DrawState.IDLE,'DỪNG<br>QUAY');
       await new Promise(resolve => { activeTurn.stop = resolve; });
-    } else {
-      await waitForTurn(timing.baseSpinTime);
     }
     if (activeTurn.cancelled) return;
     const first = data.results.find(r => data.chosen.includes(r.id));
@@ -347,8 +327,8 @@ async function spin() {
     await reelController.stopToCode(first.maNv, timing);
     if (timing.finalHold && !activeTurn.cancelled) await waitForTurn(timing.finalHold);
     if (activeTurn.cancelled) return;
-    commitEvent('draw',data);
     activeTurn = null;
+    await saveProgram(data);
     applyEvent(data);
     const winners = allWinners.filter(w => data.chosen.includes(w.drawId));
     pendingRedrawPrize = null;
@@ -364,7 +344,7 @@ async function spin() {
     overlay.hidden = true;
     audio.pause();
     if (rehearsal) { alert(err.message); updateUIForNextBatch(); return; }
-    alert(err.message + '\nTải lại để kiểm tra kết quả trên máy trước khi quay tiếp.');
+    alert(err.message + '\nTải lại để kiểm tra kết quả trên Supabase trước khi quay tiếp.');
     location.reload();
   } finally {
     overlay.hidden = true;
@@ -544,18 +524,14 @@ window.addEventListener('load', async () => {
   initReelEngine();
   TetSoundEngine.syncHtmlAudio();
   TetSoundEngine.updateToggleUI();
-  const saved = JSON.parse(localStorage.getItem(storageName) || 'null');
-  if (saved?.prizes.some(p => 'giaTri' in p)) {
-    for (const prize of saved.prizes) delete prize.giaTri;
-    localStorage.setItem(storageName, JSON.stringify(saved));
-  }
-  applyEvent(saved || {prizes:defaultPrizes(),employees:[],results:[]});
-  await stageReady;
-  startCloud();
-
+  busy=true;
+  try {
+    await stageReady;
+    await loadProgram();
+  } catch(error) {
+    alert('Không thể tải chương trình. '+error.message+' Hãy kiểm tra mạng rồi tải lại trang.');
+  } finally {busy=false;}
 });
-
-
 // Dữ liệu chạy thử chỉ tồn tại trong tab hiện tại.
 let rehearsal = false;
 function readEmployees(sheet) {
@@ -779,7 +755,7 @@ function settingsTab(active) {
     if (!allowDiscardStaff()) return;
     staffDirty = false;
   }
-  for (const [panel,button] of Object.entries({editPrizes:'showPrizes',staffForm:'showStaff',stageForm:'showStage',displayForm:'showDisplay',modeForm:'showMode',cloudForm:'showCloud',resetForm:'showReset'})) {
+  for (const [panel,button] of Object.entries({editPrizes:'showPrizes',staffForm:'showStaff',stageForm:'showStage',displayForm:'showDisplay',modeForm:'showMode',resetForm:'showReset'})) {
     el(panel).hidden = panel !== active;
     el(button).setAttribute('aria-pressed',panel === active);
   }
@@ -838,14 +814,14 @@ el('stageForm').onsubmit = async e => {
   try {
     await source.decode();
     next.frame.ratio = draftPhoto ? source.naturalWidth / source.naturalHeight : 16/9;
-    if (!rehearsal) await stageStorage(next);
+    await saveProgram(null,{stage:next});
     
     applyStage(next);
-    cloudChanged(snapshot,true);
+
     el('prizes').close();
     notifySaved('ảnh nền');
-  } catch {
-    el('stageError').textContent = 'Không lưu được cấu hình. Kiểm tra dung lượng lưu trữ của trình duyệt.';
+  } catch (error) {
+    el('stageError').textContent = error.message;
   } finally { busy = el('stageFields').disabled = false; }
 };
 
@@ -892,7 +868,7 @@ function configureStageLayout(block, key, headingHeight = 0) {
     layout = {x:0,y:0,scale:1,...JSON.parse(localStorage.getItem(key)||'{}')};
     position();
   });
-  function save() { if (!rehearsal) { localStorage.setItem(key,JSON.stringify(layout)); cloudChanged(); } }
+  function save() { if (!rehearsal) { localStorage.setItem(key,JSON.stringify(layout)); saveLayout(); } }
   block.addEventListener('pointerdown', e => {
     if (gesture || e.button !== 0 || !(e.ctrlKey || e.shiftKey)) return;
     e.preventDefault();
@@ -936,6 +912,7 @@ function configureStageLayout(block, key, headingHeight = 0) {
 
 configureStageLayout(document.querySelector('.slots-wrapper'), 'tet2027.reelLayout', 28);
 configureStageLayout(el('winnerInfo'), 'tet2027.statusLayout');
+configureStageLayout(el('shortcutHintBar'), 'tet2027.shortcutLayout');
 
 
 
@@ -995,18 +972,20 @@ el('showReset').onclick = () => { if (!busy) settingsTab('resetForm'); };
 el('showDisplay').onclick = () => { if (!busy) settingsTab('displayForm'); };
 el('displayForm').oninput = () => applyDisplay(displayValues());
 el('defaultDisplay').onclick = () => loadDisplay(defaultDisplay);
-el('displayForm').onsubmit = e => {
+el('displayForm').onsubmit = async e => {
   e.preventDefault();
   if (busy) return;
-  const values = displayValues();
+  busy=true;
+  const values=displayValues();
   try {
+    await saveProgram(null,{prefs:{[displayKey]:JSON.stringify(values)}});
     if (!rehearsal) localStorage.setItem(displayKey,JSON.stringify(values));
-    savedDisplay = values;
-    cloudChanged();
+    savedDisplay=values;
     applyDisplay(values);
     el('prizes').close();
     notifySaved('kích thước hiển thị');
-  } catch { el('displayError').textContent = 'Không lưu được kích thước trên trình duyệt này.'; }
+  } catch(error) { el('displayError').textContent=error.message; }
+  finally {busy=false;}
 };
 el('prizes').addEventListener('close', () => applyDisplay(savedDisplay));
 

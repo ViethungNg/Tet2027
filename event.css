@@ -165,7 +165,7 @@ body:has(#countdown:not([hidden])) #saveToast {display:none}
 }
 #prizes[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
 #prizes h2{margin:0}
-#prizes .prefTabs{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin:12px 0}
+#prizes .prefTabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:12px 0}
 #prizes .prefTabs button{padding:10px 4px}
 #prizes form:not([hidden]),#stageFields{
   display:flex;flex-direction:column;min-height:0;min-width:0;flex:1;margin:0
@@ -221,10 +221,6 @@ body:has(#countdown:not([hidden])) #saveToast {display:none}
 .resetPanel h3{color:#911427;font:700 21px system-ui}
 .resetPanel button{margin-top:12px}
 #confirmModal{width:500px}
-#cloudForm [hidden]{display:none}
-#cloudForm button{margin-right:6px}
-#cloudStatus{font-weight:700}
-#cloudId{user-select:all}
 .modeGrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:12px}
 #modeForm label,.pairBox{display:block;background:white;border:1px solid #e6ccab;border-radius:16px;padding:18px;margin-bottom:12px;font-size:17px;cursor:pointer}
 #modeForm label:has(:checked){border-color:#ae2337;background:#fff1e5}
@@ -233,6 +229,12 @@ body:has(#countdown:not([hidden])) #saveToast {display:none}
 .pairBox{text-align:center;cursor:auto}
 .pairBox h3{color:#961528;margin:0}
 .pairBox button{margin-top:12px}
+#shortcutHintBar{position:relative;z-index:3;width:max-content;max-width:96%;flex-wrap:wrap;touch-action:none;user-select:none;transform-origin:center;pointer-events:auto}
+#shortcutHintBar.movingReels{cursor:grabbing}
+#shortcutHintBar.sizingReels{cursor:nesw-resize}
+.pairKey{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
+.pairKey code{font:700 clamp(14px,1.15vw,19px) monospace;user-select:all;overflow-wrap:anywhere;color:#851429}
+#modeForm .pairKey button{font-size:14px;margin:0;padding:6px 10px}
 #pairQR svg{width:190px;max-width:100%;height:auto}
 #pairBanner{flex:none;text-align:center;background:#fff0cf;color:#83122a;border:1px solid #e6bf85;border-radius:10px;padding:7px;margin-bottom:6px;font-weight:600}
 #pairCode{display:inline-block;max-width:100%;font:700 clamp(13px,2vw,19px) monospace;user-select:all;margin-inline:5px}
