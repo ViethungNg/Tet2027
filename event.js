@@ -56,6 +56,7 @@ function applyEvent(data) {
 function addRow(item) {
   const row = el('prizeRow').content.firstElementChild.cloneNode(true);
   row.dataset.id = item.id;
+  row.addEventListener('invalid',()=>{ row.open=true; },true);
   item = {...item,...rulesFor(item)};
   const nameField=row.querySelector('[name=tenGiai]');
   let previousDefault=defaultPriority(item.tenGiai);
@@ -131,6 +132,19 @@ function totals() {
   const count = REEL_SYSTEM_CONFIG.reelCount;
   for (const row of Array.from(el('rows').children).reverse()) {
     const enabled = row.querySelector('[name=kichHoat]').checked;
+    const field = name => row.querySelector('[name='+name+']');
+    const name = field('tenGiai').value.trim() || 'Giải mới';
+    const gift = field('tenQua').value.trim() || 'Chưa nhập phần quà';
+    row.querySelector('.entryName').textContent = name;
+    row.querySelector('.entryGift').textContent = gift;
+    row.querySelector('summary').title = name+' · '+gift;
+    const rules = [];
+    if (field('priority').checked) rules.push('Ưu tiên sản xuất');
+    if (field('balance').checked) rules.push('Cân đối');
+    row.querySelector('.entryRule').textContent = rules.join(' · ') || 'Ngẫu nhiên đều';
+    row.querySelector('.entryCount').textContent = (field('soLuong').value || '—')+' giải';
+    row.querySelector('.entryStatus').textContent = enabled ? 'Đang bật' : 'Đã tắt';
+    row.classList.toggle('inactive',!enabled);
     const defaults = getPrizeSpinConfig(enabled ? ++rank : 0);
     const values = {};
     for (const [name, key] of [['fastSeconds','baseSpinTime'],['slowSeconds','slowDownTime'],['gapSeconds','stopDelay']]) {
@@ -151,7 +165,9 @@ function totals() {
 el('rows').oninput = totals;
 el('addPrize').onclick = () => {
   addRow({id:crypto.randomUUID(), kichHoat:true, soLuong:1, soNguoiMoiLuot:1});
-  el('rows').lastElementChild.querySelector('input').focus();
+  const row=el('rows').lastElementChild;
+  row.open=true;
+  row.querySelector('input').focus();
 };
 el('settingsBtn').onclick = () => openSettings();
 async function openSettings(staff = false) {

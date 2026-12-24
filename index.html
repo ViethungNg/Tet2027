@@ -909,6 +909,14 @@
     </form>
   </dialog>
   <template id="prizeRow">
+    <details class="prizeEntry">
+      <summary>
+        <strong class="entryName"></strong>
+        <span class="entryGift"></span>
+        <span class="entryRule"></span>
+        <span class="entryCount"></span>
+        <span class="entryStatus"></span>
+      </summary>
     <section>
       <label>Tên giải<input name="tenGiai" required maxlength="80"></label>
       <label>Phần quà<input name="tenQua" maxlength="150"></label>
@@ -919,7 +927,7 @@
         <label><input name="priority" type="checkbox"> Ưu tiên sản xuất ×1,2</label>
         <label><input name="balance" type="checkbox"> Cân đối giữa các xưởng, tổ</label>
       </div>
-      <details class="prizeDetails"><summary>Ảnh phần quà</summary>
+      <div class="prizeDetails">
       <div class="prizePhoto">
         <label>Đường dẫn ảnh phần quà
           <input name="hinhAnh" maxlength="1024" placeholder="img/giai1.png hoặc https://…">
@@ -928,8 +936,8 @@
         <img alt="Ảnh phần quà" hidden referrerpolicy="no-referrer">
         <span role="status"></span>
       </div>
-      </details>
-      <details class="prizeDetails"><summary>Thời gian và hiệu ứng</summary>
+      </div>
+      <div class="prizeDetails">
       <div class="timingInputs">
         <label>Quay cùng lúc (giây)<input class="prizeTime" name="fastSeconds" type="number" min="0.1" max="300" step="0.1"></label>
         <label>Giảm tốc mỗi ô (giây)<input class="prizeTime" name="slowSeconds" type="number" min="0.1" max="300" step="0.1"></label>
@@ -937,11 +945,12 @@
       </div>
       <label class="impactOption"><input type="checkbox" name="reelImpact"> Tiếng trống và chớp sáng khi từng ô dừng</label>
       <label class="impactOption"><input type="checkbox" name="reelReverse"> Lộn số · 40% cơ hội một ô số từ ô 2 đến ô 6 lùi một nấc</label>
-      </details>
+      </div>
       <output class="turnTime"></output>
       <div><label><input type="checkbox" name="kichHoat"> Bật</label></div>
       <div><button type="button" title="Lên trước">↑</button><button type="button" title="Xuống sau">↓</button><button type="button" title="Xóa giải">×</button></div>
     </section>
+    </details>
   </template>
   <strong id="trialLabel" hidden style="position:fixed;top:0;left:0;background:#fff1be;color:#84051b;padding:6px;z-index:999999">LƯU TRÊN MÁY</strong><div id="countdown" hidden aria-live="assertive"></div>
   <script src="allocation.js"></script>

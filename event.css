@@ -183,9 +183,7 @@ body:has(#countdown:not([hidden])) #saveToast {display:none}
 #rows section>div:last-child{display:flex;justify-content:flex-end;gap:4px}
 #rows section>div:last-child button{min-width:32px;padding:5px}
 #rows label,.stageGrid>*{min-width:0}
-@media(min-width:1320px){
-  #rows{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
+
 @media(max-width:760px){
   #prizes .prefTabs,#rows section{grid-template-columns:repeat(2,minmax(0,1fr))}
   #prizes .prefTabs{gap:5px;margin:8px 0;font-size:14px}

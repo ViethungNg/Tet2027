@@ -65,7 +65,32 @@ body.manual-draw #spinBtnWrapper{display:none!important}
 #prizes .removePerson{border:0;background:transparent;color:#922031;padding:2px 8px;font-size:18px}
 #prizes .removePerson:hover{background:#ffe0db}
 .groupTag{display:inline-block;font-size:13px;font-weight:600;padding:4px 9px}
-@media(min-width:1510px){#prizes #rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#prizes #rows{gap:9px;counter-reset:prize}
+.prizeEntry{min-width:0;background:white;border:1px solid var(--line);border-radius:13px;counter-increment:prize}
+#prizes .prizeEntry>summary{display:grid;grid-template-columns:32px minmax(100px,1fr) minmax(110px,1.6fr) minmax(135px,1.25fr) 70px 86px 16px;align-items:center;gap:12px;list-style:none;padding:14px 16px;border-radius:12px;font-size:15px}
+.prizeEntry>summary::-webkit-details-marker{display:none}
+.prizeEntry>summary::before{content:counter(prize,decimal-leading-zero);display:grid;place-items:center;height:32px;border-radius:10px;background:#f9eee2;color:#883b26;font-size:13px}
+.prizeEntry>summary::after{content:"";width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);transition:transform .18s}
+.prizeEntry[open]>summary::after{transform:rotate(225deg)}
+.prizeEntry[open],.prizeEntry:hover{border-color:#d4a775}
+.prizeEntry[open]>summary,.prizeEntry>summary:hover{background:#fffaef}
+.prizeEntry>summary :is(.entryName,.entryGift,.entryRule){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.entryGift{color:#41332e;font-weight:500}
+.entryRule{color:#72594c;font-size:13px}
+.entryCount{text-align:right}
+.entryStatus{justify-self:center;background:#def3ea;color:#116157;font-size:12px;border-radius:20px;padding:5px 10px}
+.inactive .entryStatus{color:#6e625c;background:#eee9e4}
+#prizes #rows .prizeEntry section{border:0;border-top:1px solid var(--line);border-radius:0 0 13px 13px;box-shadow:none}
+@media(max-width:1150px){
+ #prizes .prizeEntry>summary{grid-template-columns:32px 1fr 1.5fr 62px 78px 14px;gap:8px}
+ .entryRule{display:none}
+}
+@media(max-width:640px){
+ #prizes .prizeEntry>summary{grid-template-columns:minmax(0,1fr) auto auto 12px;gap:5px 9px;padding:10px;font-size:14px}
+ .prizeEntry>summary::before{display:none}
+ .entryGift{grid-column:1/-1;grid-row:2;font-size:13px}
+ .entryStatus{padding:4px 7px}
+}
 @media(max-width:1050px){
  #prizes[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
  #prizes .prefTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;gap:3px}
