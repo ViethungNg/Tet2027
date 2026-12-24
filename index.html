@@ -769,7 +769,7 @@
         <div class="modeGrid">
           <div>
             <label><input type="radio" name="scenario" value="auto"> Phương án 1 · Tự động
-              <span>Nhấn Quay trên máy chính hoặc thiết bị đã kết nối. Các ô tự dừng theo thời gian đã đặt cho từng giải.</span></label>
+              <span>Bấm Quay một lần trên máy chính hoặc thiết bị đã kết nối. Chương trình tự quay lần lượt cho đủ số lượng còn lại của giải hiện tại.</span></label>
             <label><input type="radio" name="scenario" value="manual"> Phương án 2 · Quay từng lượt
               <span>Mỗi lượt một người. Nhấn Quay, chờ đếm ngược và quay ít nhất 3 giây. Sau khi nhấn Dừng, các ô vẫn quay nhanh thêm 3 giây rồi mới giảm tốc theo cấu hình giải.</span></label>
             <label><input id="allowNext" type="checkbox"> Cho phép bấm Tiếp tục trên điện thoại</label>
@@ -889,7 +889,7 @@
         <p>Khi bật ưu tiên, mỗi người sản xuất có trọng số 1,2, những người khác là 1. Xác suất dựa trên danh sách còn đủ điều kiện, không ấn định số người trúng.</p>
         <p>Cân đối chỉ áp dụng trong khối sản xuất. Bộ phận đã trúng nhiều so với quy mô sẽ giảm cơ hội ở các giải cùng bật cân đối. Hãy công bố quy tắc trước khi quay.</p>
         <p id="lockHint">Sau đếm ngược, cả 6 ô quay cùng lúc. Từ trái sang phải, từng ô giảm tốc đến khi dừng hẳn. Hết khoảng chờ, ô tiếp theo mới giảm tốc.</p>
-      <p id="timingHelp">Đơn vị là giây. Để trống để dùng số mặc định hiện mờ. Tổng mỗi lượt gồm 3 giây đếm ngược, 6 lần giảm tốc và 5 khoảng chờ.</p>
+      <p id="timingHelp">Đơn vị là giây. Để trống để dùng số mặc định hiện mờ. Phương án 1 đếm ngược một lần cho mỗi giải. Mỗi người được xác định sau 6 lần giảm tốc và 5 khoảng chờ.</p>
         </details>
       </section>
       <fieldset id="fields">
@@ -924,7 +924,7 @@
       <label>Tên giải<input name="tenGiai" required maxlength="80"></label>
       <label>Phần quà<input name="tenQua" maxlength="150"></label>
       <label>Số giải<input name="soLuong" type="number" min="1" required></label>
-      <label>Người/lượt<input name="soNguoiMoiLuot" type="number" min="1" required></label>
+      <input name="soNguoiMoiLuot" type="number" hidden>
       <div class="ruleBox">
         <div><b>Cách chọn người trúng</b><output class="odds"></output></div>
         <label><input name="priority" type="checkbox"> Ưu tiên sản xuất ×1,2</label>

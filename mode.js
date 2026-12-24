@@ -9,7 +9,7 @@ function showModeHints() {
   el('settingsMode').textContent=manualMode?'Phương án 2 · Điều khiển từ xa':'Phương án 1 · Tự động';
   el('turnHint').textContent = manualMode ? 'Quay, dừng hoặc tiếp tục' : 'Quay hoặc tiếp tục';
   el('timingHelp').textContent = manualMode
-    ? 'Phương án 2 quay một người mỗi lượt và chờ lệnh Dừng. Người/lượt và Quay cùng lúc chỉ dùng cho Phương án 1. Giảm tốc và khoảng chờ vẫn tính theo giây.'
+    ? 'Phương án 2 quay một người mỗi lượt và chờ lệnh Dừng. Thời gian quay cùng lúc của từng giải chỉ áp dụng cho Phương án 1. Giảm tốc và khoảng chờ tính theo giây.'
     : automaticHelp;
 }
 showModeHints();
