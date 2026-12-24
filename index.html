@@ -727,6 +727,20 @@
 
 
   <div id="saveToast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+  <dialog class="settings" id="redrawDialog" aria-labelledby="redrawTitle" aria-describedby="redrawPerson redrawMessage">
+    <h2 id="redrawTitle">Xác nhận quay bù?</h2>
+    <div id="redrawPerson">
+      <small id="redrawPrize"></small>
+      <strong id="redrawName"></strong>
+      <span id="redrawCode"></span>
+    </div>
+    <p id="redrawMessage"></p>
+    <p id="redrawError" role="alert"></p>
+    <footer>
+      <button type="button" id="keepWinner" autofocus>Giữ kết quả</button>
+      <button type="button" class="primary" id="confirmRedraw">Xác nhận quay bù</button>
+    </footer>
+  </dialog>
   <dialog id="abortTurn" class="settings" aria-labelledby="abortTitle">
     <form method="dialog">
       <h2 id="abortTitle">Hủy lượt quay này?</h2>
@@ -755,7 +769,7 @@
         <div class="modeGrid">
           <div>
             <label><input type="radio" name="scenario" value="auto"> Phương án 1 · Tự động
-              <span>Quay và dừng theo thời gian, số người mỗi lượt đã đặt cho từng giải.</span></label>
+              <span>Nhấn Quay trên máy chính hoặc thiết bị đã kết nối. Các ô tự dừng theo thời gian đã đặt cho từng giải.</span></label>
             <label><input type="radio" name="scenario" value="manual"> Phương án 2 · Quay từng lượt
               <span>Mỗi lượt một người. Nhấn Quay, chờ đếm ngược và quay ít nhất 3 giây. Sau khi nhấn Dừng, các ô vẫn quay nhanh thêm 3 giây rồi mới giảm tốc theo cấu hình giải.</span></label>
             <label><input id="allowNext" type="checkbox"> Cho phép bấm Tiếp tục trên điện thoại</label>

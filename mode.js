@@ -24,7 +24,7 @@ function controlTurn() {
 }
 
 function remoteAction() {
-  if (!manualMode || !snapshot || document.body.classList.contains('opening') ||
+  if (!snapshot || document.body.classList.contains('opening') ||
       document.querySelector('dialog[open]') || el('quitAlert').classList.contains('active')) return 'wait';
   if (activeTurn?.stop && !activeTurn.cancelled) return 'stop';
   if (busy) return drawState === DrawState.DECELERATING ? 'slowing' : 'wait';
@@ -38,13 +38,11 @@ function remoteAction() {
 
 function refreshPairPanel() {
   const p = pairing;
-  const selected = el('modeForm').elements.scenario.value === 'manual';
-  el('allowNext').disabled = !selected;
-  el('makeLink').disabled = !selected || !manualMode;
+  el('makeLink').disabled = busy;
   el('makeLink').textContent = p ? 'Tạo mã mới' : 'Tạo mã kết nối';
   el('endLink').hidden = !p;
   el('pairBanner').hidden = el('pairDetails').hidden = !p;
-  el('linkStatus').textContent = !p ? (manualMode && selected ? 'Tạo mã để ghép nối một điện thoại.' : 'Lưu Phương án 2 rồi tạo mã để kết nối một điện thoại.') :
+  el('linkStatus').textContent = !p ? 'Tạo mã để kết nối một điện thoại hoặc trình duyệt khác với cả hai phương án.' :
     !p.online ? 'Đang kết nối Supabase… Kiểm tra Internet nếu phải chờ lâu.' :
     !p.peer ? 'Chờ điện thoại kết nối…' : Date.now()-p.last < 6500 ?
       'Đã kết nối 1 thiết bị' : 'Mất tín hiệu. Có thể dùng lại mã này sau 10 giây mất kết nối.';
@@ -73,7 +71,6 @@ el('modeForm').onsubmit = async event => {
   finally {busy=false;}
   showModeHints();
 
-  if (!manualMode) disconnectRemote();
   refreshPairPanel();
   totals();
   notifySaved('phương án quay');
@@ -147,7 +144,7 @@ el('copyPairKey').onclick = async () => {
 };
 
 el('makeLink').onclick = () => {
-  if (!manualMode || busy) return;
+  if (busy) return;
   disconnectRemote();
   const key = remoteKey();
   const url = new URL('remote.html',location.href);

@@ -381,20 +381,39 @@ async function spin() {
   }
 }
 
-async function prepareRedraw(code,prizeId) {
-  if (busy || !snapshot) return;
-  const winner = allWinners.find(w => w.code === code);
+const redrawDialog = el('redrawDialog');
+el('keepWinner').onclick = () => redrawDialog.close();
+redrawDialog.oncancel = event => { if (busy) event.preventDefault(); };
+function prepareRedraw(code,prizeId) {
+  if (busy || !snapshot || document.querySelector('dialog[open]')) return;
+  const winner = allWinners.find(w => w.code === code && w.prize === prizeId);
   if (!winner) return;
-  if (snapshot.results.length >= snapshot.employees.length) return alert('Không còn nhân viên để quay bù.');
-  if (!confirm('Hủy kết quả của '+code+' và quay bù một người?')) return;
-  busy = true;
-  try {
-    applyEvent(await requestEvent('cancel',{id:winner.drawId}));
-    pendingRedrawPrize = prizeId;
-    closeResults();
-    updateSpinButtonUI(DrawState.IDLE,'QUAY BÙ');
-  } catch(err) { alert(err.message); }
-  finally {busy=false;}
+  const available = eligibleEmployees(snapshot).length > 0;
+  el('redrawPrize').textContent = CONFIG_GIAI_THUONG[prizeId].name;
+  el('redrawName').textContent = winner.name;
+  el('redrawCode').textContent = 'Mã NV · '+code;
+  el('redrawMessage').textContent = available
+    ? 'Kết quả của người này sẽ bị hủy. Sau khi xác nhận, nhấn Quay để chọn một người thay thế.'
+    : 'Không còn nhân viên đủ điều kiện để quay bù. Kết quả hiện tại được giữ nguyên.';
+  el('redrawError').textContent = '';
+  const confirmButton = el('confirmRedraw');
+  confirmButton.hidden = !available;
+  confirmButton.onclick = async () => {
+    if (busy || !available || !redrawDialog.open) return;
+    busy = confirmButton.disabled = el('keepWinner').disabled = true;
+    try {
+      applyEvent(await requestEvent('cancel',{id:winner.drawId}));
+      pendingRedrawPrize = prizeId;
+      redrawDialog.close();
+      closeResults();
+      updateSpinButtonUI(DrawState.IDLE,'QUAY BÙ');
+    } catch(err) {
+      el('redrawError').textContent = err.message;
+    } finally {
+      busy = confirmButton.disabled = el('keepWinner').disabled = false;
+    }
+  };
+  redrawDialog.showModal();
 }
 
 function closeResults() {
