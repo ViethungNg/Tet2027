@@ -1,0 +1,79 @@
+body.manual-draw #spinBtnWrapper{display:none!important}
+#prizes{--wine:#841b32;--line:#eaded3;color:#382831;background:#faf7f2;padding:0;border:1px solid #ecd6b2;font:15px/1.42 system-ui}
+#prizes[open]{grid-template-columns:218px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#prizes>header{grid-column:1/-1;background:white;box-sizing:border-box;padding:16px 22px;border-bottom:1px solid var(--line)}
+#prizes h2{font-size:22px;color:var(--wine)}
+#settingsMode{margin-right:auto;border-radius:20px;background:#f6edde;color:#794c19;font-size:13px;font-weight:650;padding:5px 12px}
+#prizes .prefTabs{display:flex;flex-direction:column;flex-wrap:nowrap;gap:5px;margin:0;padding:16px 12px;overflow:auto;background:white;border-right:1px solid var(--line)}
+#prizes .prefTabs small{color:#866e65;font-size:11px;letter-spacing:1.4px;font-weight:750;margin:14px 12px 6px}
+#prizes .prefTabs button{text-align:left;border-color:transparent;padding:12px;font-size:15px}
+#prizes .prefTabs button[aria-pressed=true]{color:#fff;background:var(--wine)}
+#prizes .prefTabs button:not([aria-pressed=true]):hover{background:#fbf1e3}
+#prizes #showReset{margin-top:auto;color:#b42837}
+#prizes form:not([hidden]){padding:16px 20px 0;box-sizing:border-box;grid-column:2;grid-row:2}
+#prizes .prefBody{padding:0 6px 6px 0}
+#prizes footer{margin-top:10px;padding:10px 0;min-height:46px;border-color:var(--line)}
+#prizes .primary{background:var(--wine);color:white;border:0}
+#prizes .primary:hover{background:#a61a34}
+#prizes button:focus-visible,#prizes input:focus-visible,#prizes summary:focus-visible{outline:2px solid #c47729;outline-offset:1px}
+#prizes button:disabled{opacity:.48}
+#prizes input[type=checkbox]{accent-color:var(--wine);width:17px;height:17px;vertical-align:middle;margin:0 5px 1px 0}
+.rosterOverview,#prizes #rows section{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:0 2px 6px #43251006}
+.rosterOverview{margin-bottom:14px}
+#eligibleCount{font-size:14px;color:#70584d;margin-left:8px}
+.breakdown{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.breakdown span,.groupTag{padding:6px 10px;border-radius:9px;font-size:14px}
+.breakdown b{margin-left:6px}
+.factory{color:#116157;background:#def3ea}
+.office{color:#294e8a;background:#e6efff}
+.other{color:#8c5419;background:#fff0cf}
+#prizes summary{cursor:pointer;font-weight:650;color:var(--wine);font-size:14px}
+#prizes #rows{align-items:start;grid-template-columns:minmax(0,1fr);gap:14px}
+#prizes #rows section{gap:12px}
+@media(min-width:761px){
+ #prizes #rows section{grid-template-columns:minmax(122px,1fr) minmax(140px,2fr) 70px 102px}
+}
+#prizes .odds{font-size:13px}
+#prizes #rows .ruleBox:has(input:checked){background:#fff4df}
+#prizes .staffScroll th{z-index:1}
+#rows section:has([name=kichHoat]:not(:checked)){background:#f2ede7}
+#rows .ruleBox,#rows .prizeDetails{grid-column:1/-1}
+.ruleBox{border-radius:10px;background:#f9f5ef;padding:12px;display:flex;flex-wrap:wrap;gap:9px 16px}
+.ruleBox>div{display:flex;flex-wrap:wrap;width:100%;justify-content:space-between;gap:6px;font-size:14px}
+.ruleBox label{cursor:pointer}
+.odds{font-weight:650;color:var(--wine)}
+#rows .prizeDetails{border-bottom:1px solid var(--line);padding-bottom:10px}
+#rows .prizeDetails[open] summary,.prizeDetails .timingInputs{margin-bottom:12px}
+#rows .impactOption{padding:4px 0}
+#rows .turnTime{grid-column:1/-3}
+#rows .prizeDetails label{font-size:14px}
+#participants{margin-top:12px}
+#sourceInfo:empty{display:none}
+#divisionFilter{font:inherit;background:white;color:inherit;border:1px solid #ddcdbd;padding:8px;border-radius:9px}
+.staffScroll table{min-width:730px}
+.staffScroll th:first-child{width:15%}
+.staffScroll th:nth-child(4){width:148px}
+.staffScroll th:last-child{width:42px}
+#prizes .removePerson{border:0;background:transparent;color:#922031;padding:2px 8px;font-size:18px}
+#prizes .removePerson:hover{background:#ffe0db}
+.groupTag{display:inline-block;font-size:13px;font-weight:600;padding:4px 9px}
+@media(min-width:1510px){#prizes #rows{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1050px){
+ #prizes[open]{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+ #prizes .prefTabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:6px;gap:3px}
+ #prizes .prefTabs small{display:none}
+ #prizes .prefTabs button{font-size:13px;text-align:center;padding:7px 3px}
+ #prizes form:not([hidden]){grid-column:1;grid-row:3;padding:10px 10px 0}
+ #prizes>header{padding:9px 12px}
+ #prizes h2{font-size:18px}
+}
+@media(max-width:760px){
+ #settingsMode{display:none}
+ #rows .turnTime{grid-column:1/-1}
+ #prizes #rows section{padding:10px;gap:8px}
+ #prizes footer{min-height:0;flex-wrap:wrap;padding:6px 0}
+ #prizes .prefBody{scrollbar-gutter:auto}
+ #staffForm .staffScroll{min-height:210px}
+ #prizes .primary{padding:9px}
+ #prizes .prefTabs button{font-size:12px}
+}

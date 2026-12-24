@@ -56,10 +56,23 @@ function applyEvent(data) {
 function addRow(item) {
   const row = el('prizeRow').content.firstElementChild.cloneNode(true);
   row.dataset.id = item.id;
+  item = {...item,...rulesFor(item)};
+  const nameField=row.querySelector('[name=tenGiai]');
+  let previousDefault=defaultPriority(item.tenGiai);
+  nameField.addEventListener('input',()=>{
+    const next=defaultPriority(nameField.value);
+    if(next!==previousDefault){
+      for(const field of ['priority','balance']) row.querySelector('[name='+field+']').checked=next;
+      previousDefault=next;
+    }
+  });
   row.querySelectorAll('input').forEach(input => {
     if (input.type === 'checkbox') input.checked = !!item[input.name];
     else input.value = item[input.name] ?? '';
   });
+  const gift = row.querySelector('[name=tenQua]');
+  gift.oninput = () => { gift.title = gift.value; };
+  gift.oninput();
   const path = row.querySelector('[name=hinhAnh]');
   const preview = row.querySelector('.prizePhoto img');
   const note = row.querySelector('.prizePhoto span');
@@ -108,6 +121,11 @@ function prizeTiming(prize, prizeId) {
 }
 
 function totals() {
+  const eligible=eligibleEmployees(snapshot);
+  const counts=groupCounts(eligible);
+  showBreakdown(el('prizeBreakdown'),snapshot.employees);
+  el('eligibleCount').textContent=eligible.length+' / '+snapshot.employees.length+' người còn đủ điều kiện';
+  for (const row of el('rows').children) showOdds(row,counts);
   let rank = 0;
   const count = REEL_SYSTEM_CONFIG.reelCount;
   for (const row of Array.from(el('rows').children).reverse()) {
@@ -146,13 +164,13 @@ async function openSettings(staff = false) {
     el('exitDemo').hidden = !rehearsal;
     await stageReady;
     el('addPrize').disabled = locked;
-    el('savePrefs').textContent = locked ? 'Lưu thời gian và hiệu ứng' : 'Lưu cơ cấu';
-    el('saveError').textContent = locked ? 'Đã có kết quả. Bạn vẫn có thể chỉnh thời gian và hiệu ứng cho các lượt tiếp theo.' : '';
+    el('savePrefs').textContent = locked ? 'Lưu thay đổi' : 'Lưu cơ cấu';
+    el('saveError').textContent = locked ? 'Đã có kết quả. Bạn có thể đổi cách chọn, thời gian và hiệu ứng cho lượt tiếp theo.' : '';
     el('rows').replaceChildren();
     snapshot.prizes.filter(p => p.thuTu !== 2147483647).forEach(addRow);
-    el('rows').querySelectorAll('input:not(.prizeTime,[name=reelImpact],[name=reelReverse]), button').forEach(control => control.disabled = locked);
+    el('rows').querySelectorAll('input:not(.prizeTime,[name=reelImpact],[name=reelReverse],[name=priority],[name=balance]), button').forEach(control => control.disabled = locked);
     staffDirty = false;
-    el('dbSearchInput').value = '';
+    el('dbSearchInput').value = ''; el('divisionFilter').value='';
     initStageForm();
     if (staff) settingsTab('staffForm');
     hideSaveToast();
@@ -171,12 +189,12 @@ el('editPrizes').onsubmit = async e => {
       const edits = new Map(collectPrizes().map(p => [p.id,p]));
       const updated = snapshot.prizes.map(p => {
         const times = edits.get(p.id);
-        return times ? {...p,fastSeconds:times.fastSeconds,slowSeconds:times.slowSeconds,gapSeconds:times.gapSeconds,reelImpact:times.reelImpact,reelReverse:times.reelReverse} : p;
+        return times ? {...p,fastSeconds:times.fastSeconds,slowSeconds:times.slowSeconds,gapSeconds:times.gapSeconds,reelImpact:times.reelImpact,reelReverse:times.reelReverse,priority:times.priority,balance:times.balance} : p;
       });
       
       applyEvent(await requestEvent('save',updated));
       el('prizes').close();
-      notifySaved('thời gian và hiệu ứng quay');
+      notifySaved('cấu hình giải thưởng');
     } catch(err) { el('saveError').textContent = err.message; }
     finally { busy = el('savePrefs').disabled = false; }
     return;
@@ -419,16 +437,51 @@ function staffRow(person, linked) {
     }
     tr.insertCell().append(input);
   });
+  const tag=document.createElement('span');
+  tr.insertCell().append(tag);
+  function updateTag(){
+    tr.dataset.group=division(tr.cells[2].firstChild.value);
+    tag.className='groupTag '+tr.dataset.group;
+    tag.textContent=divisionLabels[tr.dataset.group];
+  }
+  updateTag();
+  tr.cells[2].firstChild.addEventListener('input',updateTag);
+  const actions=tr.insertCell();
+  if (!snapshot.results.length){
+    const remove=document.createElement('button');
+    remove.type='button';
+    remove.className='removePerson';
+    remove.title='Xóa dòng này';
+    remove.textContent='×';
+    remove.onclick=()=>{
+      if (busy) return;
+      tr.remove();
+      setStaffDirty(true);
+      filterStaff();
+      el('staffMessage').textContent='Đã bỏ một dòng. Bấm Lưu thay đổi để áp dụng hoặc Hủy sửa để khôi phục.';
+    };
+    actions.append(remove);
+  }
   return tr;
+}
+function staffDraft(){
+  return Array.from(el('dbTableBody').rows,row=>Array.from(row.querySelectorAll('input'),i=>i.value.trim()));
+}
+function previewStaff(){
+  const people=staffDraft().filter(([code,name])=>code&&name).map(([maNv,hoTen,boPhan])=>({maNv,hoTen,boPhan}));
+  showBreakdown(el('staffBreakdown'),people);
 }
 function filterStaff() {
   const query = el('dbSearchInput').value.trim().toLowerCase();
   const rows = el('dbTableBody').rows;
+  const group=el('divisionFilter').value;
   let visible = 0;
   for (const row of rows) {
-    row.hidden = !!query && !Array.from(row.cells).some(c => c.firstChild.value.toLowerCase().includes(query));
+    row.hidden = (!!group && group!==row.dataset.group) ||
+      (!!query && !Array.from(row.querySelectorAll('input')).some(i=>i.value.toLowerCase().includes(query)));
     if (!row.hidden) visible++;
   }
+  previewStaff();
   el('dbTotalCount').textContent = visible+' / '+rows.length+' nhân viên';
   el('noStaff').hidden = visible > 0;
   el('noStaff').textContent = rows.length ? 'Không tìm thấy nhân viên.' : 'Thêm nhân viên hoặc nhập Excel với ba cột Mã NV, Họ tên, Bộ phận.';
@@ -448,7 +501,9 @@ function renderDatabaseTable() {
   filterStaff();
 }
 el('dbSearchInput').oninput = filterStaff;
+el('divisionFilter').onchange=filterStaff;
 el('dbTableBody').oninput = e => {
+  previewStaff();
   e.target.closest('tr').classList.add('modified');
   el('staffMessage').textContent = 'Có thay đổi chưa lưu.';
   setStaffDirty(true);
@@ -459,7 +514,7 @@ el('newStaff').onclick = () => {
   const row = staffRow({},new Set());
   row.classList.add('modified');
   el('dbTableBody').append(row);
-  el('dbSearchInput').value = '';
+  el('dbSearchInput').value = ''; el('divisionFilter').value='';
   setStaffDirty(true);
   filterStaff();
   row.querySelector('input').focus();
@@ -473,20 +528,21 @@ el('staffForm').onsubmit = async e => {
   const employees = [];
   const seen = new Set();
   for (const row of el('dbTableBody').rows) {
-    const [maNv,hoTen,boPhan] = Array.from(row.cells,c => c.firstChild.value.trim());
+    const [maNv,hoTen,boPhan] = Array.from(row.querySelectorAll('input'),i=>i.value.trim());
     const code = maNv.padStart(6,'0');
     const error = !/^[A-Za-z0-9_-]{1,6}$/.test(maNv) ? 'Mã NV cần 1–6 ký tự chữ, số, dấu gạch ngang hoặc gạch dưới.' :
       seen.has(code) ? 'Mã hiển thị '+code+' bị trùng.' : !hoTen ? 'Hãy nhập họ tên nhân viên.' : '';
     if (error) {
-      el('dbSearchInput').value = '';
+      el('dbSearchInput').value = ''; el('divisionFilter').value='';
       filterStaff();
       row.cells[error.startsWith('Hãy') ? 1 : 0].firstChild.focus();
       el('staffMessage').textContent = error;
       return;
     }
     seen.add(code);
-    employees.push({...snapshot.employees[employees.length],maNv,hoTen,boPhan});
+    employees.push({maNv,hoTen,boPhan});
   }
+  if (!employees.length) {el('staffMessage').textContent='Cần ít nhất một nhân viên.';return;}
   busy = true;
   try {
     applyEvent(await requestEvent('import',employees));
@@ -582,7 +638,7 @@ function tryExcel(file) {
     return requestEvent('import', employees).then(data => {
       applyEvent(data);
       notifySaved('danh sách ' + employees.length + ' nhân viên');
-      el('dbSearchInput').value = '';
+      el('dbSearchInput').value = ''; el('divisionFilter').value='';
       renderDatabaseTable();
       totals();
       showReadyStage();
@@ -621,11 +677,11 @@ function localEvent(op,payload) {
     const prize=data.prizes.find(p=>p.id===payload.id);
     const won=data.results.filter(w=>w.giaiThuongId===prize.id && w.trangThai==='hop_le').length;
     const count=Math.min(prize.soLuong-won,(payload.redraw || payload.manual)?1:prize.soNguoiMoiLuot);
-    const pool=data.employees.filter(e=>!data.results.some(w=>w.maNv===e.maNv));
+    const pool=eligibleEmployees(data);
     if (pool.length<count) throw Error('Không đủ nhân viên để quay.');
     data.chosen=[];
     for(let i=0;i<count;i++){
-      const [employee]=pool.splice(pickUniformRandomIndex(pool.length),1);
+      const [employee]=pool.splice(winnerIndex(pool,data,prize),1);
       const id=crypto.randomUUID();
       data.chosen.push(id);
       data.results.push({id,maNv:employee.maNv,giaiThuongId:prize.id,trangThai:'hop_le'});
@@ -636,7 +692,7 @@ function localEvent(op,payload) {
 
 el('demo').onclick = () => {
   if (!busy) startTrial(Array.from({length:260}, (_,i) => ({
-    maNv:'NV'+String(i+1).padStart(4,'0'), hoTen:'Nhân viên mẫu '+(i+1), boPhan:'Bộ phận mẫu '+(i%5+1)
+    maNv:'NV'+String(i+1).padStart(4,'0'), hoTen:'Nhân viên mẫu '+(i+1), boPhan:(i%2?'Phòng mẫu ':'Xưởng mẫu ')+(i%5+1)
   })));
 };
 
@@ -760,10 +816,11 @@ function settingsTab(active) {
     el(button).setAttribute('aria-pressed',panel === active);
   }
   if (active === 'modeForm') loadMode();
+  if (active === 'editPrizes') totals();
   if (active === 'resetForm') {
     el('resetInfo').textContent = rehearsal
       ? 'Bạn đang quay thử. Đặt lại sẽ thoát chế độ thử và tải lại dữ liệu đã lưu.'
-      : 'Thao tác này xóa toàn bộ kết quả quay trên trình duyệt này để bắt đầu lại từ giải đầu tiên. Hãy tải danh sách PDF trước nếu cần lưu kết quả.';
+      : 'Thao tác này đặt lại kết quả chung trên Supabase để bắt đầu lại từ giải đầu tiên. Hãy tải danh sách PDF trước nếu cần lưu kết quả.';
     el('resetQuestion').textContent = rehearsal
       ? 'Thoát lượt quay thử và trở về chương trình đã lưu?'
       : 'Đặt lại kết quả hiện tại và bắt đầu lại? Các bản lưu trước trên Supabase vẫn được giữ.';
