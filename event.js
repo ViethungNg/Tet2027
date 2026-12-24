@@ -93,9 +93,19 @@ function addRow(item) {
   }
   path.addEventListener('change', refreshPhoto);
   refreshPhoto();
-  const [up,down,remove] = row.querySelectorAll('button');
-  up.onclick = () => { row.previousElementSibling?.before(row); totals(); };
-  down.onclick = () => { row.nextElementSibling?.after(row); totals(); };
+  const remove = row.querySelector('section button');
+  row.querySelector('.entryOrder').onclick = event => {
+    event.preventDefault();
+    const button = event.target.closest('button');
+    if (!button || button.disabled || busy || snapshot.results.length) return;
+    const up = button.classList.contains('moveUp');
+    if (up) row.previousElementSibling?.before(row);
+    else row.nextElementSibling?.after(row);
+    totals();
+    const next = button.disabled ? row.querySelector(up ? '.moveDown' : '.moveUp') : button;
+    next.focus({preventScroll:true});
+    row.querySelector('summary').scrollIntoView({block:'nearest'});
+  };
   remove.onclick = () => { row.remove(); totals(); };
   el('rows').append(row);
   totals();
@@ -138,10 +148,11 @@ function totals() {
     row.querySelector('.entryName').textContent = name;
     row.querySelector('.entryGift').textContent = gift;
     row.querySelector('summary').title = name+' · '+gift;
-    const rules = [];
-    if (field('priority').checked) rules.push('Ưu tiên sản xuất');
-    if (field('balance').checked) rules.push('Cân đối');
-    row.querySelector('.entryRule').textContent = rules.join(' · ') || 'Ngẫu nhiên đều';
+    const up=row.querySelector('.moveUp'), down=row.querySelector('.moveDown');
+    up.disabled=!!snapshot.results.length || !row.previousElementSibling;
+    down.disabled=!!snapshot.results.length || !row.nextElementSibling;
+    up.setAttribute('aria-label','Đưa '+name+' lên trước');
+    down.setAttribute('aria-label','Đưa '+name+' xuống sau');
     row.querySelector('.entryCount').textContent = (field('soLuong').value || '—')+' giải';
     row.querySelector('.entryStatus').textContent = enabled ? 'Đang bật' : 'Đã tắt';
     row.classList.toggle('inactive',!enabled);
@@ -182,10 +193,10 @@ async function openSettings(staff = false) {
     await stageReady;
     el('addPrize').disabled = locked;
     el('savePrefs').textContent = locked ? 'Lưu thay đổi' : 'Lưu cơ cấu';
-    el('saveError').textContent = locked ? 'Đã có kết quả. Bạn có thể đổi cách chọn, thời gian và hiệu ứng cho lượt tiếp theo.' : '';
+    el('saveError').textContent = locked ? 'Đã có kết quả nên thứ tự quay được khóa. Bạn vẫn có thể chỉnh cách chọn, thời gian và hiệu ứng.' : '';
     el('rows').replaceChildren();
     snapshot.prizes.filter(p => p.thuTu !== 2147483647).forEach(addRow);
-    el('rows').querySelectorAll('input:not(.prizeTime,[name=reelImpact],[name=reelReverse],[name=priority],[name=balance]), button').forEach(control => control.disabled = locked);
+    el('rows').querySelectorAll('input:not(.prizeTime,[name=reelImpact],[name=reelReverse],[name=priority],[name=balance]), section button').forEach(control => control.disabled = locked);
     staffDirty = false;
     el('dbSearchInput').value = ''; el('divisionFilter').value='';
     initStageForm();

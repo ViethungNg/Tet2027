@@ -77,6 +77,6 @@ function showOdds(row,counts) {
   const balance=row.querySelector('[name=balance]').checked;
   const {weight,total}=factoryOdds(counts,priority);
   row.querySelector('.odds').textContent=!total?'Không còn người đủ điều kiện':
-    !priority&&!balance?'Ngẫu nhiên đồng đều':
+    !priority&&!balance?'':
     'Lượt tới · Sản xuất '+percent(weight,total)+' · '+(counts.other?'Còn lại':'Văn phòng')+' '+percent(total-weight,total);
 }
