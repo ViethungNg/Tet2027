@@ -120,6 +120,7 @@ function prizeTiming(prize, prizeId) {
   };
 }
 
+const manualStopDelayMs = 3000;
 function totals() {
   const eligible=eligibleEmployees(snapshot);
   const counts=groupCounts(eligible);
@@ -140,8 +141,8 @@ function totals() {
     values.reelImpact = row.querySelector("[name=reelImpact]").checked;
     const t = prizeTiming(values,rank);
     const braking = t.finalHold + count*t.slowDownTime + (count-1)*t.stopDelay;
-    const seconds = (braking + (manualMode ? 0 : 3000 + t.baseSpinTime))/1000;
-    row.querySelector('.turnTime').textContent = enabled ? (manualMode ? 'Sau khi dừng ≈ ' : 'Mỗi lượt ≈ ') + seconds.toLocaleString('vi-VN') + ' giây' : 'Đang tắt';
+    const seconds = (braking + (manualMode ? manualStopDelayMs : 3000 + t.baseSpinTime))/1000;
+    row.querySelector('.turnTime').textContent = enabled ? (manualMode ? 'Sau khi bấm Dừng ≈ ' : 'Mỗi lượt ≈ ') + seconds.toLocaleString('vi-VN') + ' giây' : 'Đang tắt';
   }
   const list = collectPrizes().filter(p => p.kichHoat);
   el('totals').textContent = list.reduce((s,p) => s+p.soLuong,0) + ' giải • ' +
@@ -337,6 +338,8 @@ async function spin() {
     if (activeTurn.manual) {
       updateSpinButtonUI(DrawState.IDLE,'DỪNG<br>QUAY');
       await new Promise(resolve => { activeTurn.stop = resolve; });
+      if (activeTurn.cancelled) return;
+      await waitForTurn(manualStopDelayMs);
     }
     if (activeTurn.cancelled) return;
     const first = data.results.find(r => data.chosen.includes(r.id));
