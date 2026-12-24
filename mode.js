@@ -1,11 +1,17 @@
 const modeKey = 'tet2027.mode.v1';
 let manualMode = localStorage.getItem(modeKey) === 'manual';
 let remoteNext = localStorage.getItem(modeKey+'.next') !== 'off';
+// Bản lưu cũ chưa có lựa chọn này: giữ cách cũ là ẩn nút ở Phương án 2.
+const spinHidden = saved => saved == null ? manualMode : saved === 'on';
+let hideSpin = spinHidden(localStorage.getItem(modeKey+'.hideSpin'));
 let pairing = null;
 
 const automaticHelp = el('timingHelp').textContent;
 function showModeHints() {
-  document.body.classList.toggle('manual-draw',manualMode);
+  const reveal = !hideSpin && document.body.classList.contains('hide-spin');
+  document.body.classList.toggle('hide-spin',hideSpin);
+  // Cửa sổ có thể đã đổi cỡ khi nút đang ẩn, đưa nút về trong màn hình.
+  if (reveal) window.dispatchEvent(new Event('resize'));
   el('settingsMode').textContent=manualMode?'Phương án 2 · Điều khiển từ xa':'Phương án 1 · Tự động';
   el('turnHint').textContent = manualMode ? 'Quay, dừng hoặc tiếp tục' : 'Quay hoặc tiếp tục';
   el('timingHelp').textContent = manualMode
@@ -13,6 +19,14 @@ function showModeHints() {
     : automaticHelp;
 }
 showModeHints();
+function setHideSpin(hidden) {
+  hideSpin = hidden;
+  if (!rehearsal) {
+    localStorage.setItem(modeKey+'.hideSpin',hidden?'on':'off');
+    saveLayout();
+  }
+  showModeHints();
+}
 
 function controlTurn() {
   if (document.querySelector('dialog[open]')) return;
@@ -50,6 +64,8 @@ function refreshPairPanel() {
 function loadMode() {
   el('modeForm').elements.scenario.value = manualMode ? 'manual' : 'auto';
   el('allowNext').checked = remoteNext;
+  el('hideSpin').checked = hideSpin;
+  refreshDeskPanel();
   refreshPairPanel();
 }
 el('showMode').onclick = () => { if (!busy) settingsTab('modeForm'); };
@@ -60,13 +76,15 @@ el('modeForm').onsubmit = async event => {
   busy=true;
   const prefs={
     [modeKey]:el('modeForm').elements.scenario.value,
-    [modeKey+'.next']:el('allowNext').checked?'on':'off'
+    [modeKey+'.next']:el('allowNext').checked?'on':'off',
+    [modeKey+'.hideSpin']:el('hideSpin').checked?'on':'off'
   };
   try {
     await saveProgram(null,{prefs});
     if (!rehearsal) for (const [key,value] of Object.entries(prefs)) localStorage.setItem(key,value);
     manualMode=prefs[modeKey]==='manual';
     remoteNext=prefs[modeKey+'.next']==='on';
+    hideSpin=prefs[modeKey+'.hideSpin']==='on';
   } catch(error) { alert(error.message); return; }
   finally {busy=false;}
   showModeHints();
@@ -143,13 +161,28 @@ el('copyPairKey').onclick = async () => {
   }
 };
 
+function pairLinks(page, key) {
+  const url = new URL(page,location.href);
+  url.hash = key;
+  const local = /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol==='file:';
+  // Thiết bị khác không thể truy cập địa chỉ loopback của máy trình chiếu.
+  const share = local ? new URL('https://tet2027-beta.vercel.app/'+page) : url;
+  share.hash = key;
+  return {url,share,local};
+}
+function drawPairQR(target, link) {
+  if (typeof qrcode !== 'function') return;
+  const qr = qrcode(0,'M');
+  qr.addData(link.href);
+  qr.make();
+  target.innerHTML = qr.createSvgTag(4,16);
+}
+
 el('makeLink').onclick = () => {
   if (busy) return;
   disconnectRemote();
   const key = remoteKey();
-  const url = new URL('remote.html',location.href);
-  url.hash = key;
-  const local = /^(localhost|127\.|\[::1\])/.test(location.hostname) || location.protocol==='file:';
+  const {url,share,local} = pairLinks('remote.html',key);
   try {
     const p = {last:0,sent:0};
     p.link = openRemoteChannel(key,msg=>handleRemote(p,msg), online=>{p.online=online;});
@@ -160,15 +193,7 @@ el('makeLink').onclick = () => {
     el('linkHint').textContent = local ?
       'Quét QR để điều khiển qua Vercel hoặc mở liên kết bên dưới trên máy này.' :
       'Quét mã bằng điện thoại. Giữ kín mã và đóng cài đặt để bắt đầu.';
-    if (typeof qrcode === 'function') {
-      const qr = qrcode(0,'M');
-      // Điện thoại không thể truy cập địa chỉ loopback của máy trình chiếu.
-      const remoteURL = local ? new URL('https://tet2027-beta.vercel.app/remote.html') : url;
-      remoteURL.hash = key;
-      qr.addData(remoteURL.href);
-      qr.make();
-      el('pairQR').innerHTML = qr.createSvgTag(4,16);
-    }
+    drawPairQR(el('pairQR'),share);
     p.timer = setInterval(()=>{
       publishState(p);
       if (!el('modeForm').hidden && el('prizes').open) refreshPairPanel();

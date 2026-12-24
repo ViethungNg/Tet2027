@@ -462,6 +462,10 @@ async function spin() {
   }
 }
 
+async function cancelWinner(winner, prizeId) {
+  applyEvent(await requestEvent('cancel',{id:winner.drawId}));
+  pendingRedrawPrize = prizeId;
+}
 const redrawDialog = el('redrawDialog');
 el('keepWinner').onclick = () => redrawDialog.close();
 redrawDialog.oncancel = event => { if (busy) event.preventDefault(); };
@@ -483,8 +487,7 @@ function prepareRedraw(code,prizeId) {
     if (busy || !available || !redrawDialog.open) return;
     busy = confirmButton.disabled = el('keepWinner').disabled = true;
     try {
-      applyEvent(await requestEvent('cancel',{id:winner.drawId}));
-      pendingRedrawPrize = prizeId;
+      await cancelWinner(winner,prizeId);
       redrawDialog.close();
       closeResults();
       updateSpinButtonUI(DrawState.IDLE,'QUAY BÙ');
@@ -505,11 +508,12 @@ function closeResults() {
   updateUIForNextBatch();
 }
 function handleFinalBtnClick() { if (!busy) closeResults(); }
-async function executeReset() {
+async function executeReset(report = alert) {
   if (busy || !snapshot) return;
   busy = true;
-  try { await requestEvent('reset'); location.reload(); }
-  catch(err) { alert(err.message); }
+  // Áp dụng ngay để lần lưu bố cục đang chờ không ghi lại kết quả cũ.
+  try { applyEvent(await requestEvent('reset')); location.reload(); }
+  catch(err) { report(err.message); }
   finally { closeConfirmModal(); busy=false; }
 }
 

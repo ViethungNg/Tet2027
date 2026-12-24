@@ -6,7 +6,7 @@
 #redrawDialog footer{flex-wrap:wrap}
 #redrawError{color:#b31932;font-weight:650}
 #redrawError:empty,#confirmRedraw[hidden]{display:none}
-body.manual-draw #spinBtnWrapper{display:none!important}
+body.hide-spin #spinBtnWrapper{display:none!important}
 #prizes{--wine:#841b32;--line:#eaded3;color:#382831;background:#faf7f2;padding:0;border:1px solid #ecd6b2;font:15px/1.42 system-ui}
 #prizes[open]{grid-template-columns:218px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
 #prizes>header{grid-column:1/-1;background:white;box-sizing:border-box;padding:16px 22px;border-bottom:1px solid var(--line)}

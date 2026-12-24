@@ -233,7 +233,7 @@ body:has(#countdown:not([hidden])) #saveToast {display:none}
 .pairKey{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px}
 .pairKey code{font:700 clamp(14px,1.15vw,19px) monospace;user-select:all;overflow-wrap:anywhere;color:#851429}
 #modeForm .pairKey button{font-size:14px;margin:0;padding:6px 10px}
-#pairQR svg{width:190px;max-width:100%;height:auto}
+#pairQR svg,#deskQR svg{width:190px;max-width:100%;height:auto}
 #pairBanner{flex:none;text-align:center;background:#fff0cf;color:#83122a;border:1px solid #e6bf85;border-radius:10px;padding:7px;margin-bottom:6px;font-weight:600}
 #pairCode{display:inline-block;max-width:100%;font:700 clamp(13px,2vw,19px) monospace;user-select:all;margin-inline:5px}
 #modeForm [hidden]{display:none}

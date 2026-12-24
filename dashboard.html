@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>Bảng điều khiển · Quay thưởng Tết 2027</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 30%,#a51f2a,#670817 60%,#380512) fixed;color:#ffe9c0;font:16px/1.45 system-ui}
+.wrap{max-width:980px;margin:auto;padding:16px}
+header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+header img{height:40px;max-width:110px;object-fit:contain}
+h1{font-size:19px;margin:0;flex:1}
+h2{font-size:15px;margin:0 0 12px;color:#ffd98a}
+#link{padding:6px 14px;border-radius:20px;background:#0004;font-size:14px}
+#link::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffb13b;margin-right:8px}
+#link.on::before{background:#55dc7e}
+button,input,select{font:600 16px system-ui;border-radius:12px;min-height:50px;padding:10px 16px}
+button{border:1px solid #ffe0a04d;background:#ffffff17;color:#fff3da;cursor:pointer;touch-action:manipulation}
+button:hover:enabled{background:#ffffff2b}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button:active:enabled{transform:translateY(2px)}
+button:disabled{opacity:.38;cursor:default}
+button[aria-pressed=true]{background:#ffdf95;color:#6c0813}
+input,select{border:1px solid #ffe7a8;background:#fff8e8;color:#4c0a12}
+#join{max-width:440px;margin:12vh auto;display:grid;gap:12px;text-align:center}
+#desk{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;align-items:start}
+.card{background:#25030a66;border:1px solid #e2af5b45;border-radius:20px;padding:18px}
+.now{text-align:center}
+#prize{font-size:28px;font-weight:800;color:#fff3c2;line-height:1.2;overflow-wrap:anywhere}
+#progress{margin:6px 0 20px}
+#main{width:100%;min-height:170px;font-size:34px;font-weight:900;border:3px solid #fff3c2;border-radius:24px;background:linear-gradient(150deg,#fff1bb,#ecb546);color:#6c0813}
+#main:hover:enabled{background:linear-gradient(150deg,#fff6d3,#f3c25d)}
+#main.stop{background:linear-gradient(145deg,#fc5239,#9b0016);color:#fff}
+#main:disabled{opacity:.6}
+#message{min-height:1.5em;margin:14px 0 0}
+.side{display:grid;gap:16px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wide{grid-column:1/-1}
+.redraw{display:flex;gap:10px;align-items:center}
+.redraw button{flex:1}
+.note{font-size:14px;opacity:.85;margin:10px 0 0}
+.danger{background:#d3202f;border-color:#ff9f94;color:#fff;width:100%}
+.danger:hover:enabled{background:#e63443}
+dialog{border:0;border-radius:20px;padding:24px;max-width:min(92vw,430px);background:#fff8e8;color:#4c0a12}
+dialog::backdrop{background:#1b0106b3}
+dialog h2{color:#8c1022;font-size:21px}
+dialog footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+dialog button{background:#f1dfc0;color:#4c0a12}
+dialog button:hover:enabled{background:#e7cfa5}
+dialog .danger{background:#b8152a;color:#fff}
+@media(max-width:560px){header{justify-content:space-between}h1{order:1;flex:0 0 100%;text-align:center}}
+@media(max-width:720px){#desk{grid-template-columns:1fr}#main{min-height:130px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="Logo/logo PMT giua.png" alt="PMT">
+  <h1>Bảng điều khiển quay thưởng</h1>
+  <span id="link" role="status">Chưa kết nối</span>
+  <button id="leave" hidden>Thoát</button>
+</header>
+<form id="join">
+  <p>Trên máy chính, mở Cài đặt → Điều khiển quay → Tạo bảng điều khiển.</p>
+  <input id="code" aria-label="Mã bảng điều khiển" required placeholder="Nhập mã bảng điều khiển" autocomplete="off" spellcheck="false">
+  <button>Kết nối</button>
+  <p id="joinError" role="alert"></p>
+</form>
+<main id="desk" hidden>
+  <section class="card now">
+    <div id="prize">—</div>
+    <div id="progress"></div>
+    <button id="main" data-cmd="main" disabled>CHỜ</button>
+    <p id="message" role="status"></p>
+  </section>
+  <div class="side">
+    <section class="card">
+      <h2>Quay lại</h2>
+      <div class="grid">
+        <button class="wide" data-cmd="abort">Hủy lượt đang quay</button>
+        <div class="wide redraw">
+          <select id="who" aria-label="Người cần quay bù" hidden></select>
+          <button data-cmd="redraw">Quay bù người vắng mặt</button>
+        </div>
+      </div>
+      <p class="note">Quay bù dùng được khi bảng chúc mừng đang hiện trên máy chính.</p>
+    </section>
+    <section class="card">
+      <h2>Màn hình chính</h2>
+      <div class="grid">
+        <button data-cmd="awards" aria-pressed="false">Ảnh giải thưởng</button>
+        <button data-cmd="summary" aria-pressed="false">Bảng tổng kết</button>
+        <button data-cmd="page" data-value="prev" hidden>← Trang trước</button>
+        <button data-cmd="page" data-value="next" hidden>Trang sau →</button>
+        <button data-cmd="hideSpin" aria-pressed="false">Ẩn nút quay</button>
+        <button data-cmd="sound" aria-pressed="false">Âm thanh</button>
+      </div>
+    </section>
+    <section class="card">
+      <button class="danger" data-cmd="reset">Đặt lại chương trình</button>
+    </section>
+  </div>
+</main>
+</div>
+<dialog id="ask" aria-labelledby="askTitle">
+  <form method="dialog">
+    <h2 id="askTitle"></h2>
+    <p id="askText"></p>
+    <footer><button value="no" autofocus>Không</button><button id="askYes" class="danger" value="yes"></button></footer>
+  </form>
+</dialog>
+<script src="tet-supabase.js"></script>
+<script src="remote-link.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

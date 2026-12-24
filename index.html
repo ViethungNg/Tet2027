@@ -773,8 +773,11 @@
             <label><input type="radio" name="scenario" value="manual"> Phương án 2 · Quay từng lượt
               <span>Mỗi lượt một người. Nhấn Quay, chờ đếm ngược và quay ít nhất 3 giây. Sau khi nhấn Dừng, các ô vẫn quay nhanh thêm 3 giây rồi mới giảm tốc theo cấu hình giải.</span></label>
             <label><input id="allowNext" type="checkbox"> Cho phép bấm Tiếp tục trên điện thoại</label>
+            <label><input id="hideSpin" type="checkbox"> Ẩn nút Bắt đầu quay trên màn hình chính
+              <span>Áp dụng cho cả hai phương án. Khi ẩn, vẫn quay được bằng Enter, Space, điện thoại hoặc bảng điều khiển.</span></label>
             <p>Máy chính có thể dùng Enter hoặc Space để quay, dừng và tiếp tục.</p>
           </div>
+          <div>
           <div class="pairBox">
             <h3>Điều khiển từ xa</h3>
             <p id="linkStatus" role="status"></p>
@@ -790,6 +793,19 @@
             </div>
             <button type="button" id="makeLink">Tạo mã kết nối</button>
             <button type="button" id="endLink" hidden>Ngắt kết nối</button>
+          </div>
+          <div class="pairBox">
+            <h3>Bảng điều khiển đầy đủ</h3>
+            <p id="deskStatus" role="status"></p>
+            <div id="deskDetails" hidden>
+              <div id="deskQR" aria-label="Mã QR mở bảng điều khiển"></div>
+              <div class="pairKey"><code id="deskKey"></code><button type="button" id="copyDesk">Sao chép liên kết</button></div>
+              <p>Người có mã này đặt lại được chương trình. Hãy giữ kín.</p>
+              <a id="deskURL" target="_blank" rel="noreferrer">Mở bảng điều khiển</a>
+            </div>
+            <button type="button" id="makeDesk">Tạo bảng điều khiển</button>
+            <button type="button" id="closeDesk" hidden>Ngắt kết nối</button>
+          </div>
           </div>
         </div>
       </div>
@@ -962,6 +978,7 @@
   <script src="tet-supabase.js"></script>
   <script src="remote-link.js"></script>
   <script src="mode.js"></script>
+  <script src="dashboard-link.js"></script>
   <script src="cloud.js"></script>
   <script src="finale.js"></script>
   <script>
