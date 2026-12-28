@@ -8,4 +8,6 @@ Các bản trước được giữ khi đặt lại.
 
 ## Bảng điều khiển
 
-Trên máy chính, mở Cài đặt → Điều khiển quay → Tạo bảng điều khiển, rồi mở liên kết hoặc nhập mã tại dashboard.html trên trình duyệt khác. Mã này tách riêng với mã điện thoại và có quyền đặt lại chương trình. Khi máy chính tải lại trang, bảng tự nối lại bằng mã cũ.
+Trên máy chính, mở Cài đặt → Kết nối → Tạo bảng điều khiển, rồi mở liên kết hoặc nhập mã tại dashboard.html trên trình duyệt khác. Mã này tách riêng với mã điện thoại và có quyền đặt lại chương trình. Khi máy chính tải lại trang, bảng tự nối lại bằng mã cũ.
+
+Mục Trao theo chỉ định giữ một suất cho duy nhất một nhân viên. Người này không tham gia quay ngẫu nhiên và nhận suất cuối của phiên đã chọn. Màn hình quay, popup, danh sách kết quả và file xuất đều ghi “Trao theo chỉ định”. Cấu hình lưu cùng chương trình trên Supabase và được giữ khi đặt lại.

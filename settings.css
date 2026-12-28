@@ -115,3 +115,76 @@ body.hide-spin #spinBtnWrapper{display:none!important}
  #prizes .primary{padding:9px}
  #prizes .prefTabs button{font-size:12px}
 }
+
+/* Phiên quay của từng giải */
+#rows .sessionBox{grid-column:1/-1;align-self:stretch;border:1px solid #ecd3ae;border-radius:12px;background:#fffaf0;padding:12px 14px}
+.sessionHead,.sessionTools{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.sessionHead{justify-content:space-between}
+.sessionSum{font-size:14px;font-weight:650;color:#116157}
+.sessionSum.wrong{color:#b31932}
+.sessionList{display:flex;flex-wrap:wrap;gap:10px}
+.sessionList:not(:empty){margin:10px 0}
+.sessionItem{display:flex;align-items:end;background:white;border:1px solid var(--line);border-radius:10px;padding:8px 4px 8px 10px}
+#prizes .sessionItem input{width:76px}
+#prizes .sessionItem button{border:0;background:none;color:#922031;font-size:19px;padding:6px 9px}
+#prizes .sessionItem button:hover{background:#ffe0db}
+.sessionHead+.sessionList:empty+.sessionTools{margin-top:8px}
+.sessionTools span,.sessionNote{font-size:13px;color:#70584d}
+#prizes .sessionTools button{font-size:14px}
+#prizes .sessionTools [hidden]{display:none}
+#rows .turnTime{white-space:pre-line}
+#prizes .prizeEntry>summary{grid-template-columns:32px minmax(100px,1fr) minmax(110px,1.5fr) 128px 86px 82px 16px}
+#rows .advanced{grid-column:1/-1;border-top:1px solid var(--line);padding-top:10px}
+#rows .advanced>:not(summary){margin-top:12px}
+#rows .advanced .prizeDetails{border-bottom:0;padding-bottom:0}
+
+/* Cách quay, Kết nối, Giao diện */
+#modeForm h3{margin:0 0 10px;color:var(--wine);font:700 17px system-ui}
+.secondsField i{display:flex;align-items:center;gap:8px;margin-top:10px;font-style:normal}
+#prizes .secondsField input{width:96px;margin:0}
+#prizes .secondsField span{margin-left:0}
+.secondsField b{font-weight:600}
+#prizes .linkOption{margin:0 12px 12px}
+.linkOption small{color:#70584d;font-weight:500;margin-left:6px}
+#linkForm .pairBox{margin:0}
+.subTabs{flex:none;display:flex;gap:4px;align-self:flex-start;background:#f1e8dc;border-radius:11px;padding:4px;margin-bottom:12px}
+#prizes .subTabs button{border:0;background:none;padding:8px 16px;font-size:14px}
+#prizes .subTabs button[aria-pressed=true]{background:white;color:var(--wine);box-shadow:0 1px 4px #43251026}
+@media(max-width:1150px){
+ #prizes .prizeEntry>summary{grid-template-columns:32px 1fr 1.3fr 118px 78px 78px 14px}
+}
+@media(max-width:640px){
+ #prizes .prizeEntry>summary{grid-template-columns:minmax(0,1fr) auto auto auto 12px}
+}
+/* Ô giữ dữ liệu cũ, không dành cho người dùng */
+#prizes #rows [name=soNguoiMoiLuot]{display:none}
+#rows label:has([name=soLuong]){grid-column:span 2}
+#rows section>.prizeDetails{border-bottom:0;padding-bottom:0}
+
+/* Khung cài đặt: tiêu đề theo mục, biểu tượng và nút bật/tắt */
+.prefTitle{min-width:0;margin-right:auto}
+#prizes .prefTitle p{margin:2px 0 0;font-size:14px;color:#70584d}
+#prizes>header #settingsMode{margin-right:8px}
+#prizes .prefTabs button{display:flex;align-items:center;gap:11px;border-radius:10px;padding:11px 12px}
+.prefTabs svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rosterOverview{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:12px 16px;box-shadow:none}
+.rosterOverview .breakdown{margin:0}
+.rosterOverview details[open]{flex-basis:100%}
+.breakdown span{padding:4px 10px;font-size:13px}
+#rows input[name=kichHoat]{appearance:none;width:42px;height:24px;border-radius:20px;border:0;padding:0;background:#cbbdb1;position:relative;cursor:pointer;margin-right:8px}
+#rows input[name=kichHoat]::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:white;transition:transform .15s}
+#rows input[name=kichHoat]:checked{background:#1d8a6f}
+#rows input[name=kichHoat]:checked::after{transform:translateX(18px)}
+#prizes #rows .removePrize{border-color:transparent;background:none;color:#a3182c;padding:8px 10px}
+#prizes #rows .removePrize:hover:enabled{background:#ffe0db}
+#prizes #addPrize{width:100%;border-style:dashed;padding:12px;color:var(--wine);background:none}
+#prizes #addPrize:hover:enabled{background:#fff4df}
+@media(max-width:1050px){
+ #prizes .prefTabs button{justify-content:center;gap:7px}
+ #prizes .prefTitle p{display:none}
+}
+@media(max-width:480px){.prefTabs svg{display:none}}
+@media(prefers-reduced-motion:reduce){#rows input[name=kichHoat]::after{transition:none}}
+#rows label:has([name=kichHoat]){display:flex;align-items:center;white-space:nowrap}
+#rows input[name=kichHoat]{flex:none;margin:0 8px 0 0}
+#prizes .prefTabs button{white-space:nowrap}

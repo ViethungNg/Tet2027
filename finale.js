@@ -1,9 +1,11 @@
 ﻿// Tổng kết dùng bản sao đã sắp xếp, giữ nguyên thứ tự lưu kết quả quay.
+// Giải đặc biệt là 1. Quá sáu giải thì lặp lại bảng màu.
+const prizeTone = prizeId => 'tone'+((prizeId-1)%6+1);
 let finaleTimer, finalePage = 0, finalePaused = false, finaleWinners = [];
 
-function prizeShowcase(prize) {
+function prizeShowcase(prize, tone) {
   const card = document.createElement('article');
-  card.className = 'showcase';
+  card.className = 'showcase '+tone;
   card.innerHTML = `<h3>${escapeText(prize.name)}</h3>
     <div class="giftImage"><span aria-hidden="true">✦</span></div>
     <strong>${escapeText(prize.detail)}</strong>
@@ -32,9 +34,9 @@ function renderFinalePage(page) {
   grid.style.setProperty('--lines',Math.ceil(slice.length/columns));
   grid.classList.toggle('fewCards',slice.length<=3);
   grid.innerHTML = slice.map((w,i) => `
-    <article class="honorCard" style="--delay:${i*175}ms">
+    <article class="honorCard ${prizeTone(w.prize)}" style="--delay:${i*175}ms">
       <div class="honorFace">
-        <span class="honorPrize">${escapeText(CONFIG_GIAI_THUONG[w.prize].name)}</span>
+        <span class="honorPrize">${escapeText(CONFIG_GIAI_THUONG[w.prize].name)}${w.assigned ? ' · '+awardNote : ''}</span>
         <strong>${escapeText(w.name)}</strong>
         <span class="honorCode">${escapeText(w.code)}</span>
       </div>
@@ -82,7 +84,7 @@ function showSummaryModal() {
   for (const side of sides) side.style.setProperty('--gift-side', split === 1 ? '24vh' : split === 2 ? '17vh' : '10vh');
   awards.forEach(({prizeId},i)=>{
     const side = sides[i < split ? 0 : 1];
-    side.append(prizeShowcase(CONFIG_GIAI_THUONG[prizeId]));
+    side.append(prizeShowcase(CONFIG_GIAI_THUONG[prizeId],prizeTone(prizeId)));
   });
   if(awards.length===1) {
     const card = sides[0].firstElementChild;

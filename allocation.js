@@ -21,6 +21,30 @@ function eligibleEmployees(data) {
   const excluded=new Set(data.results.map(r=>r.maNv));
   return data.employees.filter(e=>!excluded.has(e.maNv));
 }
+// Suất trao theo chỉ định: tối đa một nhân viên, luôn được ghi rõ trên màn hình và trong kết quả.
+const wonCount=(data,prize)=>data.results.filter(r=>r.giaiThuongId===prize.id && r.trangThai==='hop_le').length;
+const assignmentGiven=data=>data.results.some(r=>r.chiDinh && r.trangThai==='hop_le');
+function pendingAssignment(data) {
+  const award=data.assignment;
+  const prize=award && data.prizes.find(p=>p.id===award.prizeId && p.kichHoat);
+  return prize && wonCount(data,prize)<prize.soLuong && !assignmentGiven(data) &&
+    data.employees.some(e=>e.maNv===award.code) && !data.results.some(r=>r.maNv===award.code) ? award : null;
+}
+// Người đang giữ suất không tham gia quay ngẫu nhiên.
+function drawPool(data) {
+  const award=pendingAssignment(data);
+  return eligibleEmployees(data).filter(e=>e.maNv!==award?.code);
+}
+// Suất chỉ định là suất cuối của phiên đã chọn, hoặc suất cuối của giải nếu phiên đã bị bỏ.
+function dueAssignment(data,prize) {
+  const award=pendingAssignment(data);
+  if (award?.prizeId!==prize.id) return null;
+  const position=wonCount(data,prize)+1;
+  let end=0;
+  const index=sessionsOf(prize).findIndex(n=>(end+=n)>=position);
+  return position===prize.soLuong || (end===position && index+1>=award.session) ? award : null;
+}
+const awardNote='Trao theo chỉ định';
 function groupCounts(people) {
   const result={factory:0,office:0,other:0};
   for (const e of people) result[division(e.boPhan)]++;

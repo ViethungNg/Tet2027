@@ -92,6 +92,49 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .switch{padding:7px 9px;font-size:14px;min-height:54px}
 .switch small{font-size:12px}
 }
+summary{cursor:pointer;font-size:20px;font-weight:700;color:#ffe3a6}
+#assign{display:grid;gap:10px;margin-top:12px}
+#assign p{margin:0}
+#assign p{font-size:14px;color:#f3cfa9}
+#assign #award{font-size:16px;font-weight:700;color:#fff}
+#assign #assignMessage{color:#fff}
+#assign p:empty{display:none}
+#assign label{display:grid;gap:4px;font-size:14px;min-width:0}
+#assign input,#assign select{width:100%;min-width:0}
+#assign :disabled{opacity:.55}
+/* Bố cục gọn: một nút chính nổi bật, các lựa chọn xếp thành hàng */
+body{background:#3d0812}
+.wrap{max-width:1080px}
+header{padding-bottom:12px;border-bottom:1px solid #ffffff1f;margin-bottom:16px}
+#desk{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
+.col{gap:16px}
+.card{background:#ffffff0d;border-color:#ffffff1f;padding:18px}
+h2{font-size:15px;color:#ffe3a6;margin-bottom:12px}
+#prize{font-size:28px}
+#progress{color:#f3cfa9}
+#main{min-height:168px;border-width:0}
+.card .pair button{background:#ffffff12;border-color:#ffffff2e}
+.rows{display:grid}
+.rows .switch{border:0;border-radius:0;background:none;min-height:56px;padding:8px 2px}
+.rows .switch+.switch,#pages+.switch{border-top:1px solid #ffffff1a}
+.rows .switch[aria-checked=true]{background:none}
+.rows #pages{margin:4px 0 10px}
+.modes+.rows{margin-top:8px}
+#phone{margin:4px 2px 0;font-size:14px;color:#f3cfa9}
+#prizes{gap:14px}
+#prizes div{color:#f3cfa9}
+#prizes .current div{color:#fff}
+.danger[data-cmd=reset]{display:block;width:100%;margin-top:18px;background:none;border-color:#ff9f9480;color:#ffc1ba}
+@media(hover:hover){.danger[data-cmd=reset]:hover:enabled{background:#c81c2c;color:#fff}}
+@media(max-width:720px){
+header{padding-bottom:8px;margin-bottom:10px}
+#desk{grid-template-columns:minmax(0,1fr)}
+#desk,.col{gap:10px}
+.card{padding:14px}
+#main{min-height:120px}
+#prizes{grid-template-columns:minmax(0,1fr);gap:10px}
+.rows .switch{font-size:16px;min-height:52px}
+}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -105,7 +148,7 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
   <button type="button" id="leave" hidden>Thoát</button>
 </header>
 <form id="join">
-  <p>Trên máy chính, mở Cài đặt → Điều khiển quay → Tạo bảng điều khiển.</p>
+  <p>Trên máy chính, mở Cài đặt → Kết nối → Tạo bảng điều khiển.</p>
   <button type="button" class="scanBtn">Quét QR</button>
   <input id="code" aria-label="Mã bảng điều khiển" required placeholder="Hoặc nhập mã 24 ký tự" autocomplete="off" spellcheck="false">
   <button>Kết nối bằng mã</button>
@@ -125,40 +168,60 @@ h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
       </div>
     </section>
     <section class="card">
-      <h2 class="quiet">Bật / tắt</h2>
-      <div class="pair">
-        <button class="switch" role="switch" data-cmd="hideSpin" data-on="Đang ẩn" data-off="Đang hiện">Ẩn nút quay</button>
-        <button class="switch" role="switch" data-cmd="sound" data-on="Đang bật" data-off="Đang tắt">Âm thanh</button>
-        <button class="switch" role="switch" data-cmd="awards" data-on="Đang chiếu" data-off="Không chiếu">Ảnh giải thưởng</button>
-        <button class="switch" role="switch" data-cmd="summary" data-on="Đang chiếu" data-off="Không chiếu">Bảng tổng kết</button>
-      </div>
-      <div id="pages" hidden>
-        <button data-cmd="page" data-value="prev">← Trước</button>
-        <button data-cmd="page" data-value="pause" id="pause">Tạm dừng</button>
-        <button data-cmd="page" data-value="next">Sau →</button>
-      </div>
-    </section>
-  </div>
-  <div class="col">
-    <section class="card">
-      <h2 class="quiet">Phương án quay</h2>
-      <div class="modes">
-        <button data-cmd="mode" data-value="auto">PA 1 · Tự động</button>
-        <button data-cmd="mode" data-value="manual">PA 2 · Từng lượt</button>
-      </div>
-    </section>
-    <section class="card">
       <h2>Tiến độ các giải</h2>
       <ul id="prizes"></ul>
     </section>
+    <details class="card">
+      <summary aria-label="Trao theo chỉ định">*</summary>
+      <div id="assign">
+      <p>Giữ một suất cho duy nhất một nhân viên. Màn hình chính và danh sách kết quả sẽ ghi “Trao theo chỉ định”.</p>
+      <p id="award"></p>
+      <label>Mã nhân viên<input id="assignCode" disabled maxlength="6" autocomplete="off" spellcheck="false"></label>
+      <div class="pair">
+        <label>Giải<select id="assignPrize" disabled></select></label>
+        <label>Phiên<select id="assignSession" disabled></select></label>
+      </div>
+      <div class="pair">
+        <button data-cmd="assign" data-value="save">Lưu chỉ định</button>
+        <button data-cmd="assign" data-value="clear" id="assignClear">Gỡ chỉ định</button>
+      </div>
+      <p id="assignMessage" role="status"></p>
+      </div>
+    </details>
+  </div>
+  <div class="col">
     <section class="card">
-      <h2 id="phone">Điện thoại quay</h2>
-      <button class="switch" role="switch" style="width:100%" data-cmd="remoteNext" data-on="Cho phép" data-off="Không cho phép">Điện thoại được bấm Tiếp tục</button>
+      <h2>Màn hình chính</h2>
+      <div class="rows">
+        <button class="switch" role="switch" data-cmd="awards" data-on="Đang chiếu" data-off="Không chiếu">Ảnh giải thưởng</button>
+        <button class="switch" role="switch" data-cmd="summary" data-on="Đang chiếu" data-off="Không chiếu">Bảng tổng kết</button>
+        <div id="pages" hidden>
+          <button data-cmd="page" data-value="prev">← Trước</button>
+          <button data-cmd="page" data-value="pause" id="pause">Tạm dừng</button>
+          <button data-cmd="page" data-value="next">Sau →</button>
+        </div>
+        <button class="switch" role="switch" data-cmd="sound" data-on="Đang bật" data-off="Đang tắt">Âm thanh</button>
+        <button class="switch" role="switch" data-cmd="hideSpin" data-on="Đang ẩn" data-off="Đang hiện">Ẩn nút quay</button>
+      </div>
     </section>
-    <section class="card pair">
-      <button data-cmd="confetti">Bắn pháo giấy</button>
-      <button data-cmd="trial">Quay thử</button>
-      <button class="danger" style="grid-column:1/-1" data-cmd="reset">Đặt lại chương trình</button>
+    <section class="card">
+      <h2>Cách quay</h2>
+      <div class="modes">
+        <button data-cmd="mode" data-value="auto">1 · Tự động</button>
+        <button data-cmd="mode" data-value="manual">2 · Từng lượt</button>
+      </div>
+      <div class="rows">
+        <button class="switch" role="switch" data-cmd="remoteNext" data-on="Cho phép" data-off="Không cho phép">Điện thoại được bấm Tiếp tục</button>
+      </div>
+      <p id="phone">Điện thoại quay</p>
+    </section>
+    <section class="card">
+      <h2>Công cụ</h2>
+      <div class="pair">
+        <button data-cmd="confetti">Bắn pháo giấy</button>
+        <button data-cmd="trial">Quay thử</button>
+      </div>
+      <button class="danger" data-cmd="reset">Đặt lại chương trình</button>
     </section>
   </div>
 </main>

@@ -9,7 +9,7 @@ for (const button of switches) {
   track.className = 'track';
   button.replaceChildren(label,track);
 }
-let channel, timer, state = null, lastSeen = 0, started = 0, pending = 0, messageTimer;
+let channel, timer, state = null, lastSeen = 0, started = 0, pending = 0, messageTimer, notice = get('message');
 
 const mainLabels = {
   loading:'ĐANG TẢI', dialog:'CHỜ', wait:'CHỜ', start:'VÀO CHƯƠNG TRÌNH', spin:'QUAY', spinning:'ĐANG QUAY',
@@ -17,9 +17,33 @@ const mainLabels = {
 };
 function say(text) {
   clearTimeout(messageTimer);
-  get('message').textContent = text;
+  get('message').textContent = get('assignMessage').textContent = '';
+  notice.textContent = text;
   messageTimer = setTimeout(()=>{ messageTimer = null; render(); },5000);
 }
+function renderSessions() {
+  const slot = state?.slots?.find(prize => prize.id === get('assignPrize').value), old = get('assignSession').value;
+  get('assignSession').replaceChildren(...(slot?.sessions || []).map(s => new Option('Phiên '+s.number+' · còn '+s.left+' suất',s.number)));
+  if (slot?.sessions.some(s => String(s.number) === old)) get('assignSession').value = old;
+}
+function renderAssignment(live) {
+  const {award, slots = []} = state;
+  get('award').textContent = !award ? (state.trial ? 'Không áp dụng khi quay thử.' : 'Chưa chỉ định ai.') :
+    award.code+' · '+award.prize+' · Phiên '+award.session+
+    ({given:' · Đã trao',invalid:' · Không còn áp dụng được, hãy chọn lại'}[award.status] || ' · Đang giữ suất');
+  const signature = JSON.stringify([award,slots]);
+  if (get('assign').dataset.list !== signature) {
+    get('assign').dataset.list = signature;
+    const old = get('assignPrize').value;
+    get('assignPrize').replaceChildren(new Option('Chọn giải',''),...slots.map(prize => new Option(prize.name,prize.id)));
+    get('assignPrize').value = slots.some(prize => prize.id === old) ? old : '';
+    renderSessions();
+  }
+  const off = !live || !state.can.assign || !!pending;
+  for (const id of ['assignCode','assignPrize','assignSession']) get(id).disabled = off;
+  get('assignClear').hidden = !award || award.status === 'given';
+}
+get('assignPrize').onchange = renderSessions;
 function render() {
   const live = !!state && Date.now()-lastSeen < 6000;
   get('link').textContent = live ? 'Đã kết nối' : 'Đang tìm…';
@@ -35,15 +59,18 @@ function render() {
       ? 'Chưa thấy máy chính. Bấm Kết nối lại để quét QR mới.' : 'Đang tìm máy chính…';
     return;
   }
+  renderAssignment(live);
   const {action} = state;
   get('prize').textContent = state.prize || (action === 'done' || state.summary ? 'Đã quay hết các giải' : '—');
   get('progress').textContent = [
     state.total && 'Đã quay '+state.won+' / '+state.total+' giải',
+    state.session,
     state.trial && 'QUAY THỬ'
   ].filter(Boolean).join(' • ');
   get('main').textContent = action === 'spin' && state.redraw ? 'QUAY BÙ' : mainLabels[action] || 'CHỜ';
   get('main').className = action === 'stop' ? 'stop' : '';
-  if (!messageTimer) get('message').textContent = !live ? 'Mất tín hiệu từ máy chính. Đang tự kết nối lại…' :
+  if (!messageTimer) get('assignMessage').textContent = '';
+  if (!messageTimer || notice !== get('message')) get('message').textContent = !live ? 'Mất tín hiệu từ máy chính. Đang tự kết nối lại…' :
     action === 'dialog' ? 'Máy chính đang mở một cửa sổ. Hãy đóng cửa sổ đó để tiếp tục.' : '';
 
   const who = get('who');
@@ -95,6 +122,7 @@ function receive(msg) {
 }
 function send(cmd, value, token, button) {
   if (!channel || !state || pending || Date.now()-lastSeen > 6000) return;
+  notice = get(cmd === 'assign' ? 'assignMessage' : 'message');
   channel.send({kind:'command',cmd,value,token});
   pending = setTimeout(()=>{ settle(); say('Máy chính chưa phản hồi. Kiểm tra màn hình chính trước khi bấm lại.'); render(); },6000);
   button.setAttribute('aria-busy','true');
@@ -122,7 +150,12 @@ const questions = {
 for (const button of buttons) button.onclick = async () => {
   if (!state || pending) return;
   const {cmd} = button.dataset;
-  const value = cmd === 'redraw' ? Number(get('who').value || 0) :
+  const award = {code:get('assignCode').value.trim(),prizeId:get('assignPrize').value,session:Number(get('assignSession').value)};
+  if (cmd === 'assign' && button.dataset.value === 'save' && !(award.code && award.prizeId && award.session)) {
+    notice = get('assignMessage');
+    return say('Hãy nhập mã nhân viên, chọn giải và phiên.');
+  }
+  const value = cmd === 'assign' ? (button.dataset.value === 'save' ? award : null) : cmd === 'redraw' ? Number(get('who').value || 0) :
     button.classList.contains('switch') ? !state[cmd] : button.dataset.value;
   // Lệnh gắn với trạng thái lúc bấm, kể cả khi hộp xác nhận mở lâu.
   const {token} = state;

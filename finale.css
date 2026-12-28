@@ -1,4 +1,11 @@
 ﻿/* Bảng vinh danh */
+/* Mỗi giải một tông: c1-c3 nền sáng dần đậm, b1-b2 nhãn tên giải. */
+.tone1{--c1:#fffdf0;--c2:#ffefb0;--c3:#ffd25e;--b1:#b07204;--b2:#7f4c00}
+.tone2{--c1:#fff9f9;--c2:#ffe1e4;--c3:#ffb5bd;--b1:#c42a42;--b2:#8d1029}
+.tone3{--c1:#fffaf4;--c2:#ffe6cf;--c3:#ffc08c;--b1:#bf5a12;--b2:#8f3b07}
+.tone4{--c1:#f7fffb;--c2:#dcf5e8;--c3:#a5dfc4;--b1:#157a5e;--b2:#0b5543}
+.tone5{--c1:#f8fcff;--c2:#deeefc;--c3:#aed2f4;--b1:#2c6cab;--b2:#17457a}
+.tone6{--c1:#fcf9ff;--c2:#ece2fa;--c3:#cfb8ee;--b1:#7447a8;--b2:#4c2a78}
 #finaleBoard,#rightPrizes,#allPrizesView{display:none}
 .finale #finalTableContainer,.finale #finalBtnGroup,.finale #summaryPrizeImg,
 .finale #singlePrizeView,.finale #historyList,.finale .sidebar-header h3,
@@ -26,11 +33,11 @@
   color:#ffda8b;font-size:1.6vh;line-height:1;
   background:linear-gradient(90deg,transparent,#ffcd82 39%,transparent 40% 60%,#ffcd82 61%,transparent) center/100% 1px no-repeat
 }
-.showcase h3{font:900 calc(clamp(15px,1.36vw,42px) * var(--size-title,1))/1.15 var(--font-display);color:#ffe59e;text-transform:uppercase;text-shadow:0 2px 10px #ff9d4255}
+.showcase h3{font:900 calc(clamp(15px,1.36vw,42px) * var(--size-title,1))/1.15 var(--font-display);color:var(--c3,#ffe59e);text-transform:uppercase;text-shadow:0 2px 10px #ff9d4255}
 .showcase strong{font:700 calc(clamp(13px,1.04vw,34px) * var(--size-gift,1))/1.22 var(--font-body);text-wrap:balance}
 .showcase small{font:600 clamp(11px,.87vw,25px) var(--font-body);color:#ffdf9e;letter-spacing:.04em}
 .giftImage{display:grid;place-items:center;width:min(95%,calc(var(--gift-side,18vh) * var(--size-photo,1)));aspect-ratio:1;position:relative}
-.giftImage img{position:absolute;width:100%;height:100%;object-fit:contain;border-radius:22%;box-shadow:0 0 0 2px #ffdd9180,0 6px 18px #36000c70}
+.giftImage img{position:absolute;width:100%;height:100%;object-fit:contain;border-radius:22%;box-shadow:0 0 0 2px var(--c3,#ffdd91),0 6px 18px #36000c70}
 .giftImage span{font-size:3vh;color:#ffda72}
 .finale #finalScreen{
   padding:clamp(8px,1.3vh,28px) 2vw 2vh;
@@ -53,12 +60,12 @@
 .honorFace{
   position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6cqh;
   padding:4cqh 4cqw;text-align:center;overflow:hidden;border-radius:clamp(10px,5cqw,25px);
-  color:#67111c;background:radial-gradient(ellipse at 50% 32%,#fffef3,#fff1cf 70%,#ffd890);
-  border:2px solid #ffe398;box-shadow:inset 0 0 0 3px #fff6d4,inset 0 0 0 4px #bd751480,0 6px 14px #30000b65;
+  color:#67111c;background:radial-gradient(ellipse at 50% 32%,var(--c1),var(--c2) 62%,var(--c3));
+  border:2px solid var(--c3);box-shadow:inset 0 0 0 3px var(--c1),inset 0 0 0 4px var(--b1),0 6px 14px #30000b65;
   transform-origin:center bottom;animation:awardFall .72s cubic-bezier(.18,.85,.29,1) var(--delay) both
 }
 .honorFace::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#fff9daed,transparent 70%);animation:awardFlash .85s ease var(--delay) both;pointer-events:none}
-.honorPrize{max-width:100%;font:800 min(6.2cqw,13cqh)/1.15 var(--font-display);color:#fff1bc;background:linear-gradient(#bc2833,#880f21);border-radius:3em;padding:.32em 1.05em;text-transform:uppercase}
+.honorPrize{max-width:100%;font:800 min(6.2cqw,13cqh)/1.15 var(--font-display);color:#fffaf0;background:linear-gradient(var(--b1),var(--b2));border-radius:3em;padding:.32em 1.05em;text-transform:uppercase}
 .honorFace strong{font:800 calc(min(8.6cqw,16cqh) * var(--size-person,1))/1.16 var(--font-display);text-wrap:balance;overflow-wrap:anywhere}
 .honorCode{font:800 calc(min(7cqw,14cqh) * var(--size-code,1))/1 var(--font-body);letter-spacing:.13em;color:#ae1923}
 @keyframes awardFall{

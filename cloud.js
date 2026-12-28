@@ -1,7 +1,7 @@
 // Supabase là nguồn dữ liệu duy nhất. Không ghi dữ liệu chương trình vào localStorage.
 const rootVersion = '00000000-0000-0000-0000-000000000000';
-const prefsKeys = [displayKey,modeKey,modeKey+'.next',modeKey+'.hideSpin','tet2027.reelLayout','tet2027.statusLayout','tet2027.shortcutLayout','spinBtnPos_v2','spinBtnDiameter'];
-const eventBody = ({employees,prizes,results})=>({employees,prizes,results});
+const prefsKeys = [displayKey,modeKey,modeKey+'.next',modeKey+'.hideSpin',secondsKey,'tet2027.reelLayout','tet2027.statusLayout','tet2027.shortcutLayout','spinBtnPos_v2','spinBtnDiameter'];
+const eventBody = ({employees,prizes,results,assignment})=>({employees,prizes,results,assignment});
 let cloudClient, currentId, programSettings={}, writing=Promise.resolve(), layoutTimer;
 function checked({data,error}) {
   if (error?.code==='23505') throw Error('Đã có thay đổi trên máy khác. Tải lại trang trước khi lưu tiếp.');
@@ -71,6 +71,7 @@ async function loadProgram() {
     manualMode=prefs[modeKey]==='manual';
     remoteNext=prefs[modeKey+'.next']!=='off';
     hideSpin=spinHidden(prefs[modeKey+'.hideSpin']);
+    winnerPopupMs=winnerMs(prefs[secondsKey]);
     showModeHints();
     applyStage({frame,photo});
     window.dispatchEvent(new Event('cloudLayout'));

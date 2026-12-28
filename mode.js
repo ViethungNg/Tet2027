@@ -5,6 +5,9 @@ let remoteNext = localStorage.getItem(modeKey+'.next') !== 'off';
 const spinHidden = saved => saved == null ? manualMode : saved === 'on';
 let hideSpin = spinHidden(localStorage.getItem(modeKey+'.hideSpin'));
 let pairing = null;
+const secondsKey = modeKey+'.winnerSeconds';
+const winnerMs = saved => saved >= 1 && saved <= 60 ? saved*1000 : 4000;
+winnerPopupMs = winnerMs(localStorage.getItem(secondsKey));
 
 const automaticHelp = el('timingHelp').textContent;
 function showModeHints() {
@@ -32,6 +35,7 @@ function setModePref(name, value) {
     saveLayout();
   }
   showModeHints();
+  if (!name) refreshReady();
 }
 const setHideSpin = hidden => setModePref('.hideSpin',hidden?'on':'off');
 
@@ -55,7 +59,8 @@ function remoteAction() {
     return remoteNext ? 'next' : 'result';
   }
   if (currentBatchIndex >= KICH_BAN_QUAY.length) return 'done';
-  return drawState === DrawState.IDLE && snapshot.employees.length ? 'spin' : 'wait';
+  if (drawState !== DrawState.IDLE || !snapshot.employees.length) return 'wait';
+  return 'spin';
 }
 
 function refreshPairPanel() {
@@ -71,35 +76,39 @@ function refreshPairPanel() {
 }
 function loadMode() {
   el('modeForm').elements.scenario.value = manualMode ? 'manual' : 'auto';
-  el('allowNext').checked = remoteNext;
   el('hideSpin').checked = hideSpin;
+  el('winnerSeconds').value = winnerPopupMs/1000;
+}
+function loadLinks() {
+  el('allowNext').checked = remoteNext;
   refreshDeskPanel();
   refreshPairPanel();
 }
 el('showMode').onclick = () => { if (!busy) settingsTab('modeForm'); };
-el('modeForm').onchange = refreshPairPanel;
+el('showLink').onclick = () => { if (!busy) settingsTab('linkForm'); };
+el('linkForm').onsubmit = event => event.preventDefault();
+el('allowNext').onchange = event => setModePref('.next',event.target.checked?'on':'off');
 el('modeForm').onsubmit = async event => {
   event.preventDefault();
   if (busy) return;
   busy=true;
   const prefs={
     [modeKey]:el('modeForm').elements.scenario.value,
-    [modeKey+'.next']:el('allowNext').checked?'on':'off',
+    [secondsKey]:String(el('winnerSeconds').valueAsNumber),
     [modeKey+'.hideSpin']:el('hideSpin').checked?'on':'off'
   };
   try {
     await saveProgram(null,{prefs});
     if (!rehearsal) for (const [key,value] of Object.entries(prefs)) localStorage.setItem(key,value);
     manualMode=prefs[modeKey]==='manual';
-    remoteNext=prefs[modeKey+'.next']==='on';
+    winnerPopupMs=winnerMs(prefs[secondsKey]);
     hideSpin=prefs[modeKey+'.hideSpin']==='on';
   } catch(error) { alert(error.message); return; }
   finally {busy=false;}
   showModeHints();
-
-  refreshPairPanel();
+  refreshReady();
   totals();
-  notifySaved('phương án quay');
+  notifySaved('cách quay');
 };
 
 function disconnectRemote(notify = true) {
@@ -161,7 +170,7 @@ function handleRemote(p, msg) {
   // Một lệnh chỉ hợp lệ cho đúng lần hiển thị nút này.
   p.token = remoteKey();
   if (action === 'next') handleFinalBtnClick();
-  else if (action === 'spin' || action === 'stop') controlTurn();
+  else if (['spin','stop'].includes(action)) controlTurn();
   publishState(p,true);
 }
 
@@ -217,7 +226,7 @@ function openPairing(key, peer) {
     drawPairQR(el('pairQR'),share);
     p.timer = setInterval(()=>{
       publishState(p);
-      if (!el('modeForm').hidden && el('prizes').open) refreshPairPanel();
+      if (!el('linkForm').hidden && el('prizes').open) refreshPairPanel();
     },250);
     refreshPairPanel();
   } catch {
