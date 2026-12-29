@@ -1,241 +1,824 @@
 <!doctype html>
 <html lang="vi">
+
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="referrer" content="no-referrer">
-<meta name="theme-color" content="#670817">
-<title>Bảng điều khiển · Quay thưởng Tết 2027</title>
-<style>
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 20%,#a51f2a,#670817 60%,#380512) fixed;color:#ffe9c0;font:16px/1.4 system-ui;-webkit-tap-highlight-color:transparent}
-.wrap{max-width:1040px;margin:auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-header img{height:34px;max-width:92px;object-fit:contain}
-h1{font-size:19px;margin:0;flex:1}
-h2{font-size:14px;margin:0 0 10px;color:#ffd98a}
-#link{padding:6px 12px;border-radius:20px;background:#0004;font-size:14px;white-space:nowrap}
-#link::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:#ffb13b;margin-right:7px}
-#link.on::before{background:#55dc7e}
-button,input,select{font:600 16px/1.25 system-ui;border-radius:12px;min-height:48px;padding:9px 14px}
-header button{white-space:nowrap;min-height:44px;padding:8px 12px;font-size:15px}
-button{border:1px solid #ffe0a04d;background:#ffffff17;color:#fff3da;cursor:pointer;touch-action:manipulation}
-@media(hover:hover){.wrap button:not(#main,.danger):hover:enabled{background:#ffffff2b}}
-button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:2px}
-button:active:enabled{transform:scale(.98)}
-button:disabled{cursor:default}
-button.off{opacity:.42}
-button[aria-busy=true]{animation:wait .7s infinite alternate}
-@keyframes wait{to{opacity:.45}}
-input,select{border:1px solid #ffe7a8;background:#fff8e8;color:#4c0a12}
-#join{max-width:440px;margin:8vh auto;display:grid;gap:12px;text-align:center}
-#join .scanBtn{min-height:64px;font-size:19px;background:linear-gradient(150deg,#fff1bb,#ecb546);color:#6c0813}
-#desk{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
-.col{display:grid;gap:12px}
-.card{background:#25030a66;border:1px solid #e2af5b45;border-radius:18px;padding:14px}
-.now{text-align:center}
-#prize{font-size:25px;font-weight:800;color:#fff3c2;line-height:1.2;overflow-wrap:anywhere}
-#progress{margin:3px 0 12px;font-size:15px}
-#main{width:100%;min-height:140px;font-size:32px;font-weight:900;border:3px solid #fff3c2;border-radius:20px;background:linear-gradient(150deg,#fff1bb,#ecb546);color:#6c0813}
-#main.stop{background:linear-gradient(145deg,#fc5239,#9b0016);color:#fff}
-#main.off{opacity:.6}
-#message{margin:10px 0 0}
-#message:empty{display:none}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.now .pair{margin-top:10px}
-#who{grid-column:1/-1}
-.switch{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;min-height:60px}
-.switch small{display:block;font-weight:500;font-size:13px;opacity:.8;margin-top:2px}
-.track{flex:none;width:46px;height:27px;border-radius:20px;background:#0007;border:1px solid #ffffff59;position:relative;transition:background .15s}
-.track::after{content:"";position:absolute;top:2px;left:2px;width:21px;height:21px;border-radius:50%;background:#d9c3b0;transition:transform .15s}
-.switch[aria-checked=true]{background:#ffdf9530;border-color:#ffdf95}
-.switch[aria-checked=true] .track{background:#2fae5b;border-color:#8ff0b0}
-.switch[aria-checked=true] .track::after{transform:translateX(19px);background:#fff}
-.switch[aria-checked=true] small{color:#a5f5bf;opacity:1}
-#pages{display:grid;grid-template-columns:1fr 1.3fr 1fr;gap:8px;margin-top:8px}
-#pages button{padding-inline:6px}
-.modes{display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:14px;background:#0005}
-.modes button{border-color:transparent;background:none}
-.modes button[aria-pressed=true]{background:#ffdf95;color:#6c0813;opacity:1}
-#prizes{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-#prizes div{display:flex;justify-content:space-between;gap:10px;font-size:15px}
-#prizes .current{color:#fff;font-weight:700}
-#prizes progress{display:block;width:100%;height:7px;margin-top:4px;border:0;border-radius:7px;overflow:hidden;background:#0006;accent-color:#ecb546}
-#prizes progress::-webkit-progress-bar{background:#0006}
-#prizes progress::-webkit-progress-value{background:#ecb546}
-#prizes progress::-moz-progress-bar{background:#ecb546}
-.danger{background:#c81c2c;border-color:#ff9f94;color:#fff}
-#ask{border:0;border-radius:20px;padding:22px;max-width:min(92vw,430px);background:#fff8e8;color:#4c0a12}
-#ask::backdrop{background:#1b0106b3}
-#ask h2{color:#8c1022;font-size:21px}
-#ask footer{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
-#ask button{background:#f1dfc0;color:#4c0a12}
-#ask .danger{background:#b8152a;color:#fff}
-@media(max-width:720px){
-.wrap{padding-top:10px}
-#desk{grid-template-columns:1fr}
-#desk,.col{gap:8px}
-.card{padding:10px;border-radius:16px}
-header{gap:8px;margin-bottom:8px}
-header img,.quiet{display:none}
-h2{margin-bottom:7px}
-#progress{margin-bottom:8px}
-#prizes{grid-template-columns:1fr 1fr;gap:8px 14px}
-#prizes div{font-size:14px}
-.track{width:42px}
-.switch[aria-checked=true] .track::after{transform:translateX(15px)}
-h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#link{margin-right:auto}
-#main{min-height:96px;font-size:28px}
-#prize{font-size:22px}
-.switch{padding:7px 9px;font-size:14px;min-height:54px}
-.switch small{font-size:12px}
-}
-summary{cursor:pointer;font-size:20px;font-weight:700;color:#ffe3a6}
-#assign{display:grid;gap:10px;margin-top:12px}
-#assign p{margin:0}
-#assign p{font-size:14px;color:#f3cfa9}
-#assign #award{font-size:16px;font-weight:700;color:#fff}
-#assign #assignMessage{color:#fff}
-#assign p:empty{display:none}
-#assign label{display:grid;gap:4px;font-size:14px;min-width:0}
-#assign input,#assign select{width:100%;min-width:0}
-#assign :disabled{opacity:.55}
-/* Bố cục gọn: một nút chính nổi bật, các lựa chọn xếp thành hàng */
-body{background:#3d0812}
-.wrap{max-width:1080px}
-header{padding-bottom:12px;border-bottom:1px solid #ffffff1f;margin-bottom:16px}
-#desk{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:16px}
-.col{gap:16px}
-.card{background:#ffffff0d;border-color:#ffffff1f;padding:18px}
-h2{font-size:15px;color:#ffe3a6;margin-bottom:12px}
-#prize{font-size:28px}
-#progress{color:#f3cfa9}
-#main{min-height:168px;border-width:0}
-.card .pair button{background:#ffffff12;border-color:#ffffff2e}
-.rows{display:grid}
-.rows .switch{border:0;border-radius:0;background:none;min-height:56px;padding:8px 2px}
-.rows .switch+.switch,#pages+.switch{border-top:1px solid #ffffff1a}
-.rows .switch[aria-checked=true]{background:none}
-.rows #pages{margin:4px 0 10px}
-.modes+.rows{margin-top:8px}
-#phone{margin:4px 2px 0;font-size:14px;color:#f3cfa9}
-#prizes{gap:14px}
-#prizes div{color:#f3cfa9}
-#prizes .current div{color:#fff}
-.danger[data-cmd=reset]{display:block;width:100%;margin-top:18px;background:none;border-color:#ff9f9480;color:#ffc1ba}
-@media(hover:hover){.danger[data-cmd=reset]:hover:enabled{background:#c81c2c;color:#fff}}
-@media(max-width:720px){
-header{padding-bottom:8px;margin-bottom:10px}
-#desk{grid-template-columns:minmax(0,1fr)}
-#desk,.col{gap:10px}
-.card{padding:14px}
-#main{min-height:120px}
-#prizes{grid-template-columns:minmax(0,1fr);gap:10px}
-.rows .switch{font-size:16px;min-height:52px}
-}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#670817">
+  <title>Bảng điều khiển · Quay thưởng Tết 2027</title>
+  <style>
+    * {
+      box-sizing: border-box
+    }
+
+    [hidden] {
+      display: none !important
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(ellipse at 50% 20%, #a51f2a, #670817 60%, #380512) fixed;
+      color: #ffe9c0;
+      font: 16px/1.4 system-ui;
+      -webkit-tap-highlight-color: transparent
+    }
+
+    .wrap {
+      max-width: 1040px;
+      margin: auto;
+      padding: 14px 14px calc(20px + env(safe-area-inset-bottom))
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px
+    }
+
+    header img {
+      height: 34px;
+      max-width: 92px;
+      object-fit: contain
+    }
+
+    h1 {
+      font-size: 19px;
+      margin: 0;
+      flex: 1
+    }
+
+    h2 {
+      font-size: 14px;
+      margin: 0 0 10px;
+      color: #ffd98a
+    }
+
+    #link {
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: #0004;
+      font-size: 14px;
+      white-space: nowrap
+    }
+
+    #link::before {
+      content: "";
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #ffb13b;
+      margin-right: 7px
+    }
+
+    #link.on::before {
+      background: #55dc7e
+    }
+
+    button,
+    input,
+    select {
+      font: 600 16px/1.25 system-ui;
+      border-radius: 12px;
+      min-height: 48px;
+      padding: 9px 14px
+    }
+
+    header button {
+      white-space: nowrap;
+      min-height: 44px;
+      padding: 8px 12px;
+      font-size: 15px
+    }
+
+    button {
+      border: 1px solid #ffe0a04d;
+      background: #ffffff17;
+      color: #fff3da;
+      cursor: pointer;
+      touch-action: manipulation
+    }
+
+    @media(hover:hover) {
+      .wrap button:not(#main, .danger):hover:enabled {
+        background: #ffffff2b
+      }
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 2px
+    }
+
+    button:active:enabled {
+      transform: scale(.98)
+    }
+
+    button:disabled {
+      cursor: default
+    }
+
+    button.off {
+      opacity: .42
+    }
+
+    button[aria-busy=true] {
+      animation: wait .7s infinite alternate
+    }
+
+    @keyframes wait {
+      to {
+        opacity: .45
+      }
+    }
+
+    input,
+    select {
+      border: 1px solid #ffe7a8;
+      background: #fff8e8;
+      color: #4c0a12
+    }
+
+    #join {
+      max-width: 440px;
+      margin: 8vh auto;
+      display: grid;
+      gap: 12px;
+      text-align: center
+    }
+
+    #join .scanBtn {
+      min-height: 64px;
+      font-size: 19px;
+      background: linear-gradient(150deg, #fff1bb, #ecb546);
+      color: #6c0813
+    }
+
+    #desk {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      align-items: start
+    }
+
+    .col {
+      display: grid;
+      gap: 12px
+    }
+
+    .card {
+      background: #25030a66;
+      border: 1px solid #e2af5b45;
+      border-radius: 18px;
+      padding: 14px
+    }
+
+    .now {
+      text-align: center
+    }
+
+    #prize {
+      font-size: 25px;
+      font-weight: 800;
+      color: #fff3c2;
+      line-height: 1.2;
+      overflow-wrap: anywhere
+    }
+
+    #progress {
+      margin: 3px 0 12px;
+      font-size: 15px
+    }
+
+    #main {
+      width: 100%;
+      min-height: 140px;
+      font-size: 32px;
+      font-weight: 900;
+      border: 3px solid #fff3c2;
+      border-radius: 20px;
+      background: linear-gradient(150deg, #fff1bb, #ecb546);
+      color: #6c0813
+    }
+
+    #main.stop {
+      background: linear-gradient(145deg, #fc5239, #9b0016);
+      color: #fff
+    }
+
+    #main.off {
+      opacity: .6
+    }
+
+    #message {
+      margin: 10px 0 0
+    }
+
+    #message:empty {
+      display: none
+    }
+
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px
+    }
+
+    .now .pair {
+      margin-top: 10px
+    }
+
+    #who {
+      grid-column: 1/-1
+    }
+
+    .switch {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      text-align: left;
+      min-height: 60px
+    }
+
+    .switch small {
+      display: block;
+      font-weight: 500;
+      font-size: 13px;
+      opacity: .8;
+      margin-top: 2px
+    }
+
+    .track {
+      flex: none;
+      width: 46px;
+      height: 27px;
+      border-radius: 20px;
+      background: #0007;
+      border: 1px solid #ffffff59;
+      position: relative;
+      transition: background .15s
+    }
+
+    .track::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      background: #d9c3b0;
+      transition: transform .15s
+    }
+
+    .switch[aria-checked=true] {
+      background: #ffdf9530;
+      border-color: #ffdf95
+    }
+
+    .switch[aria-checked=true] .track {
+      background: #2fae5b;
+      border-color: #8ff0b0
+    }
+
+    .switch[aria-checked=true] .track::after {
+      transform: translateX(19px);
+      background: #fff
+    }
+
+    .switch[aria-checked=true] small {
+      color: #a5f5bf;
+      opacity: 1
+    }
+
+    #pages {
+      display: grid;
+      grid-template-columns: 1fr 1.3fr 1fr;
+      gap: 8px;
+      margin-top: 8px
+    }
+
+    #pages button {
+      padding-inline: 6px
+    }
+
+    .modes {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      padding: 4px;
+      border-radius: 14px;
+      background: #0005
+    }
+
+    .modes button {
+      border-color: transparent;
+      background: none
+    }
+
+    .modes button[aria-pressed=true] {
+      background: #ffdf95;
+      color: #6c0813;
+      opacity: 1
+    }
+
+    #prizes {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 9px
+    }
+
+    #prizes div {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 15px
+    }
+
+    #prizes .current {
+      color: #fff;
+      font-weight: 700
+    }
+
+    #prizes progress {
+      display: block;
+      width: 100%;
+      height: 7px;
+      margin-top: 4px;
+      border: 0;
+      border-radius: 7px;
+      overflow: hidden;
+      background: #0006;
+      accent-color: #ecb546
+    }
+
+    #prizes progress::-webkit-progress-bar {
+      background: #0006
+    }
+
+    #prizes progress::-webkit-progress-value {
+      background: #ecb546
+    }
+
+    #prizes progress::-moz-progress-bar {
+      background: #ecb546
+    }
+
+    .danger {
+      background: #c81c2c;
+      border-color: #ff9f94;
+      color: #fff
+    }
+
+    #ask {
+      border: 0;
+      border-radius: 20px;
+      padding: 22px;
+      max-width: min(92vw, 430px);
+      background: #fff8e8;
+      color: #4c0a12
+    }
+
+    #ask::backdrop {
+      background: #1b0106b3
+    }
+
+    #ask h2 {
+      color: #8c1022;
+      font-size: 21px
+    }
+
+    #ask footer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px
+    }
+
+    #ask button {
+      background: #f1dfc0;
+      color: #4c0a12
+    }
+
+    #ask .danger {
+      background: #b8152a;
+      color: #fff
+    }
+
+    @media(max-width:720px) {
+      .wrap {
+        padding-top: 10px
+      }
+
+      #desk {
+        grid-template-columns: 1fr
+      }
+
+      #desk,
+      .col {
+        gap: 8px
+      }
+
+      .card {
+        padding: 10px;
+        border-radius: 16px
+      }
+
+      header {
+        gap: 8px;
+        margin-bottom: 8px
+      }
+
+      header img,
+      .quiet {
+        display: none
+      }
+
+      h2 {
+        margin-bottom: 7px
+      }
+
+      #progress {
+        margin-bottom: 8px
+      }
+
+      #prizes {
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 14px
+      }
+
+      #prizes div {
+        font-size: 14px
+      }
+
+      .track {
+        width: 42px
+      }
+
+      .switch[aria-checked=true] .track::after {
+        transform: translateX(15px)
+      }
+
+      h1 {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%)
+      }
+
+      #link {
+        margin-right: auto
+      }
+
+      #main {
+        min-height: 96px;
+        font-size: 28px
+      }
+
+      #prize {
+        font-size: 22px
+      }
+
+      .switch {
+        padding: 7px 9px;
+        font-size: 14px;
+        min-height: 54px
+      }
+
+      .switch small {
+        font-size: 12px
+      }
+    }
+
+    summary {
+      cursor: pointer;
+      font-size: 20px;
+      font-weight: 700;
+      color: #ffe3a6
+    }
+
+    #assign {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px
+    }
+
+    #assign p {
+      margin: 0
+    }
+
+    #assign p {
+      font-size: 14px;
+      color: #f3cfa9
+    }
+
+    #assign #award {
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff
+    }
+
+    #assign #assignMessage {
+      color: #fff
+    }
+
+    #assign p:empty {
+      display: none
+    }
+
+    #assign label {
+      display: grid;
+      gap: 4px;
+      font-size: 14px;
+      min-width: 0
+    }
+
+    #assign input,
+    #assign select {
+      width: 100%;
+      min-width: 0
+    }
+
+    #assign :disabled {
+      opacity: .55
+    }
+
+    /* Bố cục gọn: một nút chính nổi bật, các lựa chọn xếp thành hàng */
+    body {
+      background: #3d0812
+    }
+
+    .wrap {
+      max-width: 1080px
+    }
+
+    header {
+      padding-bottom: 12px;
+      border-bottom: 1px solid #ffffff1f;
+      margin-bottom: 16px
+    }
+
+    #desk {
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 16px
+    }
+
+    .col {
+      gap: 16px
+    }
+
+    .card {
+      background: #ffffff0d;
+      border-color: #ffffff1f;
+      padding: 18px
+    }
+
+    h2 {
+      font-size: 15px;
+      color: #ffe3a6;
+      margin-bottom: 12px
+    }
+
+    #prize {
+      font-size: 28px
+    }
+
+    #progress {
+      color: #f3cfa9
+    }
+
+    #main {
+      min-height: 168px;
+      border-width: 0
+    }
+
+    .card .pair button {
+      background: #ffffff12;
+      border-color: #ffffff2e
+    }
+
+    .rows {
+      display: grid
+    }
+
+    .rows .switch {
+      border: 0;
+      border-radius: 0;
+      background: none;
+      min-height: 56px;
+      padding: 8px 2px
+    }
+
+    .rows .switch+.switch,
+    #pages+.switch {
+      border-top: 1px solid #ffffff1a
+    }
+
+    .rows .switch[aria-checked=true] {
+      background: none
+    }
+
+    .rows #pages {
+      margin: 4px 0 10px
+    }
+
+    .modes+.rows {
+      margin-top: 8px
+    }
+
+    #phone {
+      margin: 4px 2px 0;
+      font-size: 14px;
+      color: #f3cfa9
+    }
+
+    #prizes {
+      gap: 14px
+    }
+
+    #prizes div {
+      color: #f3cfa9
+    }
+
+    #prizes .current div {
+      color: #fff
+    }
+
+    .danger[data-cmd=reset] {
+      display: block;
+      width: 100%;
+      margin-top: 18px;
+      background: none;
+      border-color: #ff9f9480;
+      color: #ffc1ba
+    }
+
+    @media(hover:hover) {
+      .danger[data-cmd=reset]:hover:enabled {
+        background: #c81c2c;
+        color: #fff
+      }
+    }
+
+    @media(max-width:720px) {
+      header {
+        padding-bottom: 8px;
+        margin-bottom: 10px
+      }
+
+      #desk {
+        grid-template-columns: minmax(0, 1fr)
+      }
+
+      #desk,
+      .col {
+        gap: 10px
+      }
+
+      .card {
+        padding: 14px
+      }
+
+      #main {
+        min-height: 120px
+      }
+
+      #prizes {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 10px
+      }
+
+      .rows .switch {
+        font-size: 16px;
+        min-height: 52px
+      }
+    }
+
+    @media(prefers-reduced-motion:reduce) {
+      * {
+        transition: none !important;
+        animation: none !important
+      }
+    }
+  </style>
 </head>
+
 <body data-page="dashboard.html">
-<div class="wrap">
-<header>
-  <img src="Logo/logo PMT giua.png" alt="PMT">
-  <h1>Bảng điều khiển quay thưởng</h1>
-  <span id="link" role="status">Chưa kết nối</span>
-  <button type="button" class="scanBtn" id="rescan" hidden>Kết nối lại</button>
-  <button type="button" id="leave" hidden>Thoát</button>
-</header>
-<form id="join">
-  <p>Trên máy chính, mở Cài đặt → Kết nối → Tạo bảng điều khiển.</p>
-  <button type="button" class="scanBtn">Quét QR</button>
-  <input id="code" aria-label="Mã bảng điều khiển" required placeholder="Hoặc nhập mã 24 ký tự" autocomplete="off" spellcheck="false">
-  <button>Kết nối bằng mã</button>
-  <p id="joinError" role="alert"></p>
-</form>
-<main id="desk" hidden>
-  <div class="col">
-    <section class="card now">
-      <div id="prize">—</div>
-      <div id="progress"></div>
-      <button id="main" data-cmd="main" disabled>CHỜ</button>
-      <p id="message" role="status"></p>
-      <div class="pair">
-        <select id="who" aria-label="Người cần quay bù" hidden></select>
-        <button data-cmd="abort">Hủy lượt quay</button>
-        <button data-cmd="redraw">Quay bù</button>
+  <div class="wrap">
+    <header>
+      <img src="Logo/logo PMT giua.png" alt="PMT">
+      <h1>Bảng điều khiển quay thưởng</h1>
+      <span id="link" role="status">Chưa kết nối</span>
+      <button type="button" class="scanBtn" id="rescan" hidden>Kết nối lại</button>
+      <button type="button" id="leave" hidden>Thoát</button>
+    </header>
+    <form id="join">
+      <p>Trên máy chính, mở Cài đặt → Kết nối → Tạo bảng điều khiển.</p>
+      <button type="button" class="scanBtn">Quét QR</button>
+      <input id="code" aria-label="Mã bảng điều khiển" required placeholder="Hoặc nhập mã 24 ký tự" autocomplete="off"
+        spellcheck="false">
+      <button>Kết nối bằng mã</button>
+      <p id="joinError" role="alert"></p>
+    </form>
+    <main id="desk" hidden>
+      <div class="col">
+        <section class="card now">
+          <div id="prize">—</div>
+          <div id="progress"></div>
+          <button id="main" data-cmd="main" disabled>CHỜ</button>
+          <p id="message" role="status"></p>
+          <div class="pair">
+            <select id="who" aria-label="Người cần quay bù" hidden></select>
+            <button data-cmd="abort">Hủy lượt quay</button>
+            <button data-cmd="redraw">Quay bù</button>
+          </div>
+        </section>
+        <section class="card">
+          <h2>Tiến độ các giải</h2>
+          <ul id="prizes"></ul>
+        </section>
+        <details class="card" hidden>
+          <summary aria-label="Trao theo chỉ định">*</summary>
+          <div id="assign">
+            <p>Giữ một suất cho duy nhất một nhân viên. Màn hình chính và danh sách kết quả sẽ ghi “Trao theo chỉ định”.
+            </p>
+            <p id="award"></p>
+            <label>Mã nhân viên<input id="assignCode" disabled maxlength="6" autocomplete="off"
+                spellcheck="false"></label>
+            <div class="pair">
+              <label>Giải<select id="assignPrize" disabled></select></label>
+              <label>Phiên<select id="assignSession" disabled></select></label>
+            </div>
+            <div class="pair">
+              <button data-cmd="assign" data-value="save">Lưu chỉ định</button>
+              <button data-cmd="assign" data-value="clear" id="assignClear">Gỡ chỉ định</button>
+            </div>
+            <p id="assignMessage" role="status"></p>
+          </div>
+        </details>
       </div>
-    </section>
-    <section class="card">
-      <h2>Tiến độ các giải</h2>
-      <ul id="prizes"></ul>
-    </section>
-    <details class="card">
-      <summary aria-label="Trao theo chỉ định">*</summary>
-      <div id="assign">
-      <p>Giữ một suất cho duy nhất một nhân viên. Màn hình chính và danh sách kết quả sẽ ghi “Trao theo chỉ định”.</p>
-      <p id="award"></p>
-      <label>Mã nhân viên<input id="assignCode" disabled maxlength="6" autocomplete="off" spellcheck="false"></label>
-      <div class="pair">
-        <label>Giải<select id="assignPrize" disabled></select></label>
-        <label>Phiên<select id="assignSession" disabled></select></label>
+      <div class="col">
+        <section class="card">
+          <h2>Màn hình chính</h2>
+          <div class="rows">
+            <button class="switch" role="switch" data-cmd="awards" data-on="Đang chiếu" data-off="Không chiếu">Ảnh giải
+              thưởng</button>
+            <button class="switch" role="switch" data-cmd="summary" data-on="Đang chiếu" data-off="Không chiếu">Bảng
+              tổng kết</button>
+            <div id="pages" hidden>
+              <button data-cmd="page" data-value="prev">← Trước</button>
+              <button data-cmd="page" data-value="pause" id="pause">Tạm dừng</button>
+              <button data-cmd="page" data-value="next">Sau →</button>
+            </div>
+            <button class="switch" role="switch" data-cmd="sound" data-on="Đang bật" data-off="Đang tắt">Âm
+              thanh</button>
+            <button class="switch" role="switch" data-cmd="hideSpin" data-on="Đang ẩn" data-off="Đang hiện">Ẩn nút
+              quay</button>
+          </div>
+        </section>
+        <section class="card">
+          <h2>Cách quay</h2>
+          <div class="modes">
+            <button data-cmd="mode" data-value="auto">1 · Tự động</button>
+            <button data-cmd="mode" data-value="manual">2 · Từng lượt</button>
+          </div>
+          <div class="rows">
+            <button class="switch" role="switch" data-cmd="remoteNext" data-on="Cho phép" data-off="Không cho phép">Điện
+              thoại được bấm Tiếp tục</button>
+          </div>
+          <p id="phone">Điện thoại quay</p>
+        </section>
+        <section class="card">
+          <h2>Công cụ</h2>
+          <div class="pair">
+            <button data-cmd="confetti">Bắn pháo giấy</button>
+            <button data-cmd="trial">Quay thử</button>
+          </div>
+          <button class="danger" data-cmd="reset">Đặt lại chương trình</button>
+        </section>
       </div>
-      <div class="pair">
-        <button data-cmd="assign" data-value="save">Lưu chỉ định</button>
-        <button data-cmd="assign" data-value="clear" id="assignClear">Gỡ chỉ định</button>
-      </div>
-      <p id="assignMessage" role="status"></p>
-      </div>
-    </details>
+    </main>
   </div>
-  <div class="col">
-    <section class="card">
-      <h2>Màn hình chính</h2>
-      <div class="rows">
-        <button class="switch" role="switch" data-cmd="awards" data-on="Đang chiếu" data-off="Không chiếu">Ảnh giải thưởng</button>
-        <button class="switch" role="switch" data-cmd="summary" data-on="Đang chiếu" data-off="Không chiếu">Bảng tổng kết</button>
-        <div id="pages" hidden>
-          <button data-cmd="page" data-value="prev">← Trước</button>
-          <button data-cmd="page" data-value="pause" id="pause">Tạm dừng</button>
-          <button data-cmd="page" data-value="next">Sau →</button>
-        </div>
-        <button class="switch" role="switch" data-cmd="sound" data-on="Đang bật" data-off="Đang tắt">Âm thanh</button>
-        <button class="switch" role="switch" data-cmd="hideSpin" data-on="Đang ẩn" data-off="Đang hiện">Ẩn nút quay</button>
-      </div>
-    </section>
-    <section class="card">
-      <h2>Cách quay</h2>
-      <div class="modes">
-        <button data-cmd="mode" data-value="auto">1 · Tự động</button>
-        <button data-cmd="mode" data-value="manual">2 · Từng lượt</button>
-      </div>
-      <div class="rows">
-        <button class="switch" role="switch" data-cmd="remoteNext" data-on="Cho phép" data-off="Không cho phép">Điện thoại được bấm Tiếp tục</button>
-      </div>
-      <p id="phone">Điện thoại quay</p>
-    </section>
-    <section class="card">
-      <h2>Công cụ</h2>
-      <div class="pair">
-        <button data-cmd="confetti">Bắn pháo giấy</button>
-        <button data-cmd="trial">Quay thử</button>
-      </div>
-      <button class="danger" data-cmd="reset">Đặt lại chương trình</button>
-    </section>
-  </div>
-</main>
-</div>
-<dialog id="ask" aria-labelledby="askTitle">
-  <form method="dialog">
-    <h2 id="askTitle"></h2>
-    <p id="askText"></p>
-    <footer><button value="no" autofocus>Không</button><button id="askYes" class="danger" value="yes"></button></footer>
-  </form>
-</dialog>
-<script src="tet-supabase.js"></script>
-<script src="remote-link.js"></script>
-<script src="dashboard.js"></script>
-<script src="qr-scan.js"></script>
+  <dialog id="ask" aria-labelledby="askTitle">
+    <form method="dialog">
+      <h2 id="askTitle"></h2>
+      <p id="askText"></p>
+      <footer><button value="no" autofocus>Không</button><button id="askYes" class="danger" value="yes"></button>
+      </footer>
+    </form>
+  </dialog>
+  <script src="tet-supabase.js"></script>
+  <script src="remote-link.js"></script>
+  <script src="dashboard.js"></script>
+  <script src="qr-scan.js"></script>
 </body>
+
 </html>

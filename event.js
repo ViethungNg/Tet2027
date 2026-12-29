@@ -31,6 +31,7 @@ el('prizes').addEventListener('close', () => {
 });
 
 let winnerPopupMs = 4000;
+const lastPopupMs = 3000;
 // Phiên quay của Phương án 1. Chưa chia, hoặc chia lệch số giải, thì quay hết trong một lần bấm.
 function sessionsOf(prize) {
   const list = Array.isArray(prize.phien) ? prize.phien : [];
@@ -258,7 +259,7 @@ function totals() {
     const braking = t.finalHold + count * t.slowDownTime + (count - 1) * t.stopDelay;
     const people = Math.max(1, Number(field('soLuong').value) || 1);
     // Phương án 1: mỗi phiên một lần bấm, đếm ngược 3 giây rồi quay lần lượt, popup công bố từng người.
-    const secondsFor = n => (3000 + n * (t.baseSpinTime + braking) + (n > 1 ? n * winnerPopupMs : 0)) / 1000;
+    const secondsFor = n => (3000 + n * (t.baseSpinTime + braking) + (n > 1 ? (n - 1) * winnerPopupMs + lastPopupMs : 0)) / 1000;
     const say = s => s < 90 ? s.toLocaleString('vi-VN', { maximumFractionDigits: 1 }) + ' giây' :
       Math.floor(Math.round(s) / 60) + ' phút ' + (Math.round(s) % 60 ? Math.round(s) % 60 + ' giây' : '');
     const sizes = sessionSizes(row);
@@ -430,26 +431,35 @@ function finishAbortPrompt(abort) {
   }
 };
 
+// Dòng trạng thái dưới vòng quay, cùng kiểu chữ với dòng SẴN SÀNG.
+function showStatus(text) {
+  const line = document.createElement('div');
+  line.className = 'winner-name ready-status';
+  line.style.cssText = 'font-size:2.1rem;opacity:.9';
+  line.textContent = text;
+  el('winnerInfo').replaceChildren(line);
+}
 // Phương án 1: sau mỗi người dừng, hiện popup chúc mừng, đưa tên vào cột Danh sách trúng giải rồi quay tiếp.
 // Kết quả chỉ được lưu lên Supabase khi quay xong cả phiên (hủy lượt bằng R thì không tính ai).
-async function announceWinner(result, names, batch, index, total, redraw) {
+async function announceWinner(result, names, batch, index, total, redraw, last) {
   const winner = { drawId: result.id, code: result.maNv, name: names.get(result.maNv) || '', prize: batch.prizeId, assigned: !!result.chiDinh };
   allWinners.push(winner);
   el('audioSpin').pause();
-  el('winnerInfo').textContent = winner.name;
+  showStatus(winner.name);
   TetSoundEngine.playWinFanfare();
   el('audioWin').currentTime = 0;
   el('audioWin').play().catch(() => { });
   launchGoldConfetti(2500);
   setDrawState(DrawState.RESULT, 'ĐÃ QUAY');
-  showBatchPopup([winner], (redraw ? 'QUAY BÙ • ' : winner.assigned ? 'TRAO THEO CHỈ ĐỊNH • ' : batch.inSession ? 'TRÚNG ' : 'CHÚC MỪNG TRÚNG ') + batch.label + ' • ' + (index + 1) + '/' + total);
+  showBatchPopup([winner], (redraw ? 'QUAY BÙ • ' : winner.assigned ? 'TRAO THEO CHỈ ĐỊNH • ' : batch.inSession ? 'TRÚNG ' : 'CHÚC MỪNG TRÚNG ') + batch.label + (total > 1 ? ' • ' + (index + 1) + '/' + total : ''));
   // Popup giữa chừng chỉ để công bố: ẩn nút Tiếp tục, nhấn Enter/Space để quay người tiếp theo sớm hơn.
   el('finalBtnGroup').style.display = 'none';
   for (const button of el('finalTableBody').querySelectorAll('button')) button.hidden = true;
   activeTurn.stop = () => activeTurn?.wait?.finish();
-  await waitForTurn(winnerPopupMs);
+  await waitForTurn(last ? lastPopupMs : winnerPopupMs);
   if (activeTurn) activeTurn.stop = null;
-  hideWinnerPopup();
+  // Người cuối: giữ popup để bảng cả phiên thay thẳng vào, không lộ màn hình quay trong lúc lưu.
+  if (!last) hideWinnerPopup();
 }
 function hideWinnerPopup() {
   el('finalScreen').classList.remove('active');
@@ -460,12 +470,20 @@ function hideWinnerPopup() {
   renderHistory();
 }
 
+// Khi lượt vừa quay hoàn tất một phiên thì công bố cả phiên để trao giải, nếu chưa thì chỉ người vừa quay.
+function winnersToShow(data, prizeId, chosenIds) {
+  const won = data.results.filter(r => r.giaiThuongId === prizeId && r.trangThai === 'hop_le');
+  let end = 0;
+  const size = sessionsOf(data.prizes.find(p => p.id === prizeId)).find(n => (end += n) === won.length);
+  return size ? new Set(won.slice(-size).map(r => r.id)) : chosenIds;
+}
+
 async function completeTurn(data, chosenIds, title, status) {
   await saveProgram(data);
   applyEvent(data);
   const winners = allWinners.filter(w => chosenIds.has(w.drawId));
   pendingRedrawPrize = null;
-  el('winnerInfo').textContent = winners.length === 1 ? winners[0].name : winners.length + ' NHÂN VIÊN TRÚNG GIẢI';
+  showStatus(winners.length === 1 ? winners[0].name : winners.length + ' NHÂN VIÊN TRÚNG GIẢI');
   TetSoundEngine.playWinFanfare();
   el('audioWin').currentTime = 0;
   el('audioWin').play().catch(() => { });
@@ -509,14 +527,18 @@ async function spin() {
     const data = localEvent('draw', { id: batch.dbId, redraw, manual: activeTurn.manual });
     const chosenIds = new Set(data.chosen);
     const selected = data.results.filter(result => chosenIds.has(result.id));
+    const shownIds = winnersToShow(data, batch.dbId, chosenIds);
     const names = new Map(snapshot.employees.map(employee => [employee.maNv, employee.hoTen]));
     const timing = prizeTiming(batch, batch.prizeId);
     const spinMs = activeTurn.manual ? 3000 : timing.baseSpinTime;
 
     for (const [index, result] of selected.entries()) {
       setDrawState(DrawState.SPINNING, 'ĐANG QUAY');
-      el('winnerInfo').textContent = redraw ? 'ĐANG QUAY BÙ' :
-        (result.chiDinh ? 'TRAO THEO CHỈ ĐỊNH • ' : 'ĐANG QUAY • ') + (session && session + ' • ') + (index + 1) + '/' + selected.length;
+      showStatus([
+        redraw ? 'ĐANG QUAY BÙ' : 'ĐANG QUAY',
+        batch.label,
+        selected.length > 1 && 'NGƯỜI ' + (index + 1) + '/' + selected.length
+      ].filter(Boolean).join(' • '));
       audio.play().catch(() => { });
       reelController.startSpinning(snapshot.employees, Math.min(1800, spinMs * 0.7));
       await waitForTurn(spinMs);
@@ -534,19 +556,20 @@ async function spin() {
       if (activeTurn.cancelled) return;
       if (timing.finalHold) await waitForTurn(timing.finalHold);
       if (activeTurn.cancelled) return;
-      if (selected.length > 1) {
-        await announceWinner(result, names, batch, index, selected.length, redraw);
+      // Chúc mừng riêng từng người, sau người cuối chuyển thẳng sang bảng của cả phiên.
+      if (shownIds.size > 1) {
+        await announceWinner(result, names, batch, index, selected.length, redraw, index === selected.length - 1);
         if (activeTurn.cancelled) return;
       }
     }
     activeTurn = null;
-    await completeTurn(data, chosenIds, (redraw ? 'QUAY BÙ • ' :
-      selected.length === 1 && selected[0].chiDinh ? 'TRAO THEO CHỈ ĐỊNH • ' : 'CHÚC MỪNG TRÚNG ') + batch.label, 'ĐÃ QUAY');
+    await completeTurn(data, shownIds, (shownIds.size > 1 ? 'CHÚC MỪNG TRÚNG ' : redraw ? 'QUAY BÙ • ' :
+      selected[0].chiDinh ? 'TRAO THEO CHỈ ĐỊNH • ' : 'CHÚC MỪNG TRÚNG ') + batch.label, 'ĐÃ QUAY');
   } catch (err) {
     reelController?.stopAnimation();
     overlay.hidden = true;
     audio.pause();
-    if (rehearsal) { alert(err.message); updateUIForNextBatch(); return; }
+    if (rehearsal) { hideWinnerPopup(); alert(err.message); updateUIForNextBatch(); return; }
     alert(err.message + '\nTải lại để kiểm tra kết quả trên Supabase trước khi quay tiếp.');
     location.reload();
   } finally {
@@ -768,7 +791,7 @@ el('staffForm').onsubmit = async e => {
         const cell = el('finalTableBody').rows[i]?.cells[3];
         if (cell) cell.textContent = w.name;
       }
-      if (currentPopupWinners.length === 1) el('winnerInfo').textContent = currentPopupWinners[0].name;
+      if (currentPopupWinners.length === 1) showStatus(currentPopupWinners[0].name);
     } else if (el('finalScreen').classList.contains('active')) {
       showSummaryModal('final');
     } else if (!snapshot.results.length) showReadyStage();
